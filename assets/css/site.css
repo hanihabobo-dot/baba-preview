@@ -335,19 +335,25 @@ main.has-overlay-header { padding-top: 0; }
 .menu-icon span { display: block; height: 1.5px; background: currentColor; }
 .menu-icon span:last-child { width: 70%; justify-self: end; }
 
-@media (min-width: 1024px) {
+/* The header's switch points are in em, so they move with the reader's default text size: at 16 px, 64 em is
+   1024 px, 73.74 em 1180 px and 30 em 480 px; with larger text the six links and the word "Menu" appear only where
+   they fit (also in 01-components.css and site.js). */
+@media (min-width: 64em) {
   .primary-nav { display: block; }
   .menu-toggle { display: none; }
 }
 /* Six items beside the logo: tighter spacing until 1180px (measured: one line, 59px from the logo at 1024) */
-@media (min-width: 1024px) and (max-width: 1179px) {
+@media (min-width: 64em) and (max-width: 73.74em) {
   .nav-list { gap: 18px; }
   .nav-list a { letter-spacing: 0.1em; }
 }
-@media (max-width: 420px) {
-  .brand-logo { height: 40px; }
+/* Phones: the menu button shows its icon alone below 480 px (screen readers still hear "Menu"). With the word
+   beside it, the 56 px logo and the button did not fit on the large iPhones (428 to 440 px wide). */
+@media (max-width: 63.99em) { .header-inner { gap: 16px; } }
+@media (max-width: 29.99em) {
   .menu-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 }
+@media (max-width: 420px) { .brand-logo { height: 40px; } }
 
 /* ---------- Mobile menu ---------- */
 .mobile-menu {
@@ -623,7 +629,8 @@ html.menu-open { overflow: hidden; }
   .btn { background: none !important; border: 1px solid #000 !important; }
   /* the home tagline and introduction are white on the photograph and on navy: black on paper, without the photo's height */
   .hero-title, .hero-mark, .hero-intro p { color: #000 !important; text-shadow: none !important; }
-  .hero-stage { height: auto !important; }
+  .hero-stage { min-height: 0 !important; padding-top: 0 !important; overflow: visible !important; }
+  .page-home .hero-content::before { display: none !important; }
   .hero-actions { display: none !important; }
 }
 
@@ -636,7 +643,8 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 599px) {
   .footer-top { padding-block: 48px 24px; row-gap: var(--s-3); }
   .footer-contact { display: flex; flex-wrap: wrap; column-gap: var(--s-3); }
-  .footer-legal { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s-4); }
+  /* minmax(0, ...): with a larger text size and forced text spacing the links wrap instead of widening the page */
+  .footer-legal { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: var(--s-4); }
 }
 
 /* A-12: with reduced motion, nothing slides */
@@ -783,7 +791,7 @@ html.menu-open { overflow: hidden; }
 .header-icon:hover { color: var(--bronze-ink); }
 .site-header.is-overlay:not(.is-solid) .header-icon:hover { color: var(--bronze-light); }
 .header-actions .menu-toggle { padding-inline: 8px 10px; }
-@media (min-width: 1024px) { .header-actions { display: none; } }
+@media (min-width: 64em) { .header-actions { display: none; } }   /* with the six links (00-base.css) */
 @media (max-width: 374px) { .brand-logo { height: 34px; } .header-icon { width: 42px; } }
 
 /* Mobile menu: email, WhatsApp, telephone */
@@ -864,63 +872,79 @@ html.menu-open .wa-float { display: none; }
 
 /* ---------- Hero ---------- */
 /* Damascus at dusk from Mount Qasioun (client's photographs of 25 November 2026). The tagline stands at the foot of
-   the photograph, bottom left, in white sans-serif as in the client's mock-up. Its size is capped by the width of the
+   the photograph, bottom left, in white, in the serif of the page titles (.h1: Cormorant Garamond 500, the same size
+   scale, line height and spacing; client's request of 26 November 2026). Its size is capped by the width of the
    screen, so "International Perspective." stays on one line on any phone, also with a larger default text size; with
-   forced text spacing it wraps instead of being cut. With C.LEGAL500 switched on, "Legal 500" stands bottom right.
+   forced text spacing, or in a fallback font before the serif has loaded, it wraps instead of being cut. With
+   C.LEGAL500 switched on, "Legal 500" stands bottom right.
    The introduction and the buttons follow on navy, under the photograph.
    The photograph (about 1.7:1) is shown edge to edge. From 960 px the header lies over its sky, and it ends 200 px
    above the foot of the screen, so that the introduction and the buttons show in the first screen (about 2.1:1 on a
    laptop, close to the mock-up). On smaller screens it starts under the header and is at most as tall as the rest of
-   the screen, so the tagline is always in view. The veil darkens only the top (behind the header) and the foot
-   (behind the tagline): every letter of the tagline keeps at least 4.5:1 against the brightest light behind it.
+   the screen, so the tagline is always in view. These heights are minimums: where the tagline needs more room (forced
+   text spacing with a larger text size on a phone held sideways), the stage grows, and the tagline never starts
+   under the header. The veils darken only the top (behind the header) and the foot (behind the tagline): every
+   letter of the tagline keeps at least 4.5:1 against the brightest light behind it.
    --svh is 1svh, or 1vh in a browser that does not know the unit (00-base.css). */
 .page-home .hero { display: block; min-height: 0; background: var(--navy); }
 .hero-stage {
   --photo-h: min(calc(100vw / 1.7), calc(100 * var(--svh) - 200px));
-  /* 11.9 em: the width of "International Perspective." (11.78 em) plus one per cent */
-  --title-fs: min(clamp(1.25rem, min(7.2vw, 0.875rem + 3.24vw), 4.25rem), calc((100vw - 2 * var(--gutter)) / 11.9));
+  /* 9.9 em: the width of "International Perspective." in the serif (9.8 em) plus one per cent */
+  --title-fs: min(var(--fs-h1), calc((100vw - 2 * var(--gutter)) / 9.9));
+  --title-lh: 1.05;
   --title-pb: clamp(24px, 4.2vw, 64px);
-  --text-top: calc(var(--title-fs) * 2.32 + var(--title-pb) + 12px);   /* height of the tagline's zone, from the foot */
-  position: relative; isolation: isolate; overflow: hidden; height: max(var(--photo-h), 560px);
+  --veil: 2.1;   /* the foot veil fades out at 2.1 times the height of the tagline's zone (1.5 below 960 px) */
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(var(--photo-h), 560px); padding-top: calc(var(--header-h) + 8px);
   display: flex; align-items: flex-end;
 }
-/* At least 0.68 of navy behind every letter of the tagline (4.5:1 needs 0.6 over a white light), fading out above it;
-   from 960 px a lighter veil at the top keeps the header legible over the sky. */
-.page-home .hero-media::after {
-  background:
-    linear-gradient(to top, rgba(16, 28, 44, 0.86) 0, rgba(16, 28, 44, 0.68) var(--text-top), rgba(16, 28, 44, 0) calc(var(--text-top) * 2.1)),
-    linear-gradient(to bottom, rgba(16, 28, 44, 0.5) 0, rgba(16, 28, 44, 0) 22%);
+/* The foot veil is drawn on the tagline's own block, so it follows the tagline's real height (two lines, or more with
+   forced text spacing or a fallback font): at least 0.68 of navy behind every letter (4.5:1 needs 0.6 over a white
+   light) up to 12 px above the tagline, fading out above that. */
+.page-home .hero-content::before {
+  content: ""; position: absolute; z-index: -1; inset: auto calc(50% - 50vw) 0; pointer-events: none;
+  height: calc((100% + 12px) * var(--veil));
+  background: linear-gradient(to top, rgba(16, 28, 44, 0.86) 0, rgba(16, 28, 44, 0.68) calc(100% / var(--veil)), rgba(16, 28, 44, 0) 100%);
 }
-.page-home .hero-content { position: relative; padding-top: 0; padding-bottom: var(--title-pb); }
+/* From 960 px a lighter veil at the top keeps the header legible over the sky */
+.page-home .hero-media::after { background: linear-gradient(to bottom, rgba(16, 28, 44, 0.5) 0, rgba(16, 28, 44, 0) 22%); }
+/* The tagline and the Legal 500 mark share one grid cell and stand on one baseline, that of the first line */
+.page-home .hero-content { position: relative; display: grid; padding-top: 0; padding-bottom: var(--title-pb); }
 .hero-title {
-  margin: 0; font-family: var(--sans); font-weight: 500; color: #fff;
-  font-size: var(--title-fs); line-height: 1.16; letter-spacing: -0.012em;
+  grid-area: 1 / 1; align-self: baseline;
+  margin: 0; font-family: var(--serif); font-weight: 500; color: #fff;
+  font-size: var(--title-fs); line-height: var(--title-lh); letter-spacing: -0.01em;
+  text-wrap: balance; overflow-wrap: break-word;
   text-shadow: 0 1px 14px rgba(16, 28, 44, 0.35);
 }
 .hero-title .line { display: block; }
 /* "Legal 500" on the right, on the line of "Syrian Law." as in the client's sketch ("Syrian Law.   Legal 500" over
-   "International Perspective."): there it never meets the long line on a phone. On a phone held sideways the
-   photograph reaches the foot of the screen, so the mark moves left of the WhatsApp button. Its baseline is set on
-   the first line's baseline (Manrope at line-height 1.16: the baseline is 0.197 em above the foot of the line box);
-   a badge image stands on that baseline, one line high. The ::after makes the tap target about 44 px high. */
+   "International Perspective."): there it never meets the long line on a phone. It is set in the tagline's serif, with
+   lining figures (the serif's own figures are old-style, "5oo"); a badge image stands on the baseline, 1.2 times the
+   tagline's size high. The ::after makes the tap target at least 44 px high. */
 .hero-mark {
   --mark-fs: clamp(1rem, 0.75rem + 1.3vw, 2.25rem);
-  position: absolute; right: var(--gutter); bottom: calc(var(--title-pb) + 1.357 * var(--title-fs) - 0.197 * var(--mark-fs));
-  color: #fff; text-decoration: none; font-family: var(--sans); font-weight: 500; font-size: var(--mark-fs); line-height: 1.16;
+  grid-area: 1 / 1; align-self: baseline; justify-self: end; position: relative;
+  color: #fff; text-decoration: none; font-family: var(--serif); font-weight: 500; font-size: var(--mark-fs); line-height: var(--title-lh);
+  font-variant-numeric: lining-nums;
   text-shadow: 0 1px 14px rgba(16, 28, 44, 0.35);
 }
-.hero-mark::after { content: ""; position: absolute; inset: -12px; }
-.hero-mark:has(img) { bottom: calc(var(--title-pb) + 1.357 * var(--title-fs)); }
+.hero-mark::after { content: ""; position: absolute; inset: -14px; }
 .hero-mark img { display: block; height: calc(1.2 * var(--title-fs)); width: auto; }
 .hero-mark:hover span:first-child { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-@media (max-height: 480px) and (orientation: landscape) { .hero-mark { right: 92px; } }
+/* On a phone held sideways the photograph reaches the foot of the screen, and the WhatsApp button lies over it, level
+   with the tagline's second line. There the tagline's column and the mark end 92 px from the edge (the button's 24 +
+   52 px, plus 16 px), and the size cap is counted from that narrower column. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-stage { --title-fs: min(var(--fs-h1), calc((100vw - var(--gutter) - 92px) / 9.9)); }
+  .hero-title { padding-right: calc(92px - var(--gutter)); }
+  .hero-mark { margin-right: calc(92px - var(--gutter)); }
+}
 @media (max-width: 959px) {
-  .hero-stage { --photo-h: min(calc(100vw / 1.7), calc(100 * var(--svh) - var(--header-h))); height: calc(var(--header-h) + var(--photo-h)); }
+  .hero-stage { --photo-h: min(calc(100vw / 1.7), calc(100 * var(--svh) - var(--header-h))); --veil: 1.5; min-height: calc(var(--header-h) + var(--photo-h)); }
   /* overflow: the photograph, slightly enlarged while it settles, stays under the header's rule */
   .page-home .hero-media { inset: var(--header-h) 0 0; overflow: hidden; }
-  .page-home .hero-media::after {
-    background: linear-gradient(to top, rgba(16, 28, 44, 0.86) 0, rgba(16, 28, 44, 0.68) var(--text-top), rgba(16, 28, 44, 0) calc(var(--text-top) * 1.5));
-  }
+  .page-home .hero-media::after { background: none; }
 }
 .hero-sub { display: grid; gap: var(--s-4); padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 96px); }
 .hero-intro { max-width: 40em; }
@@ -1260,7 +1284,9 @@ html.menu-open .wa-float { display: none; }
 .cap-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .cap-row:hover::before, .cap-row:focus-visible::before { transform: scaleX(1); }
 .cap-row-num { font-family: var(--serif); font-style: italic; color: var(--bronze-ink); font-size: 1.125rem; }
-.cap-row-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); line-height: 1.12; text-wrap: balance; transition: color .3s var(--ease); }
+/* overflow-wrap: as for the headings (00-base.css), a word wider than its column ("Telecommunications" with a large
+   text size on a phone) breaks instead of widening the page */
+.cap-row-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; transition: color .3s var(--ease); }
 .cap-row-desc { grid-column: 2; margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem); line-height: 1.4; color: var(--ink-soft); max-width: 30em; }
 .cap-row-arrow { grid-column: 3; grid-row: 1; align-self: center; display: inline-flex; color: var(--bronze); }
 .cap-row-arrow .arrow { width: 26px; height: 26px; transition: transform .4s var(--ease); }
@@ -1368,6 +1394,7 @@ html.menu-open .wa-float { display: none; }
 .form-failure { margin-top: var(--s-3); }
 .form-success, .form-failure { padding: clamp(28px, 4vw, 40px); background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--bronze); }
 .form-failure { border-top-color: var(--error); }
+.form-mailto { border-top-color: var(--bronze); }
 .form-success:focus, .form-failure:focus { outline: none; }
 .form-success-title { margin: 0 0 8px; font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; color: var(--navy); }
 .form-success p:not(.form-success-title):not(.preview-note) { color: var(--ink-soft); max-width: 36em; }

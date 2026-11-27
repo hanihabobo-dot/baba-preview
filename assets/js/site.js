@@ -83,7 +83,8 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { closeMenu(false); }); });
-    window.addEventListener('resize', function () { if (!menu.hidden && window.matchMedia('(min-width: 1024px)').matches) closeMenu(false); });
+    // the width where the six links replace the menu button (00-base.css: 64 em, 1024 px at the default text size)
+    window.addEventListener('resize', function () { if (!menu.hidden && window.matchMedia('(min-width: 64em)').matches) closeMenu(false); });
   }
 
   /* ---------- Consent ----------
@@ -226,6 +227,23 @@
       form.hidden = true;
       if (el) { el.hidden = false; el.focus(); }
     }
+    // No form service on the live site: the enquiry goes into a new email in the visitor's own email app. The form
+    // stays filled in, and a note says where to write if no email opened.
+    function composeEmail(to) {
+      var subject = '', message = '', lines = [];
+      fields.forEach(function (f) {
+        var i = control(f);
+        if (!i || i.type === 'checkbox') return;
+        var v = i.value.trim();
+        if (i.name === 'subject') subject = v;
+        else if (i.name === 'message') message = v;
+        else if (v) lines.push((f.getAttribute('data-label') || i.name) + ': ' + v);
+      });
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\r\n') + '\r\n\r\n' + message);
+      var note = document.getElementById('enquiry-mailto');
+      if (note) { note.hidden = false; note.focus(); }
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var invalid = fields.filter(function (f) { return !validateField(f); });
@@ -259,6 +277,8 @@
       var hp = $('.hp input', form);
       if (hp && hp.value) return; // bot
       var endpoint = form.getAttribute('data-endpoint');
+      var mailto = form.getAttribute('data-mailto');
+      if (mailto) { composeEmail(mailto); return; }                       // live site without a form service
       if (!endpoint) { show(form.getAttribute('data-success')); return; } // preview: nothing is sent
       var button = $('button[type="submit"]', form);
       if (button) button.disabled = true;

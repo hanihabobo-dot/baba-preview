@@ -88,7 +88,9 @@
 .cap-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .cap-row:hover::before, .cap-row:focus-visible::before { transform: scaleX(1); }
 .cap-row-num { font-family: var(--serif); font-style: italic; color: var(--bronze-ink); font-size: 1.125rem; }
-.cap-row-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); line-height: 1.12; text-wrap: balance; transition: color .3s var(--ease); }
+/* overflow-wrap: as for the headings (00-base.css), a word wider than its column ("Telecommunications" with a large
+   text size on a phone) breaks instead of widening the page */
+.cap-row-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; transition: color .3s var(--ease); }
 .cap-row-desc { grid-column: 2; margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem); line-height: 1.4; color: var(--ink-soft); max-width: 30em; }
 .cap-row-arrow { grid-column: 3; grid-row: 1; align-self: center; display: inline-flex; color: var(--bronze); }
 .cap-row-arrow .arrow { width: 26px; height: 26px; transition: transform .4s var(--ease); }

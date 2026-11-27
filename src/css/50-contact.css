@@ -77,6 +77,7 @@
 .form-failure { margin-top: var(--s-3); }
 .form-success, .form-failure { padding: clamp(28px, 4vw, 40px); background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--bronze); }
 .form-failure { border-top-color: var(--error); }
+.form-mailto { border-top-color: var(--bronze); }
 .form-success:focus, .form-failure:focus { outline: none; }
 .form-success-title { margin: 0 0 8px; font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; color: var(--navy); }
 .form-success p:not(.form-success-title):not(.preview-note) { color: var(--ink-soft); max-width: 36em; }

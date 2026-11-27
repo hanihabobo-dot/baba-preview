@@ -1,0 +1,99 @@
+# Upload the production site to babalawfirm.net (the firm's hosting) over FTP with TLS.
+#
+# Settings > Secrets and variables > Actions:
+#   Secrets    FTP_HOST                the FTP server's name (babalawfirm.net, or the name the hosting company gives)
+#              FTP_USERNAME            the FTP account
+#              FTP_PASSWORD            its password (only ever stored here, never in the repository)
+#   Variables  FTP_REMOTE_DIR          the folder that babalawfirm.net shows, as the FTP account sees it: "/" when the
+#                                      account opens straight in it, "/public_html/" when public_html is inside
+#              AUTO_UPLOAD             "on": upload after every push to main. Anything else (or not set): only by hand
+#              FTP_VERIFY_CERTIFICATE  "no" only if the upload stops because the server's certificate names another
+#                                      host (the connection stays encrypted); not set means "yes"
+#
+# By hand: Actions > "Upload to babalawfirm.net" > Run workflow. The "dry run" box (ticked by default) only logs in and
+# lists what would be uploaded. Files are added or replaced, never deleted. Steps: src/package_production.py --dir
+# builds the site, src/upload_production.sh uploads it (both also run on a PC with Python 3 and lftp).
+name: Upload to babalawfirm.net
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: log in and list what would be uploaded, change nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-babalawfirm
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_UPLOAD == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check the settings
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR }}
+        run: |
+          missing=""
+          [ -n "$FTP_HOST" ] || missing="$missing secret FTP_HOST,"
+          [ -n "$FTP_USERNAME" ] || missing="$missing secret FTP_USERNAME,"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing secret FTP_PASSWORD,"
+          [ -n "$FTP_REMOTE_DIR" ] || missing="$missing variable FTP_REMOTE_DIR,"
+          if [ -n "$missing" ]; then
+            echo "::error::Not set yet:${missing%,}. Add them under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Get this commit
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          auth="Authorization: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.extraHeader=$auth" fetch -q --depth 1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%h %s'
+
+      - name: Build the production site
+        run: |
+          python3 src/package_production.py --dir "$RUNNER_TEMP/site"
+          if grep -rIl 'baba-preview' "$RUNNER_TEMP/site"; then
+            echo "::error::The production build mentions the preview address (files above); nothing was uploaded."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null && break
+            sleep 15
+          done
+          lftp --version | head -n 1
+
+      - name: Upload
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR }}
+          FTP_VERIFY_CERTIFICATE: ${{ vars.FTP_VERIFY_CERTIFICATE || 'yes' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            bash src/upload_production.sh "$RUNNER_TEMP/site" --dry-run
+            echo "Dry run: logged in; nothing was uploaded. The log lists what an upload would send." >> "$GITHUB_STEP_SUMMARY"
+          else
+            bash src/upload_production.sh "$RUNNER_TEMP/site"
+            echo "Uploaded $(git log -1 --format='%h (%s)') to babalawfirm.net. Check https://babalawfirm.net/" >> "$GITHUB_STEP_SUMMARY"
+          fi

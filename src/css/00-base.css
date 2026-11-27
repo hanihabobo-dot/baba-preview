@@ -333,19 +333,25 @@ main.has-overlay-header { padding-top: 0; }
 .menu-icon span { display: block; height: 1.5px; background: currentColor; }
 .menu-icon span:last-child { width: 70%; justify-self: end; }
 
-@media (min-width: 1024px) {
+/* The header's switch points are in em, so they move with the reader's default text size: at 16 px, 64 em is
+   1024 px, 73.74 em 1180 px and 30 em 480 px; with larger text the six links and the word "Menu" appear only where
+   they fit (also in 01-components.css and site.js). */
+@media (min-width: 64em) {
   .primary-nav { display: block; }
   .menu-toggle { display: none; }
 }
 /* Six items beside the logo: tighter spacing until 1180px (measured: one line, 59px from the logo at 1024) */
-@media (min-width: 1024px) and (max-width: 1179px) {
+@media (min-width: 64em) and (max-width: 73.74em) {
   .nav-list { gap: 18px; }
   .nav-list a { letter-spacing: 0.1em; }
 }
-@media (max-width: 420px) {
-  .brand-logo { height: 40px; }
+/* Phones: the menu button shows its icon alone below 480 px (screen readers still hear "Menu"). With the word
+   beside it, the 56 px logo and the button did not fit on the large iPhones (428 to 440 px wide). */
+@media (max-width: 63.99em) { .header-inner { gap: 16px; } }
+@media (max-width: 29.99em) {
   .menu-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 }
+@media (max-width: 420px) { .brand-logo { height: 40px; } }
 
 /* ---------- Mobile menu ---------- */
 .mobile-menu {
@@ -621,7 +627,8 @@ html.menu-open { overflow: hidden; }
   .btn { background: none !important; border: 1px solid #000 !important; }
   /* the home tagline and introduction are white on the photograph and on navy: black on paper, without the photo's height */
   .hero-title, .hero-mark, .hero-intro p { color: #000 !important; text-shadow: none !important; }
-  .hero-stage { height: auto !important; }
+  .hero-stage { min-height: 0 !important; padding-top: 0 !important; overflow: visible !important; }
+  .page-home .hero-content::before { display: none !important; }
   .hero-actions { display: none !important; }
 }
 
@@ -634,7 +641,8 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 599px) {
   .footer-top { padding-block: 48px 24px; row-gap: var(--s-3); }
   .footer-contact { display: flex; flex-wrap: wrap; column-gap: var(--s-3); }
-  .footer-legal { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s-4); }
+  /* minmax(0, ...): with a larger text size and forced text spacing the links wrap instead of widening the page */
+  .footer-legal { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: var(--s-4); }
 }
 
 /* A-12: with reduced motion, nothing slides */

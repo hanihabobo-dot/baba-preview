@@ -11,9 +11,15 @@ python3 src/build.py --set-password  # set or change the preview password, then 
 The production build also writes `.htaccess` for Apache / cPanel hosting (`production_htaccess()` in
 `build.py`): HTTPS and the bare domain, extensionless addresses, the 404 page, security headers (HSTS,
 nosniff, Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and compression.
-`src/package_production.py` makes the upload ZIP from a production build without touching the preview.
+`src/package_production.py` makes the upload ZIP from a production build without touching the preview
+(`--dir DIR` writes the same files into a folder instead).
 
-Python 3.9+ only; no other dependencies.
+Uploading: `.github/workflows/upload-production.yml` builds that folder and uploads it to the firm's hosting with
+`src/upload_production.sh` (FTP with TLS, through lftp). It runs by hand from the Actions tab (a dry run unless the
+box is cleared) and after every push to `main` once the repository variable `AUTO_UPLOAD` is `on`; the comments at
+its top list the secrets and variables it needs. It adds and replaces files and never deletes any.
+
+Python 3.9+ only; no other dependencies (uploading from a PC also needs lftp).
 
 ## Where things live
 
@@ -88,7 +94,9 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   make the repository private and host the preview behind a login (e.g. Cloudflare Pages with
   Cloudflare Access).
 - **Enquiry form**: set `FORM_ENDPOINT` to a handler that delivers to info@babalawfirm.net (and
-  confirm the mailbox is active). Without it the form validates and shows the confirmation only.
+  confirm the mailbox is active); the form posts to it with `Accept: application/json`, as form services
+  such as Formspree expect. Without it the preview shows the confirmation and sends nothing, and the live
+  site puts the enquiry into a new email in the visitor's own email app, with a note saying so.
 - **Map**: done. The firm confirmed the location on 19 October; `MAP` in `site_config.py` holds the
   office coordinates. The map loads only on request or with consent, with a "Get Directions" link.
   Because Google Maps is an optional technology, the consent banner is now shown, and the cookie scan

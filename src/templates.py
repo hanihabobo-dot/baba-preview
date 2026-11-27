@@ -1072,6 +1072,10 @@ def enquiry_form(ctx, page, fields):
 
     endpoint = f' action="{esc(C.FORM_ENDPOINT)}" data-endpoint="{esc(C.FORM_ENDPOINT)}"' if C.FORM_ENDPOINT else ""
     preview = (' data-preview="true"' if ctx.preview and not C.FORM_ENDPOINT else "")
+    # The live site without a form service: the enquiry goes into a new email in the visitor's own email app
+    # (assets/js/site.js), never a "Thank you" for a message that was not sent.
+    by_email = not ctx.preview and not C.FORM_ENDPOINT
+    mailto = f' data-mailto="{esc(C.EMAIL)}"' if by_email else ""
     rows = [
         '<div class="form-row form-row--2">'
         + field("enq-name", names[0], inp("enq-name", "name", req=True, auto="name", extra=' autocapitalize="words"'))
@@ -1093,11 +1097,17 @@ def enquiry_form(ctx, page, fields):
           <p class="field-error" id="enq-privacy-error"></p>
         </fieldset>''',
     ]
+    by_email_note = (f'''
+      <div class="form-failure form-mailto" id="enquiry-mailto" tabindex="-1" hidden role="status">
+        <p class="form-success-title">One more step</p>
+        <p>Your enquiry is ready in a new email to {C.EMAIL}. Please press Send in your email app. If no email opened,
+        write to <a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a> or call {tel_links("cred-sep")}.</p>
+      </div>''' if by_email else "")
     submit_label = "Submit Enquiry"
     success_note = ('<p class="preview-note">Preview: this form is not yet connected, so no message has been sent. '
                     'On the live website, enquiries are delivered to info@babalawfirm.net.</p>' if preview else "")
     return f'''
-      <form class="form enquiry-form" id="enquiry-form" method="post" novalidate data-form data-success="enquiry-success"{endpoint}{preview} aria-labelledby="send-an-enquiry">
+      <form class="form enquiry-form" id="enquiry-form" method="post" novalidate data-form data-success="enquiry-success"{endpoint}{preview}{mailto} aria-labelledby="send-an-enquiry">
         <div class="error-summary" data-error-summary tabindex="-1" hidden role="alert"></div>
         {"".join(rows)}
         <div class="hp" aria-hidden="true"><label for="enq-website">Leave this field empty</label><input type="text" id="enq-website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -1110,7 +1120,7 @@ def enquiry_form(ctx, page, fields):
       </div>
       <div class="form-failure" id="enquiry-failure" tabindex="-1" hidden role="alert">
         <p>Your enquiry could not be sent. Please email <a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a> or call {tel_links("cred-sep")}.</p>
-      </div>'''
+      </div>{by_email_note}'''
 
 
 # ---------------------------------------------------------------- legal pages, careers, sitemap, 404
