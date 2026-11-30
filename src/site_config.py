@@ -66,16 +66,16 @@ OPTIONAL_CATEGORIES = []   # e.g. [{"key": "analytics", "name": "Analytics", "de
 # ---------------------------------------------------------------- The Legal 500
 # A link to the firm's profile in The Legal 500 guide ("on": False hides it all; the build stops if "url" is missing),
 # switched on 30 November 2026 at the client's request (25 and 29 November: "Legal 500" at the foot of the home
-# photograph, opposite the tagline, and The Legal 500 on every page). "url" is the profile's About tab. The client's
-# notes of 24 November ask, following The Legal 500's logo rules, that the site neither describes the firm as
-# "ranked" or "recommended" nor uses their logos unless the firm is actually ranked, so the site shows text. Each
-# opens the profile in a new tab:
-#   - the home photograph: "Legal 500" at its foot, on the right, as plain text in the site's own type, never their
-#     lettering;
-#   - every page: "The Legal 500" under the logo in the footer;
+# photograph, opposite the tagline, and The Legal 500 on every page). "url" is the profile's About tab. Each opens the
+# profile in a new tab:
+#   - the home photograph: the wordmark "Legal500" at its foot, on the right;
+#   - every page: the same wordmark under the logo in the footer;
 #   - Our Firm: the line "firm_line" under the introduction.
+# The wordmark is lettering in the site's own serif, "Legal" regular and "500" bold, in the style the client asked for
+# on 30 November 2026; screen readers hear "Legal 500". The site never describes the firm as "ranked" or
+# "recommended" (the client's notes of 24 November).
 # "badge": a logo file that The Legal 500 supplies to the firm for its use, e.g. "assets/img/legal500/badge.svg"; it
-# then replaces the text on the home photograph and in the footer. "" keeps the text.
+# then replaces the wordmark on the home photograph and in the footer. "" keeps the wordmark.
 LEGAL500 = {
     "on": True,
     "url": "https://www.legal500.com/firms/baba-law-firm/c-syria/about",

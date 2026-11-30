@@ -271,13 +271,15 @@ def legal500_line():
             f'</span></span>{EXT}</a></p>')
 
 
-def legal500_mark(frm, cls, text):
-    """The firm's page in The Legal 500, opening in a new tab: the badge if one is set, else `text`; "" while off."""
+def legal500_mark(frm, cls, label):
+    """The firm's page in The Legal 500, opening in a new tab: the badge if one is set, else the wordmark "Legal500"
+    in the site's serif ("Legal" regular, "500" bold), which screen readers hear as `label`; "" while off."""
     if not legal500_on():
         return ""
     L = C.LEGAL500
     inner = (f'<img src="{esc(rel(frm, L["badge"]))}" alt="{esc(L["badge_alt"])}" decoding="async">' if L["badge"]
-             else f'<span>{esc(text)}</span>')
+             else f'<span class="l500-word" aria-hidden="true">Legal<span class="l500-num">500</span></span>'
+                  f'<span class="visually-hidden">{esc(label)}</span>')
     return (f'<a class="{cls}" href="{esc(L["url"])}" target="_blank" rel="noopener">{inner}'
             f'<span class="visually-hidden"> (opens in a new tab)</span></a>')
 
@@ -420,8 +422,8 @@ def render_home(ctx, page):
     d = page["doc"]
     h = page["href"]
     intro = "".join(para(b.text) for b in d.intro if b.kind == "p")
-    # The photograph with the tagline at its foot, bottom left, and (C.LEGAL500) "Legal 500" bottom right, as in the
-    # client's mock-up (requests of 25 and 29 November 2026); the introduction and buttons follow on navy.
+    # The photograph with the tagline at its foot, bottom left, and (C.LEGAL500) the wordmark "Legal500" bottom right,
+    # as in the client's mock-up (requests of 25, 29 and 30 November 2026); the introduction and buttons follow on navy.
     hero = f'''
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-stage">

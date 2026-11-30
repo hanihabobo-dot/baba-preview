@@ -52,12 +52,12 @@
   text-shadow: 0 1px 14px rgba(16, 28, 44, 0.35);
 }
 .hero-title .line { display: block; }
-/* "Legal 500" on the right, on the line of "Syrian Law." as in the client's sketch ("Syrian Law.   Legal 500" over
-   "International Perspective."): there it never meets the long line on a phone. It is set in the tagline's serif, with
-   lining figures (the serif's own figures are old-style, "5oo"); a badge image stands on the baseline, 1.2 times the
+/* The Legal 500 wordmark on the right, on the line of "Syrian Law." as in the client's sketch ("Syrian Law.   Legal 500"
+   over "International Perspective."): there it never meets the long line on a phone. It is about two thirds of the
+   tagline's size (the letters: .l500-word in 00-base.css); a badge image stands on the baseline, 1.2 times the
    tagline's size high. The ::after makes the tap target at least 44 px high. */
 .hero-mark {
-  --mark-fs: clamp(1rem, 0.75rem + 1.3vw, 2.25rem);
+  --mark-fs: max(1.25rem, calc(0.64 * var(--title-fs)));
   grid-area: 1 / 1; align-self: baseline; justify-self: end; position: relative;
   color: #fff; text-decoration: none; font-family: var(--serif); font-weight: 500; font-size: var(--mark-fs); line-height: var(--title-lh);
   font-variant-numeric: lining-nums;
@@ -65,7 +65,7 @@
 }
 .hero-mark::after { content: ""; position: absolute; inset: -14px; }
 .hero-mark img { display: block; height: calc(1.2 * var(--title-fs)); width: auto; }
-.hero-mark:hover span:first-child { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.hero-mark:hover .l500-word { text-decoration: underline; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
 /* On a phone held sideways the photograph reaches the foot of the screen, and the WhatsApp button lies over it, level
    with the tagline's second line. There the tagline's column and the mark end 92 px from the edge (the button's 24 +
    52 px, plus 16 px), and the size cap is counted from that narrower column. */

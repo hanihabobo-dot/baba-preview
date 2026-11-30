@@ -550,9 +550,13 @@ html.menu-open { overflow: hidden; }
 @media (min-width: 1100px) { .footer-top { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); align-items: start; } }
 .footer-brand .brand { color: var(--ivory); }
 .site-footer .brand-logo { height: 52px; }
-/* The Legal 500 under the logo (C.LEGAL500 in site_config.py) */
-.footer-l500 { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 14px; color: var(--stone); font-size: var(--fs-small); text-decoration: none; transition: color .3s var(--ease); }
-.footer-l500:hover { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--bronze-light); }
+/* The Legal 500 wordmark (C.LEGAL500 in site_config.py, when no badge file is set): "Legal" regular and "500" bold in
+   the site's serif, set close, with lining figures (the serif's own figures are old-style, "5oo") */
+.l500-word { font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums; letter-spacing: -0.01em; white-space: nowrap; }
+.l500-num { font-weight: 700; letter-spacing: 0; }
+/* The wordmark under the logo in the footer, in the logo's ivory */
+.footer-l500 { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 10px; color: var(--ivory); font-size: 1.75rem; line-height: 1; text-decoration: none; transition: color .3s var(--ease); }
+.footer-l500:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--bronze-light); text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 .footer-l500 img { display: block; height: 56px; width: auto; }
 .footer-place { margin: 12px 0 0; color: var(--stone); font-size: var(--fs-small); }
 .footer-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-3); }
