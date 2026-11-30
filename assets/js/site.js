@@ -22,6 +22,7 @@
     confirm: 'Please confirm to continue.',
     email: 'Enter an email address in the format name@example.com.',
     tel: 'Enter a telephone number using digits, spaces and an optional +.',
+    emailRefused: 'This email address could not be accepted. Please check it for typing errors.',
     summary: 'Please correct the following',
     map: 'Map'
   };
@@ -274,21 +275,41 @@
         return;
       }
       if (summary) summary.hidden = true;
+      var button = $('button[type="submit"]', form);
+      var fail = document.getElementById('enquiry-failure');
+      function failed() {                                        // the form stays, so the visitor can retry
+        if (button) button.disabled = false;
+        if (fail) { fail.hidden = false; fail.focus(); }
+      }
       var hp = $('.hp input', form);
-      if (hp && hp.value) return; // bot
+      if (hp && hp.value) { failed(); return; }                  // the hidden field is filled in: nothing is sent
       var endpoint = form.getAttribute('data-endpoint');
       var mailto = form.getAttribute('data-mailto');
       if (mailto) { composeEmail(mailto); return; }                       // live site without a form service
       if (!endpoint) { show(form.getAttribute('data-success')); return; } // preview: nothing is sent
-      var button = $('button[type="submit"]', form);
+      if (fail) fail.hidden = true;                              // a new try clears the note of a failed one
       if (button) button.disabled = true;
+      // Sent only when the answer says so ({"ok": true}); an error page, a redirect to another page or a script
+      // that did not run is not.
       fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); show(form.getAttribute('data-success')); })
-        .catch(function () {
-          if (button) button.disabled = false;
-          var fail = document.getElementById('enquiry-failure');
-          if (fail) { fail.hidden = false; fail.focus(); }      // the form stays, so the visitor can retry
-        });
+        .then(function (r) {
+          return r.json().then(function (d) {
+            if (r.ok && d && d.ok === true) { show(form.getAttribute('data-success')); return; }
+            var email = $('input[type="email"]', form);
+            var field = email && email.closest('.field');
+            if (d && d.code === 'invalid-email' && field) {      // the server checks addresses more strictly
+              if (button) button.disabled = false;
+              field.classList.add('is-invalid');
+              email.setAttribute('aria-invalid', 'true');
+              var err = $('.field-error', field);
+              if (err) err.textContent = MSG.emailRefused;
+              email.focus();
+              return;
+            }
+            failed();
+          });
+        })
+        .catch(failed);
     });
   });
 

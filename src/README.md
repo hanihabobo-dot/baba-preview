@@ -10,7 +10,8 @@ python3 src/build.py --set-password  # set or change the preview password, then 
 
 The production build also writes `.htaccess` for Apache / cPanel hosting (`production_htaccess()` in
 `build.py`): HTTPS and the bare domain, extensionless addresses, the 404 page, security headers (HSTS,
-nosniff, Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and compression.
+nosniff, Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and compression,
+and `enquiry.php`, the Contact form's mail script (from `src/php/enquiry.php`, see "Enquiry form" below).
 `src/package_production.py` makes the upload ZIP from a production build without touching the preview
 (`--dir DIR` writes the same files into a folder instead).
 
@@ -29,6 +30,7 @@ Python 3.9+ only; no other dependencies (uploading from a PC also needs lftp).
 | Titles and meta descriptions (Dr. Baba's tables) | `src/seo.json` |
 | Contact details, map pin, form endpoint, cookie register, Legal 500 switch, photographs, portraits, capability groups | `src/site_config.py` |
 | Page layouts | `src/templates.py` |
+| The live Contact form's mail script (PHP) | `src/php/enquiry.php` |
 | Styles (concatenated into `assets/css/site.css`) | `src/css/*.css` |
 | Behaviour (menu, consent, form, map, WhatsApp button above the cookie banner) | `assets/js/site.js` |
 
@@ -93,10 +95,25 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   directly, and the repository is public. For real authentication until launch, as the notes ask,
   make the repository private and host the preview behind a login (e.g. Cloudflare Pages with
   Cloudflare Access).
-- **Enquiry form**: set `FORM_ENDPOINT` to a handler that delivers to info@babalawfirm.net (and
-  confirm the mailbox is active); the form posts to it with `Accept: application/json`, as form services
-  such as Formspree expect. Without it the preview shows the confirmation and sends nothing, and the live
-  site puts the enquiry into a new email in the visitor's own email app, with a note saying so.
+- **Enquiry form**: on the live site the form posts to `enquiry.php` (`FORM_HANDLER` in `site_config.py`), a
+  PHP script on the firm's own hosting that emails each enquiry to info@babalawfirm.net with PHP's `mail()`
+  (the server's own mail system) and to no other address; the visitor's address goes in Reply-To. The build
+  writes it from `src/php/enquiry.php` with the address, name, domain and telephone filled in. It refuses
+  posts from other websites, oversized or incomplete enquiries, and more than 5 sent enquiries an hour from
+  one visitor address (an IPv6 address by its /64 network) or 20 an hour from all visitors together, which
+  keeps a flood from filling the mailbox or using up the hosting's hourly email allowance. The counts are
+  small files holding only times, named by a hash of the address, in a folder of the hosting account's own
+  (mode 0700) in the server's temporary folder; a count goes with the first enquiry more than an hour after
+  its last one. Without such a folder there is no limit, and the error log says so. It drops what fills the
+  hidden spam-trap field (`extra`), and answers the form's script with JSON (a short page without
+  JavaScript). The "Thank you" shows only on `{"ok": true}`, once the mail system has accepted the message;
+  otherwise the form stays and a note gives the email address and telephone numbers, and an address that
+  the server's stricter check refuses is marked at its field. The field lengths it accepts match the form's
+  `maxlength` values. Needs PHP 7.2 or later. After the first upload, send one test enquiry and check that it
+  arrives at info@ (and not in spam). The preview (GitHub Pages runs no PHP) shows the confirmation and sends
+  nothing. `FORM_ENDPOINT` can name an outside form service instead (it takes precedence; it must answer
+  `{"ok": true}` as Formspree does); with neither, the live form puts the enquiry into a new email in the
+  visitor's own email app.
 - **Map**: done. The firm confirmed the location on 19 October; `MAP` in `site_config.py` holds the
   office coordinates. The map loads only on request or with consent, with a "Get Directions" link.
   Because Google Maps is an optional technology, the consent banner is now shown, and the cookie scan

@@ -40,8 +40,12 @@ MAP = {
 }
 
 # ---------------------------------------------------------------- enquiry form
-# The preview cannot send email. Set an endpoint (for example a form service or
-# the production CMS handler) that delivers submissions to info@babalawfirm.net.
+# The live site's form posts to FORM_HANDLER, a PHP script on the firm's own hosting that emails each enquiry to
+# EMAIL (written by src/build.py --production from src/php/enquiry.php; since 30 November 2026).
+# "" = no script: the live form opens the enquiry in the visitor's own email app instead. The preview cannot send
+# email (GitHub Pages runs no PHP), so its form says that nothing was sent.
+FORM_HANDLER = "enquiry.php"
+# An outside form service's address instead, for both builds; it takes precedence over FORM_HANDLER. "" = none.
 FORM_ENDPOINT = ""
 
 # ---------------------------------------------------------------- cookie register

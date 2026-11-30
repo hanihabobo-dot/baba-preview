@@ -1072,27 +1072,32 @@ def enquiry_form(ctx, page, fields):
         a = f' autocomplete="{auto}"' if auto else ""
         return f'<input class="input" type="{typ}" id="{fid}" name="{name}"{r}{a} aria-describedby="{fid}-error"{extra}>'
 
-    endpoint = f' action="{esc(C.FORM_ENDPOINT)}" data-endpoint="{esc(C.FORM_ENDPOINT)}"' if C.FORM_ENDPOINT else ""
-    preview = (' data-preview="true"' if ctx.preview and not C.FORM_ENDPOINT else "")
-    # The live site without a form service: the enquiry goes into a new email in the visitor's own email app
+    # Where the form sends: a form service (C.FORM_ENDPOINT), else on the live site the firm's own PHP script
+    # (C.FORM_HANDLER, written by build.py). The preview sends nothing and says so.
+    target = C.FORM_ENDPOINT or (rel(page["href"], C.FORM_HANDLER) if ctx.production and C.FORM_HANDLER else "")
+    endpoint = f' action="{esc(target)}" data-endpoint="{esc(target)}"' if target else ""
+    preview = (' data-preview="true"' if ctx.preview and not target else "")
+    # The live site with neither: the enquiry goes into a new email in the visitor's own email app
     # (assets/js/site.js), never a "Thank you" for a message that was not sent.
-    by_email = not ctx.preview and not C.FORM_ENDPOINT
+    by_email = not ctx.preview and not target
     mailto = f' data-mailto="{esc(C.EMAIL)}"' if by_email else ""
+    # The maxlength values match the longest lengths that src/php/enquiry.php accepts (FIELDS there). The hidden
+    # spam-trap field below is named "extra" (TRAP there), a name that autofill and password managers leave alone.
     rows = [
         '<div class="form-row form-row--2">'
-        + field("enq-name", names[0], inp("enq-name", "name", req=True, auto="name", extra=' autocapitalize="words"'))
-        + field("enq-org", names[1], inp("enq-org", "organisation", auto="organization"))
+        + field("enq-name", names[0], inp("enq-name", "name", req=True, auto="name", extra=' autocapitalize="words" maxlength="200"'))
+        + field("enq-org", names[1], inp("enq-org", "organisation", auto="organization", extra=' maxlength="200"'))
         + "</div>",
         '<div class="form-row form-row--2">'
-        + field("enq-email", names[2], inp("enq-email", "email", "email", req=True, auto="email", extra=' spellcheck="false"'))
-        + field("enq-tel", names[3], inp("enq-tel", "telephone", "tel", auto="tel", extra=' inputmode="tel"'))
+        + field("enq-email", names[2], inp("enq-email", "email", "email", req=True, auto="email", extra=' spellcheck="false" maxlength="254"'))
+        + field("enq-tel", names[3], inp("enq-tel", "telephone", "tel", auto="tel", extra=' inputmode="tel" maxlength="40"'))
         + "</div>",
         '<div class="form-row form-row--2">'
         + field("enq-area", names[4], f'<select class="select" id="enq-area" name="area" aria-describedby="enq-area-error"><option value="">Select…</option>{area_opts}</select>')
         + field("enq-lang", names[5], f'<select class="select" id="enq-lang" name="language" aria-describedby="enq-lang-error"><option value="">Select…</option>{lang_opts}</select>')
         + "</div>",
-        field("enq-subject", names[6], inp("enq-subject", "subject", req=True), full=True),
-        field("enq-message", names[7], '<textarea class="textarea" id="enq-message" name="message" required aria-describedby="enq-message-error" rows="7"></textarea>', full=True),
+        field("enq-subject", names[6], inp("enq-subject", "subject", req=True, extra=' maxlength="200"'), full=True),
+        field("enq-message", names[7], '<textarea class="textarea" id="enq-message" name="message" required maxlength="8000" aria-describedby="enq-message-error" rows="7"></textarea>', full=True),
         f'''<fieldset class="field field--consent" data-label="{esc(ack_legend)}">
           <legend>{esc(ack_legend)}{' <span class="req" aria-hidden="true">*</span>' if req_ack else ""}</legend>
           <label class="check"><input type="checkbox" id="enq-privacy" name="privacy" value="yes"{" required" if req_ack else ""} aria-describedby="enq-privacy-error"><span>{ack_html}</span></label>
@@ -1112,7 +1117,7 @@ def enquiry_form(ctx, page, fields):
       <form class="form enquiry-form" id="enquiry-form" method="post" novalidate data-form data-success="enquiry-success"{endpoint}{preview}{mailto} aria-labelledby="send-an-enquiry">
         <div class="error-summary" data-error-summary tabindex="-1" hidden role="alert"></div>
         {"".join(rows)}
-        <div class="hp" aria-hidden="true"><label for="enq-website">Leave this field empty</label><input type="text" id="enq-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="enq-extra">Leave this field empty</label><input type="text" id="enq-extra" name="extra" tabindex="-1" autocomplete="off"></div>
         <div class="form-submit"><button class="btn btn--primary" type="submit"><span>{submit_label}</span>{ARROW}</button></div>
       </form>
       <div class="form-success" id="enquiry-success" tabindex="-1" hidden role="status">

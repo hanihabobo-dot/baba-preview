@@ -13,6 +13,7 @@ Login:   src/preview-login.json (the preview password as a salted PBKDF2 hash, n
 import getpass
 import hashlib
 import json
+import re
 import secrets
 import shutil
 import sys
@@ -48,7 +49,16 @@ Options -MultiViews -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# The PHP error log that cPanel writes beside a script is not for visitors (and the rewrite rule below refuses it
+# too, on servers that skip this block).
+<Files "error_log">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>
+
 RewriteEngine On
+RewriteRule (^|/)error_log$ - [F]
 # HTTPS and the bare domain (www.{host} -> {host}). Certificate checks under /.well-known/ are left alone, so the
 # host's automatic certificate (AutoSSL / Let's Encrypt) can renew over plain HTTP.
 RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
@@ -109,6 +119,25 @@ RewriteRule ^([^.]+)$ $1.html [L]
   </IfModule>
 </IfModule>
 """
+
+
+def enquiry_script():
+    """src/php/enquiry.php with the firm's address, name, host and telephone filled in. Each value must have the form
+    the script relies on (it goes into a PHP string, an email header and the sendmail command line)."""
+    values = {  # key: (value, form)
+        "TO": (C.EMAIL, r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+"),
+        "SITE": (C.SITE_NAME, r"[A-Za-z0-9][A-Za-z0-9 .&-]*"),
+        "HOST": (C.DOMAIN.split("://", 1)[1], r"[a-z0-9-]+(\.[a-z0-9-]+)+"),
+        "PHONE": (C.PHONES[0][0], r"\+?[0-9 ]+"),
+    }
+    php = (SRC / "php" / "enquiry.php").read_text(encoding="utf-8")
+    for key, (value, form) in values.items():
+        if not re.fullmatch(form, value):
+            raise SystemExit(f"enquiry.php: {key} does not have the expected form: {value!r}")
+        php = php.replace("{{" + key + "}}", value)
+    if "{{" in php:
+        raise SystemExit("enquiry.php: a {{...}} value was not filled in")
+    return php
 
 
 def registry():
@@ -224,6 +253,13 @@ def build(production=False):
         htaccess.write_text(production_htaccess(), encoding="utf-8")
     else:
         htaccess.unlink(missing_ok=True)
+
+    # The enquiry form's PHP script (C.FORM_HANDLER), live site only: GitHub Pages runs no PHP.
+    handler = ROOT / C.FORM_HANDLER if C.FORM_HANDLER else None
+    if handler and production and not C.FORM_ENDPOINT:
+        handler.write_text(enquiry_script(), encoding="utf-8")
+    elif handler:
+        handler.unlink(missing_ok=True)
 
     # Stylesheet: concatenate the partials.
     css_parts = sorted((SRC / "css").glob("*.css"))
