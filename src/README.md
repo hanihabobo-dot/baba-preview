@@ -119,22 +119,26 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   `assets/img/photos/` as `{key}-{width}.avif/.webp/.jpg`, so the pages load nothing from third parties. Replace each
   with its original when it arrives, under the same name, in the same three formats (the build uses the widths it finds
   on disk), and adjust `alt` and `pos`. Only compressed copies (sent over WhatsApp) have arrived so far:
-  - `hero` (home) and `panorama` (Visit Our Office band on Contact, which uses the `hero` files through `"file"`):
-    Damascus at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm. 1280 px only, so the hero is
-    soft on large and high-density screens: the licensed full-size file is needed (640-2400 px for the hero).
+  - `hero` (home): Damascus at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm. 1280 px only, so
+    the hero is soft on large and high-density screens: the licensed full-size file is needed (640-2400 px).
+  - `panorama` (Visit Our Office band on Contact, since 30 November 2026): Damascus at night below Mount Qasioun, the
+    Unsplash photograph that was the home hero until 25 November (2400 px, Unsplash licence), so Home and Contact no
+    longer show the same photograph.
   - The arched photographs beside the page titles, placed by `PAGE_PHOTOS`: `office` (Contact, the firm's own
     photograph), `hejaz` (Capabilities), `umayyad` (Industries) and `central-bank` (Regulatory Compliance & Sanctions),
-    cropped to 4:5 as in the client's document of 25 November 2026. The last three are stills from the firm's film of
-    Damascus, used at the firm's request. 420-784 px wide after cropping.
+    cropped to 4:5 as in the client's document of 25 November 2026. `umayyad` and `central-bank` are stills from the
+    firm's film of Damascus, used at the firm's request; `hejaz` is the street view of the station the client sent on
+    30 November, cropped around the station. 420-784 px wide after cropping.
   - `door`, `street` (21 November) and Tawfeeq Baba's two certificates under Our Heritage on Our Firm (`cert-licence`,
     `cert-bar`, captions in `FIRM_CERTIFICATES`; straightened out of one photograph of both frames, about 700 px wide
     each; each picture opens its largest JPEG for reading). Replace the certificates with scans when they arrive.
   Portraits: `PORTRAITS[...]["src"]`, served as AVIF/WebP with a JPEG fallback at 640 and 800 px.
-- **The Legal 500**: `LEGAL500` in `site_config.py`, an optional link to the firm's page in the guide, is off. Switch
-  it on only when the client asks, with `url` set to that page: the home photograph then shows "Legal 500" at its foot
-  on the right, the footer of every page "The Legal 500", and Our Firm a line linking to the firm's page. The client's
-  notes of 24 November ask, following The Legal 500's logo rules, not to describe the firm as "ranked" or
-  "recommended" and not to use their logos unless the firm is actually ranked; set `badge` to a logo file only then.
+- **The Legal 500**: `LEGAL500` in `site_config.py` links to the firm's profile in the guide (on since 30 November
+  2026, at the client's request): the home photograph shows "Legal 500" at its foot on the right, the footer of every
+  page "The Legal 500", and Our Firm a line linking to the profile. Check before launch that `url` (the profile's
+  About tab) still opens. The client's notes of 24 November ask, following The Legal 500's logo rules, not to
+  describe the firm as "ranked" or "recommended" and not to use their logos unless the firm is actually ranked; set
+  `badge` to a logo file only then.
 - **careers@babalawfirm.net**: confirm it is active and monitored.
 
 ## Dated information (review every three months)

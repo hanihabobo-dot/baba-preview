@@ -1,7 +1,7 @@
 # Upload the production site to babalawfirm.net (the firm's hosting) over FTP with TLS.
 #
 # Settings > Secrets and variables > Actions:
-#   Secrets    FTP_HOST                the FTP server's name (babalawfirm.net, or the name the hosting company gives)
+#   Secrets    FTP_HOST                the FTP server's name: ftp.babalawfirm.net (explicit FTPS on port 21, the default)
 #              FTP_USERNAME            the FTP account
 #              FTP_PASSWORD            its password (only ever stored here, never in the repository)
 #   Variables  FTP_REMOTE_DIR          the folder that babalawfirm.net shows, as the FTP account sees it: "/" when the

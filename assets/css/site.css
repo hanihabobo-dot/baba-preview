@@ -1411,8 +1411,9 @@ html.menu-open .wa-float { display: none; }
 /* ---------- Visit Our Office + Other Enquiries ---------- */
 .visit-grid { display: grid; gap: var(--s-6) var(--col-gap); align-items: stretch; }
 @media (min-width: 1024px) { .visit-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(48px, 7vw, 112px); } }
-/* Visit Our Office opens with the dusk panorama as a full-width navy band that carries the section heading, like
-   the home hero: the picture runs edge to edge under a navy veil (text at >= 4.5:1), so it reads as part of the page. */
+/* Visit Our Office opens with the night photograph of Damascus as a full-width navy band that carries the section
+   heading, like the home hero: the picture runs edge to edge under a navy veil (text at >= 4.5:1), so it reads as part
+   of the page. */
 .visit { padding-top: 0; }
 .visit-band { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(280px, 32vw, 440px);
   margin-bottom: var(--section); padding-block: clamp(40px, 5vw, 72px); background: var(--navy); color: var(--ivory); }
