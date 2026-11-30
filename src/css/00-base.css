@@ -550,7 +550,7 @@ html.menu-open { overflow: hidden; }
 @media (min-width: 1100px) { .footer-top { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); align-items: start; } }
 .footer-brand .brand { color: var(--ivory); }
 .site-footer .brand-logo { height: 52px; }
-/* The Legal 500 under the logo (C.LEGAL500 in site_config.py, off by default) */
+/* The Legal 500 under the logo (C.LEGAL500 in site_config.py) */
 .footer-l500 { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 14px; color: var(--stone); font-size: var(--fs-small); text-decoration: none; transition: color .3s var(--ease); }
 .footer-l500:hover { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--bronze-light); }
 .footer-l500 img { display: block; height: 56px; width: auto; }

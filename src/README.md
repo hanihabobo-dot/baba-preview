@@ -128,7 +128,7 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
     photograph), `hejaz` (Capabilities), `umayyad` (Industries) and `central-bank` (Regulatory Compliance & Sanctions),
     cropped to 4:5 as in the client's document of 25 November 2026. `umayyad` and `central-bank` are stills from the
     firm's film of Damascus, used at the firm's request; `hejaz` is the street view of the station the client sent on
-    30 November, cropped around the station. 420-784 px wide after cropping.
+    30 November, cropped around the station, used at the firm's request. 420-784 px wide after cropping.
   - `door`, `street` (21 November) and Tawfeeq Baba's two certificates under Our Heritage on Our Firm (`cert-licence`,
     `cert-bar`, captions in `FIRM_CERTIFICATES`; straightened out of one photograph of both frames, about 700 px wide
     each; each picture opens its largest JPEG for reading). Replace the certificates with scans when they arrive.
@@ -138,7 +138,7 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   page "The Legal 500", and Our Firm a line linking to the profile. Check before launch that `url` (the profile's
   About tab) still opens. The client's notes of 24 November ask, following The Legal 500's logo rules, not to
   describe the firm as "ranked" or "recommended" and not to use their logos unless the firm is actually ranked; set
-  `badge` to a logo file only then.
+  `badge` only to a logo file that The Legal 500 supplies for the firm's use.
 - **careers@babalawfirm.net**: confirm it is active and monitored.
 
 ## Dated information (review every three months)

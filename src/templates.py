@@ -248,7 +248,7 @@ def cta_href(ctx, page, label):
     return rel(page["href"], CTA_TARGETS[label])
 
 
-# ---------------------------------------------------------------- The Legal 500 (C.LEGAL500, off by default)
+# ---------------------------------------------------------------- The Legal 500 (C.LEGAL500; "on": False hides it)
 
 def legal500_on():
     """True once C.LEGAL500 is switched on; stops the build if it is on without the firm's page (or its badge file)."""
@@ -420,8 +420,8 @@ def render_home(ctx, page):
     d = page["doc"]
     h = page["href"]
     intro = "".join(para(b.text) for b in d.intro if b.kind == "p")
-    # The photograph with the tagline at its foot, bottom left, and (C.LEGAL500, off by default) "Legal 500" bottom
-    # right, as in the client's mock-up (request of 25 November 2026); the introduction and buttons follow on navy.
+    # The photograph with the tagline at its foot, bottom left, and (C.LEGAL500) "Legal 500" bottom right, as in the
+    # client's mock-up (requests of 25 and 29 November 2026); the introduction and buttons follow on navy.
     hero = f'''
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-stage">
