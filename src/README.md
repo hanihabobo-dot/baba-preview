@@ -140,8 +140,8 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
     2560 px file the client sent on 2 December 2026 (same framing as the 1280 px copy before it), at 640-2400 px.
   - `panorama` (Visit Our Office band on Contact, since 30 November 2026): Damascus at night below Mount Qasioun, the
     Unsplash photograph that was the home hero until 25 November (2400 px, Unsplash licence), so Home and Contact no
-    longer show the same photograph. Positioned at `50% 62%`, and at `50% 70%` from 1300 px (50-contact.css), to show
-    the lit city below the hills with the band's label readable (2 December).
+    longer show the same photograph. Positioned at `50% 90%` (2 December), so the lit city fills the band and its
+    label stands on the dark slope at the bottom left.
   - The arched photographs beside the page titles, placed by `PAGE_PHOTOS`: `office` (Contact, the firm's own
     photograph), `hejaz` (Capabilities), `umayyad` (Industries) and `central-bank` (Regulatory Compliance & Sanctions),
     cropped to 4:5 as in the client's document of 25 November 2026, and `street` (Our Firm, moved up from Our
