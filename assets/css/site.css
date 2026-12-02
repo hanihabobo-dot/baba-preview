@@ -880,7 +880,7 @@ html.menu-open .wa-float { display: none; }
    scale, line height and spacing; client's request of 26 November 2026). Its size is capped by the width of the
    screen, so "International Perspective." stays on one line on any phone, also with a larger default text size; with
    forced text spacing, or in a fallback font before the serif has loaded, it wraps instead of being cut. With
-   C.LEGAL500 switched on, "Legal 500" stands bottom right.
+   C.LEGAL500 switched on, "Legal 500" stands bottom right, on the tagline's last line.
    The introduction and the buttons follow on navy, under the photograph.
    The photograph (about 1.7:1) is shown edge to edge. From 960 px the header lies over its sky, and it ends 200 px
    above the foot of the screen, so that the introduction and the buttons show in the first screen (about 2.1:1 on a
@@ -912,23 +912,34 @@ html.menu-open .wa-float { display: none; }
 }
 /* From 960 px a lighter veil at the top keeps the header legible over the sky */
 .page-home .hero-media::after { background: linear-gradient(to bottom, rgba(16, 28, 44, 0.5) 0, rgba(16, 28, 44, 0) 22%); }
-/* The tagline and the Legal 500 mark share one grid cell and stand on one baseline, that of the first line */
+/* The tagline and, with C.LEGAL500 on, the Legal 500 wordmark stand side by side at the foot of the photograph, on the
+   baseline of the tagline's last line, as on the site the client pointed to on 2 December 2026 (until then the mark
+   stood on the line of "Syrian Law."). Browsers without "last baseline" align their bottoms instead. */
 .page-home .hero-content { position: relative; display: grid; padding-top: 0; padding-bottom: var(--title-pb); }
 .hero-title {
-  grid-area: 1 / 1; align-self: baseline;
+  align-self: end; align-self: last baseline;
   margin: 0; font-family: var(--serif); font-weight: 500; color: #fff;
   font-size: var(--title-fs); line-height: var(--title-lh); letter-spacing: -0.01em;
   text-wrap: balance; overflow-wrap: break-word;
   text-shadow: 0 1px 14px rgba(16, 28, 44, 0.35);
 }
 .hero-title .line { display: block; }
-/* The Legal 500 wordmark on the right, on the line of "Syrian Law." as in the client's sketch ("Syrian Law.   Legal 500"
-   over "International Perspective."): there it never meets the long line on a phone. It is about two thirds of the
-   tagline's size (the letters: .l500-word in 00-base.css); a badge image stands on the baseline, 1.2 times the
-   tagline's size high. The ::after makes the tap target at least 44 px high. */
+/* The wordmark is 0.64 of the tagline's size (the letters: .l500-word in 00-base.css) and has its own column on the
+   right, so the tagline never runs under it (it wraps instead, with forced text spacing or in a fallback font). Where
+   the screen's width caps the tagline's size (phones), the cap leaves room for the wordmark's column too, so that
+   "International Perspective." and the wordmark share the last line: the tagline is then about a fifth smaller than
+   without the mark, and the mark smaller with it (the client found both too large on phones, 2 December 2026).
+   A badge image stands on the baseline, 1.2 times the tagline's size high. The ::after makes the tap target at least
+   44 px high. */
+.hero-stage--mark {
+  --mark-gap: clamp(14px, 2vw, 32px);
+  /* 12.2 em: "International Perspective." (9.8 em) and the wordmark (3.47 em x 0.64 = 2.22 em), plus about one per cent */
+  --title-fs: min(var(--fs-h1), calc((100vw - 2 * var(--gutter) - var(--mark-gap)) / 12.2));
+}
+.hero-stage--mark .hero-content { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--mark-gap); }
 .hero-mark {
-  --mark-fs: max(1.25rem, calc(0.64 * var(--title-fs)));
-  grid-area: 1 / 1; align-self: baseline; justify-self: end; position: relative;
+  --mark-fs: calc(0.64 * var(--title-fs));
+  align-self: end; align-self: last baseline; justify-self: end; position: relative;
   color: #fff; text-decoration: none; font-family: var(--serif); font-weight: 500; font-size: var(--mark-fs); line-height: var(--title-lh);
   font-variant-numeric: lining-nums;
   text-shadow: 0 1px 14px rgba(16, 28, 44, 0.35);
@@ -937,11 +948,12 @@ html.menu-open .wa-float { display: none; }
 .hero-mark img { display: block; height: calc(1.2 * var(--title-fs)); width: auto; }
 .hero-mark:hover .l500-word { text-decoration: underline; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
 /* On a phone held sideways the photograph reaches the foot of the screen, and the WhatsApp button lies over it, level
-   with the tagline's second line. There the tagline's column and the mark end 92 px from the edge (the button's 24 +
-   52 px, plus 16 px), and the size cap is counted from that narrower column. */
+   with the tagline's second line. There the tagline's column (or the mark) ends 92 px from the edge (the button's
+   24 + 52 px, plus 16 px), and the size cap is counted from that narrower width. */
 @media (max-height: 480px) and (orientation: landscape) {
   .hero-stage { --title-fs: min(var(--fs-h1), calc((100vw - var(--gutter) - 92px) / 9.9)); }
-  .hero-title { padding-right: calc(92px - var(--gutter)); }
+  .hero-stage--mark { --title-fs: min(var(--fs-h1), calc((100vw - var(--gutter) - 92px - var(--mark-gap)) / 12.2)); }
+  .hero-stage:not(.hero-stage--mark) .hero-title { padding-right: calc(92px - var(--gutter)); }
   .hero-mark { margin-right: calc(92px - var(--gutter)); }
 }
 @media (max-width: 959px) {

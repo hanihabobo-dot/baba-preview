@@ -155,8 +155,9 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
     each; each picture opens its largest JPEG for reading). Replace the certificates with scans when they arrive.
   Portraits: `PORTRAITS[...]["src"]`, served as AVIF/WebP with a JPEG fallback at 640 and 800 px.
 - **The Legal 500**: `LEGAL500` in `site_config.py` links to the firm's profile in the guide (on since 30 November
-  2026, at the client's request): the home photograph shows the wordmark "Legal500" at its foot on the right (the
-  site's serif, "Legal" regular and "500" bold, as the client asked on 30 November), the footer of every page the
+  2026, at the client's request): the home photograph shows the wordmark "Legal500" at its foot on the right, on the
+  line of the tagline's last line (the site's serif, "Legal" regular and "500" bold, as the client asked on
+  30 November; lowered on 2 December, when phones also got a smaller tagline and mark), the footer of every page the
   same wordmark under the logo, and Our Firm a line linking to the profile. Check before launch that `url` (the
   profile's About tab) still opens. The client's notes of 24 November ask never to describe the firm as "ranked" or
   "recommended"; set `badge` only to a logo file that The Legal 500 supplies for the firm's use.

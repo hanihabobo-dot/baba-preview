@@ -423,10 +423,12 @@ def render_home(ctx, page):
     h = page["href"]
     intro = "".join(para(b.text) for b in d.intro if b.kind == "p")
     # The photograph with the tagline at its foot, bottom left, and (C.LEGAL500) the wordmark "Legal500" bottom right,
-    # as in the client's mock-up (requests of 25, 29 and 30 November 2026); the introduction and buttons follow on navy.
+    # as in the client's mock-up (requests of 25, 29 and 30 November and 2 December 2026); the introduction and buttons
+    # follow on navy.
+    stage = "hero-stage hero-stage--mark" if legal500_on() else "hero-stage"
     hero = f'''
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-stage">
+  <div class="{stage}">
     <div class="hero-media">{img("hero", "100vw", h, eager=True)}</div>
     <div class="container hero-content">
       <h1 class="hero-title" id="hero-title">{two_lines(d.tagline)}</h1>{legal500_mark(h, "hero-mark", "Legal 500")}
