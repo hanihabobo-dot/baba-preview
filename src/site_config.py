@@ -102,9 +102,10 @@ PHOTOS = {
     # the same photograph): the earlier home photograph, Damascus at night below Mount Qasioun, Unsplash image
     # photo-1561760041-f446e77d0885 (2400 x 1600). The Unsplash licence (https://unsplash.com/license) allows
     # commercial use without attribution. The files are the home hero's of 24 November, restored from git history.
-    # The position shows the lit city below the hills on wide screens (client request of 2 December 2026); phones show
-    # nearly the whole height.
-    "panorama": {"alt": "Damascus at night below Mount Qasioun", "pos": "50% 70%"},
+    # The position shows the lit city below the hills (client request of 2 December 2026): 50% 62% here, where the
+    # band's label would otherwise stand on the brightest windows, and 50% 70% from 1300 px (50-contact.css); measured
+    # at 768-2560 px, the label stays above 4.5:1 over 99% of its area. Phones show nearly the whole height.
+    "panorama": {"alt": "Damascus at night below Mount Qasioun", "pos": "50% 62%"},
     # Received from the firm on 21 November 2026 at 800-1280 px (compressed copies): used only in the small
     # arched frames. Replace with the originals when they arrive.
     # The door is the photograph as received (854 x 1280, not cropped). "arch" is the circle fitted to the outer
