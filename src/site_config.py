@@ -95,15 +95,16 @@ PHOTO_DIR = "assets/img/photos"   # {key}-{width}.avif / .webp / .jpg for each k
 # ("file" names another key whose files a photograph shares, with its own alt and position)
 PHOTOS = {
     # Home hero (client's photographs of 25 November 2026, replacing the Unsplash photograph of 24 November): Damascus
-    # at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm (Standard licence). Only a 1280 x 751 copy
-    # has arrived (sent over WhatsApp), so the hero is sharp up to about 1280 px wide and soft on larger and
-    # high-density screens: replace it with the licensed full-size file when it arrives (the client asks for 640-2400 px).
+    # at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm (Standard licence). Since 2 December 2026
+    # from the 2560 x 1503 file the client sent (same framing as the 1280 px copy before it), at 640-2400 px.
     "hero": {"alt": "Damascus at dusk, seen from Mount Qasioun", "pos": "50% 60%"},
     # The Visit Our Office band on Contact (client request of 30 November 2026, so that Home and Contact no longer show
     # the same photograph): the earlier home photograph, Damascus at night below Mount Qasioun, Unsplash image
     # photo-1561760041-f446e77d0885 (2400 x 1600). The Unsplash licence (https://unsplash.com/license) allows
     # commercial use without attribution. The files are the home hero's of 24 November, restored from git history.
-    "panorama": {"alt": "Damascus at night below Mount Qasioun", "pos": "50% 32%"},
+    # The position shows the lit city below the hills on wide screens (client request of 2 December 2026); phones show
+    # nearly the whole height.
+    "panorama": {"alt": "Damascus at night below Mount Qasioun", "pos": "50% 70%"},
     # Received from the firm on 21 November 2026 at 800-1280 px (compressed copies): used only in the small
     # arched frames. Replace with the originals when they arrive.
     # The door is the photograph as received (854 x 1280, not cropped). "arch" is the circle fitted to the outer
@@ -121,7 +122,8 @@ PHOTOS = {
     # states them: the meeting room is the firm's own photograph; umayyad and central-bank are stills from the firm's
     # film of Damascus, used at the firm's request. hejaz is the photograph the client sent on 30 November 2026 to
     # replace the film still of the station, used at the firm's request: a street view at dusk (780 x 960 px), cropped
-    # to the 460 x 575 px around the station (left 180, top 138). Only compressed copies have arrived (sent over WhatsApp, 420-784 px wide after cropping): sharp in
+    # to the 460 x 575 px around the station (left 180, top 138), with the advertising banners on the lamp post in the
+    # avenue retouched out (client request of 2 December 2026). Only compressed copies have arrived (sent over WhatsApp, 420-784 px wide after cropping): sharp in
     # the frame (at most 320 px wide) on ordinary screens, soft on high-density ones. Replace with the originals when
     # they arrive.
     "office": {"alt": "The meeting room of Baba Law Firm’s Damascus office, overlooking the Mazzeh Highway", "pos": "50% 50%"},

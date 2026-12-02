@@ -140,12 +140,14 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
     2560 px file the client sent on 2 December 2026 (same framing as the 1280 px copy before it), at 640-2400 px.
   - `panorama` (Visit Our Office band on Contact, since 30 November 2026): Damascus at night below Mount Qasioun, the
     Unsplash photograph that was the home hero until 25 November (2400 px, Unsplash licence), so Home and Contact no
-    longer show the same photograph.
+    longer show the same photograph. Positioned at `50% 70%` (2 December) to show the lit city below the hills.
   - The arched photographs beside the page titles, placed by `PAGE_PHOTOS`: `office` (Contact, the firm's own
     photograph), `hejaz` (Capabilities), `umayyad` (Industries) and `central-bank` (Regulatory Compliance & Sanctions),
     cropped to 4:5 as in the client's document of 25 November 2026. `umayyad` and `central-bank` are stills from the
     firm's film of Damascus, used at the firm's request; `hejaz` is the street view of the station the client sent on
-    30 November, cropped around the station, used at the firm's request. 420-784 px wide after cropping.
+    30 November, cropped around the station, used at the firm's request, with the advertising banners on the lamp post
+    in the avenue retouched out (2 December; the retouched full picture is kept outside the repository). 420-784 px
+    wide after cropping.
   - `door`, `street` (21 November) and Tawfeeq Baba's two certificates under Our Heritage on Our Firm (`cert-licence`,
     `cert-bar`, captions in `FIRM_CERTIFICATES`; straightened out of one photograph of both frames, about 700 px wide
     each; each picture opens its largest JPEG for reading). Replace the certificates with scans when they arrive.
