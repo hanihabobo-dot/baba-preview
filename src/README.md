@@ -135,9 +135,9 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
 - **Photographs and portraits**: all photographs (`PHOTOS` in `site_config.py`) are self-hosted in
   `assets/img/photos/` as `{key}-{width}.avif/.webp/.jpg`, so the pages load nothing from third parties. Replace each
   with its original when it arrives, under the same name, in the same three formats (the build uses the widths it finds
-  on disk), and adjust `alt` and `pos`. Only compressed copies (sent over WhatsApp) have arrived so far:
-  - `hero` (home): Damascus at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm. 1280 px only, so
-    the hero is soft on large and high-density screens: the licensed full-size file is needed (640-2400 px).
+  on disk), and adjust `alt` and `pos`. Most are compressed copies sent over WhatsApp:
+  - `hero` (home): Damascus at dusk from Mount Qasioun, Adobe Stock 56856854, licensed by the firm. From the
+    2560 px file the client sent on 2 December 2026 (same framing as the 1280 px copy before it), at 640-2400 px.
   - `panorama` (Visit Our Office band on Contact, since 30 November 2026): Damascus at night below Mount Qasioun, the
     Unsplash photograph that was the home hero until 25 November (2400 px, Unsplash licence), so Home and Contact no
     longer show the same photograph.
