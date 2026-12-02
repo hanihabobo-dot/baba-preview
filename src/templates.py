@@ -552,20 +552,17 @@ def render_firm(ctx, page):
     </div>'''
     hero = page_hero(ctx, page, d, intro_html=intro, cls="firm-hero")
 
+    # Our Heritage: label in the rail and the story beside it, as Our Leadership and Our Practice below, with
+    # Tawfeeq Baba's two certificates under the story. Its arched photograph stands beside the page title since the
+    # client's request of 2 December 2026 (PAGE_PHOTOS), as on the other pages.
     s = d.section("Our Heritage")
+    certs = f'''
+    <div class="firm-certs">{"".join(certificate(key, cap, h) for key, cap in C.FIRM_CERTIFICATES)}
+    </div>'''
     heritage = f'''
-<section class="section section--white firm-heritage" aria-labelledby="our-heritage">
-  <div class="container firm-story-grid">
-    <div class="firm-story-media reveal"><figure class="arch"><div class="arch-frame">{img("street", "(min-width: 960px) 36vw, 90vw", h)}</div></figure></div>
-    <div class="firm-story-text reveal">
-      <h2 class="label sec-label" id="our-heritage">{esc(s.heading)}</h2>
-      <p class="sec-tagline">{inline(s.tagline)}</p>
-      <div class="prose">{render_blocks(ctx, page, s.blocks)}</div>
-    </div>
-  </div>
-  <div class="container firm-certs">{"".join(certificate(key, cap, h) for key, cap in C.FIRM_CERTIFICATES)}
-  </div>
-</section>'''
+<div class="section section--white firm-heritage">
+  <div class="container">{rail_section(ctx, page, s, after=certs)}</div>
+</div>'''
 
     leadership = d.section("Our Leadership")
     practice = d.section("Our Practice")

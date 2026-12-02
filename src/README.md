@@ -143,12 +143,14 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
     longer show the same photograph. Positioned at `50% 70%` (2 December) to show the lit city below the hills.
   - The arched photographs beside the page titles, placed by `PAGE_PHOTOS`: `office` (Contact, the firm's own
     photograph), `hejaz` (Capabilities), `umayyad` (Industries) and `central-bank` (Regulatory Compliance & Sanctions),
-    cropped to 4:5 as in the client's document of 25 November 2026. `umayyad` and `central-bank` are stills from the
+    cropped to 4:5 as in the client's document of 25 November 2026, and `street` (Our Firm, moved up from Our
+    Heritage on 2 December at the client's request) and `courtyard` (Our People, since 2 December: the Pexels
+    photograph of a Damascene courtyard the site showed on Capabilities until 25 November, 4:3, restored from git). `umayyad` and `central-bank` are stills from the
     firm's film of Damascus, used at the firm's request; `hejaz` is the street view of the station the client sent on
     30 November, cropped around the station, used at the firm's request, with the advertising banners on the lamp post
     in the avenue retouched out (2 December; the retouched full picture is kept outside the repository). 420-784 px
     wide after cropping.
-  - `door`, `street` (21 November) and Tawfeeq Baba's two certificates under Our Heritage on Our Firm (`cert-licence`,
+  - `door` (Home), `street` (21 November) and Tawfeeq Baba's two certificates under Our Heritage on Our Firm (`cert-licence`,
     `cert-bar`, captions in `FIRM_CERTIFICATES`; straightened out of one photograph of both frames, about 700 px wide
     each; each picture opens its largest JPEG for reading). Replace the certificates with scans when they arrive.
   Portraits: `PORTRAITS[...]["src"]`, served as AVIF/WebP with a JPEG fallback at 640 and 800 px.

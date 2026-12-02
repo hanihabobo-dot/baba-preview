@@ -131,6 +131,13 @@ PHOTOS = {
     "umayyad": {"alt": "Umayyad Square in Damascus at night, with the Damascene Sword monument and its fountains",
                 "pos": "50% 50%"},
     "central-bank": {"alt": "The Central Bank of Syria building in Damascus at night", "pos": "50% 50%"},
+    # Our People (client request of 2 December 2026, which asked for the photograph the site showed at the start):
+    # "Historic Courtyard in Damascus, Syria" by Hala Hejazy, from Pexels,
+    # https://www.pexels.com/photo/historic-courtyard-in-damascus-syria-34682160/ (the Pexels licence,
+    # https://www.pexels.com/license/, allows commercial use without attribution). On Capabilities from 23 to
+    # 25 November 2026; the files are restored from git history (cc4ece9~1), 4:3 at 480-1280 px. Framed as in the
+    # screenshot sent with the request: the cypress on the left, the banded wall at the right edge.
+    "courtyard": {"alt": "A Damascene courtyard with a fountain and banded stone walls", "pos": "24% 60%"},
     # Tawfeeq Baba's two certificates, shown under Our Heritage on Our Firm (client request of 23 November 2026, which
     # asked for Our People; Hani placed them on Our Firm). The firm sent one photograph of both frames on a wall
     # (24 November 2026, 1280 x 1280 px, a compressed copy). Each frame was cut out of it and straightened to a
@@ -149,9 +156,12 @@ FIRM_CERTIFICATES = [
     ("cert-bar", "Licence to Practise Law, Aleppo Bar Association, 1969"),
 ]
 
-# Arched photograph in a page's header, beside its title (client requests of 23 and 25 November 2026).
-# Keys are page addresses as in build.registry(); values are keys of PHOTOS.
+# Arched photograph in a page's header, beside its title (client requests of 23 and 25 November 2026; Our Firm since
+# 2 December 2026, its lane of arches moved up from Our Heritage). Keys are page addresses as in build.registry();
+# values are keys of PHOTOS. Our People since 2 December 2026 as well.
 PAGE_PHOTOS = {
+    "our-firm": "street",
+    "our-people/": "courtyard",
     "capabilities/": "hejaz",
     "industries/": "umayyad",
     "capabilities/regulatory-compliance-sanctions": "central-bank",
