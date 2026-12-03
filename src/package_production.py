@@ -4,7 +4,8 @@
     python3 src/package_production.py              # writes baba-law-firm-site.zip next to the repository folder
     python3 src/package_production.py --dir DIR    # writes the same files into DIR (new or empty) instead
 
-It copies the repository to a temporary folder, runs the production build there (no password page,
+It copies the repository's tracked files (git ls-files; untracked and gitignored files such as
+.preview-password.txt or a scan report folder are left out) to a temporary folder, runs the production build there (no password page,
 indexable, no /baba-preview/ paths, robots.txt with the sitemap, an Apache .htaccess) and keeps only the
 files a web server needs: no src/, no .git or .github, no preview redirect stubs. The repository itself stays
 the preview. Unzip the result into the web root (public_html on cPanel) so that index.html sits at the top.
@@ -36,6 +37,16 @@ if args.dir:
         raise SystemExit(f"package_production: {out_dir} is not empty")
 
 
+def tracked_files():
+    """Paths git tracks in this repository, so untracked or gitignored files never reach the upload."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True,
+                             capture_output=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit(f"package_production: needs git and a git checkout of the repository ({e})")
+    return [p for p in out.decode("utf-8").split("\0") if p]
+
+
 def site_files(work):
     """The files a web server needs, as (path, path relative to the site root)."""
     for f in sorted(work.rglob("*")):
@@ -47,7 +58,12 @@ def site_files(work):
 
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp) / "site"
-    shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
+    for rel in tracked_files():
+        src = ROOT / rel
+        if not src.is_file():                            # deleted in the working tree, not committed yet
+            continue
+        (work / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, work / rel)
     for old in C.LEGACY_REDIRECTS:                      # preview-only stubs
         (work / old).unlink(missing_ok=True)
     shutil.rmtree(work / "people", ignore_errors=True)
