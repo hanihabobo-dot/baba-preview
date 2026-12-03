@@ -19,11 +19,13 @@ const TO = '{{TO}}';
 const SITE = '{{SITE}}';
 const HOST = '{{HOST}}';
 const PHONE = '{{PHONE}}';
-const RATE_LIMIT = 5;        // enquiries sent from one visitor address (an IPv6 address counts by its /56 network) ...
+const RATE_LIMIT = 5;        // enquiries sent from one visitor address (an IPv6 address counts by its /48 network) ...
 const RATE_TOTAL = 20;       // ... and from all visitors together ...
 const RATE_WINDOW = 3600;    // ... within this many seconds; past the limit for all visitors, enquiries are kept ...
 const HOLD_EVERY = 1800;     // ... and sent together in one email at most this often (seconds) ...
+const HOLD_FULL_EVERY = 300; // ... or this often while the queue is full ...
 const HOLD_MAX = 100;        // ... up to this many at a time ...
+const HOLD_BYTES = 2000000;  // ... and this much text ...
 const HOLD_PER_VISITOR = 2;  // ... and up to this many from one visitor address
 const MAX_VISITORS = 2000;   // visitor addresses counted one by one per hour; beyond that the new ones share a count
 const MAX_BYTES = 131072;    // a whole request larger than this is refused
@@ -167,7 +169,7 @@ function count_dir(): ?string
     return null;
 }
 
-/** The visitor's address as counted: an IPv6 address by its /56 network, which one customer usually holds. */
+/** The visitor's address as counted: an IPv6 address by its /48 network, the most one customer usually holds. */
 function visitor(): string
 {
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
@@ -178,7 +180,7 @@ function visitor(): string
     if (substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {     // an IPv4 address written as IPv6
         return (string) inet_ntop(substr($bin, 12));
     }
-    return bin2hex(substr($bin, 0, 7)) . '::/56';
+    return bin2hex(substr($bin, 0, 6)) . '::/48';
 }
 
 /**
@@ -289,69 +291,103 @@ function send(string $subject, string $body, ?string $reply_to): bool
     return mail(TO, $subject, $body, $headers, '-f' . TO) || mail(TO, $subject, $body, $headers);
 }
 
+/** Sends the kept enquiries (and notes the ones dropped) in one email; on success the queue is emptied. */
+function send_held(array &$held, int $now): void
+{
+    $n = count($held['items']);
+    $parts = ['The hourly limit of the Contact page was reached, so the enquiries below (' . $n . ') were kept and'
+        . ' are sent together. Each one names the address to answer.', ''];
+    foreach ($held['items'] as $i => $item) {
+        $parts[] = '==================== Enquiry ' . ($i + 1) . ' of ' . $n . ', received '
+            . gmdate('j M Y, H:i', (int) ($item['at'] ?? 0)) . ' UTC';
+        $parts[] = 'Answer to: ' . (string) ($item['email'] ?? '');
+        // Each line of the enquiry is indented, so no text in it can pass for the next "Answer to:" line.
+        $parts[] = '    ' . str_replace("\n", "\n    ", (string) ($item['text'] ?? ''));
+        $parts[] = '';
+    }
+    if ($held['dropped'] !== []) {
+        $parts[] = '==================== Not kept, for lack of room (the queue was full): enquiries from';
+        foreach ($held['dropped'] as $d) {
+            $parts[] = '    ' . (string) ($d['email'] ?? '') . ', received ' . gmdate('j M Y, H:i', (int) ($d['at'] ?? 0))
+                . ' UTC';
+        }
+    }
+    if (send('Website enquiries kept back by the hourly limit (' . $n . ')', implode("\n", $parts), null)) {
+        $held['items'] = [];
+        $held['dropped'] = [];
+        $held['last'] = $now;
+    } else {
+        error_log('enquiry.php: mail() did not accept the email with the kept enquiries');
+    }
+}
+
 /**
- * Enquiries that arrive while the hourly limit for all visitors is reached are not refused but kept (held.json, at
- * most HOLD_MAX, at most HOLD_PER_VISITOR from one visitor address), and sent together in one email at most every
- * HOLD_EVERY seconds, so the number of emails per hour stays small. When the queue is full, a new enquiry takes the
- * place of the newest one from the visitor address with the most kept, as long as that address has more than one:
- * a flood from a few addresses cannot keep others out, only one from very many addresses can. What is due is sent
- * first, so the enquiry that finds the queue due always has room. $add is an enquiry to keep (with its visitor key
+ * Enquiries that arrive while the hourly limit for all visitors is reached are not refused but kept (held.json: at
+ * most HOLD_MAX enquiries and HOLD_BYTES of text, at most HOLD_PER_VISITOR from one visitor address), and sent
+ * together in one email at most every HOLD_EVERY seconds, or every HOLD_FULL_EVERY seconds while the queue is full,
+ * so the number of emails per hour stays small. When the queue is full, a new enquiry takes the place of the newest
+ * one from the visitor address with the most kept, as long as that address has more than one; the address of an
+ * enquiry dropped this way is named in the next combined email. $add is an enquiry to keep (with its visitor key
  * under 'who'), or null. Returns false when it could not be kept.
  */
 function hold_and_flush(string $dir, ?array $add, int $now): bool
 {
     $r = with_file($dir . '/held.json', function (array &$held) use ($add, $now): bool {
-        $held += ['last' => 0, 'items' => []];
-        if (!is_array($held['items'])) {
-            $held['items'] = [];
+        $held += ['last' => 0, 'items' => [], 'dropped' => []];
+        $held['items'] = is_array($held['items']) ? array_values($held['items']) : [];
+        $held['dropped'] = is_array($held['dropped']) ? array_slice(array_values($held['dropped']), -HOLD_MAX) : [];
+        $full = function () use (&$held): bool {
+            return count($held['items']) >= HOLD_MAX
+                || strlen((string) json_encode($held['items'])) >= HOLD_BYTES;
+        };
+        $due = function () use (&$held, $now, $full): bool {
+            $wait = $full() ? HOLD_FULL_EVERY : HOLD_EVERY;
+            return $held['items'] !== [] && $now - (int) $held['last'] >= $wait;
+        };
+        if ($due()) {
+            send_held($held, $now);
         }
-        $held['items'] = array_values($held['items']);
-        $n = count($held['items']);
-        if ($n > 0 && $now - (int) $held['last'] >= HOLD_EVERY) {
-            $parts = ['The hourly limit of the Contact page was reached, so the enquiries below (' . $n . ') were kept'
-                . ' and are sent together. Each one names the address to answer.', ''];
-            foreach ($held['items'] as $i => $item) {
-                $parts[] = '==================== Enquiry ' . ($i + 1) . ' of ' . $n . ', received '
-                    . gmdate('j M Y, H:i', (int) ($item['at'] ?? 0)) . ' UTC';
-                $parts[] = 'Answer to: ' . (string) ($item['email'] ?? '');
-                // Each line of the enquiry is indented, so no text in it can pass for the next "Answer to:" line.
-                $parts[] = '    ' . str_replace("\n", "\n    ", (string) ($item['text'] ?? ''));
-                $parts[] = '';
+        $kept = true;
+        if ($add !== null) {
+            $per = [];                                        // kept enquiries per visitor key
+            foreach ($held['items'] as $item) {
+                $k = (string) ($item['who'] ?? '');
+                $per[$k] = ($per[$k] ?? 0) + 1;
             }
-            if (send('Website enquiries kept back by the hourly limit (' . $n . ')', implode("\n", $parts), null)) {
-                $held['items'] = [];
-                $held['last'] = $now;
+            $who = (string) ($add['who'] ?? '');
+            if (($per[$who] ?? 0) >= HOLD_PER_VISITOR) {
+                $kept = false;
             } else {
-                error_log('enquiry.php: mail() did not accept the email with the kept enquiries');
-            }
-        }
-        if ($add === null) {
-            return true;
-        }
-        $per = [];                                            // kept enquiries per visitor key
-        foreach ($held['items'] as $item) {
-            $k = (string) ($item['who'] ?? '');
-            $per[$k] = ($per[$k] ?? 0) + 1;
-        }
-        $who = (string) ($add['who'] ?? '');
-        if (($per[$who] ?? 0) >= HOLD_PER_VISITOR) {
-            return false;
-        }
-        if (count($held['items']) >= HOLD_MAX) {
-            arsort($per);
-            $top = (string) key($per);
-            if ($per[$top] <= 1) {
-                return false;                                 // full, one enquiry per address: no place to take
-            }
-            for ($i = count($held['items']) - 1; $i >= 0; $i--) {
-                if ((string) ($held['items'][$i]['who'] ?? '') === $top) {
-                    array_splice($held['items'], $i, 1);
-                    break;
+                $held['items'][] = $add;
+                $per[$who] = ($per[$who] ?? 0) + 1;
+                $over = function () use (&$held): bool {
+                    return count($held['items']) > HOLD_MAX
+                        || strlen((string) json_encode($held['items'])) > HOLD_BYTES;
+                };
+                while ($over()) {                             // over a limit: drop from the address with the most
+                    arsort($per);
+                    $top = (string) key($per);
+                    if ($per[$top] <= 1) {
+                        array_pop($held['items']);            // one enquiry per address everywhere: refuse the new one
+                        $kept = false;
+                        break;
+                    }
+                    for ($i = count($held['items']) - 2; $i >= 0; $i--) {
+                        if ((string) ($held['items'][$i]['who'] ?? '') === $top) {
+                            $gone = array_splice($held['items'], $i, 1)[0];
+                            $held['dropped'][] = ['at' => (int) ($gone['at'] ?? 0),
+                                'email' => (string) ($gone['email'] ?? '')];
+                            $per[$top]--;
+                            break;
+                        }
+                    }
                 }
             }
         }
-        $held['items'][] = $add;
-        return true;
+        if ($due()) {                                         // the first enquiry after a quiet spell goes out at once
+            send_held($held, $now);
+        }
+        return $kept;
     });
     return $r !== null && $r['ok'];
 }
@@ -453,8 +489,7 @@ if (!$room) {
     // The limit for all visitors is reached: keep the enquiry for the next combined email instead of refusing it.
     $kept = ['at' => $now, 'who' => basename($mine), 'email' => $values['email'], 'text' => $text];
     if (!hold_and_flush($dir, $kept, $now)) {
-        give_back($mine, $now);
-        finish(429, false, 'too-many');
+        finish(429, false, 'too-many');                // the visitor's place stays used, so refusals cost them too
     }
     finish(200, true, 'ok');
 }

@@ -103,13 +103,14 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   (the server's own mail system) and to no other address; the visitor's address goes in Reply-To. The build
   writes it from `src/php/enquiry.php` with the address, name, domain and telephone filled in. It refuses
   posts from other websites, oversized or incomplete enquiries, and more than 5 enquiries an hour from one
-  visitor address (an IPv6 address by its /56 network). It sends at most 20 enquiries an hour from all
+  visitor address (an IPv6 address by its /48 network). It sends at most 20 enquiries an hour from all
   visitors together, which keeps a flood from filling the mailbox or using up the hosting's hourly email
-  allowance; enquiries beyond that are not refused but kept (up to 100, at most 2 from one visitor address)
-  and sent together in one email at most every 30 minutes, once a later enquiry arrives. When that queue is
-  full, a new enquiry takes the place of one from the address with the most kept, so a flood from a few
-  addresses cannot keep others out; only one from about a hundred addresses within half an hour can (a
-  challenge such as a CAPTCHA would be the next step).
+  allowance; enquiries beyond that are not refused but kept (up to 100 and 2 MB, at most 2 from one visitor
+  address) and sent together in one email: the first at once, then at most every 30 minutes, or every 5
+  minutes while the queue is full, each time an enquiry arrives. When the queue is full, a new enquiry takes
+  the place of one from the address with the most kept, and the next combined email names the address of
+  each enquiry dropped that way. So a flood from a few addresses cannot keep others out; only one from about
+  a hundred addresses every five minutes can (a challenge such as a CAPTCHA would be the next step).
   The counts are small files holding only times, named by a hash of the address, in `.blf-enquiry` (mode
   0700): beside the web root, in the hosting account's home folder, where it can be made, else inside the
   web root (the main `.htaccess` and one inside the folder each refuse it to visitors). Its files are
