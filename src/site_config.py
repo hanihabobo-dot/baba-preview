@@ -259,11 +259,14 @@ LEGACY_404_REDIRECTS = {
     "industries.html": "industries/",
 }
 # The firm's earlier website at this domain: its page addresses (from its sitemap, 3 December 2026) as patterns of the
-# path, and the new page each one leads to (301), so old links and search results don't end on "Page Not Found".
-# /services/ was an alias of /services-2/; the Arabic pages (/ar/...) lead to the home page. Production only (.htaccess).
+# path, with the new page each one leads to and the redirect's status, so old links and search results don't end on
+# "Page Not Found". /services/ was an alias of /services-2/. The Arabic pages (/ar/...) lead to the home page only
+# until the site has Arabic pages of its own, so their redirect is temporary (302): browsers keep a permanent one (301)
+# for good and would go on sending anyone who once followed an old Arabic link to the home page. Remove that line when
+# the Arabic pages go live. Production only (.htaccess).
 OLD_SITE_REDIRECTS = {
-    r"about-us/?": "our-firm",
-    r"services(-2)?/?": "capabilities/",
-    r"news/?": "",
-    r"ar(/.*)?": "",
+    r"about-us/?": ("our-firm", 301),
+    r"services(-2)?/?": ("capabilities/", 301),
+    r"news/?": ("", 301),
+    r"ar(/.*)?": ("", 302),
 }
