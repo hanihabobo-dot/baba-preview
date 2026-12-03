@@ -59,8 +59,9 @@ number of practice areas in words ("seventeen"): the build stops if it no longer
 21 November, replacing the form-first order of 29 October): Get in Touch, Contact Details, Send an Enquiry,
 What Happens Next, Visit Our Office. The two introductory paragraphs stand in the heading, beside the arched
 photograph. Since the client's request of 23 November, Get in Touch has two buttons
-without the address or the number on them, Contact Details run name, address, P.O. Box, Telephone, Fax, and
-there is no contact line above the form. The Get in Touch caution is shown beneath the form. The Quick Contact
+without the address or the number on them, Contact Details run name, address, P.O. Box, Telephone, Mobile (the
+WhatsApp number as a phone number, since 3 December), Fax, and there is no contact line above the form. The
+Get in Touch caution is shown beneath the form. The Quick Contact
 QR code beside the map is `assets/img/qr/email-qr.svg`, made by `src/make_email_qr.py` (see that file).
 
 The picture shown when a link is shared, `assets/img/og-image.png` (1200 × 630), carries the home tagline and

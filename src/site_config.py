@@ -21,6 +21,9 @@ EMAIL_HREF = "mailto:info@babalawfirm.net?subject=Legal%20Enquiry%20-%20Baba%20L
 CAREERS_EMAIL = "careers@babalawfirm.net"
 WHATSAPP_DISPLAY = "+963 96 555 0000"
 WHATSAPP_HREF = "https://wa.me/963965550000"          # no prefilled message
+# The same number as the Mobile line of the Contact office box (Hani, 3 December 2026: "Mobile", not "WhatsApp"),
+# where it calls; the footer, the phone menu and the WhatsApp buttons open a chat.
+MOBILE_TEL = "+" + WHATSAPP_HREF.rsplit("/", 1)[1]
 PHONES = [("+963 11 666 4221", "+963116664221"), ("+963 11 666 4226", "+963116664226")]
 FAX = "+963 11 666 3221"
 ADDRESS_LINE = "Mazzeh Highway, Al-Iskan Building, 8th Floor, next to the Ministry of Justice, Damascus, Syria"

@@ -905,9 +905,9 @@ def render_contact(ctx, page):
     </section>'''
 
     det = d.section("Contact Details")
-    # In the order of the copy (client request of 23 November): name, address, P.O. Box, Telephone, Fax. A line
-    # "Label: value" shows its label like Telephone; the telephone numbers are links, and a number that is not in
-    # C.PHONES stops the build.
+    # In the order of the copy (client request of 23 November): name, address, P.O. Box, Telephone, Mobile (added on
+    # 3 December 2026), Fax. A line "Label: value" shows its label like Telephone; the telephone and mobile numbers are
+    # links, and a number that is not in C.PHONES (or, for Mobile, not C.WHATSAPP_DISPLAY) stops the build.
     firm, *lines = det.blocks[0].text.split(" \\\\ ")
     office_lines = []
     for line in lines:
@@ -918,6 +918,10 @@ def render_contact(ctx, page):
         if label == "Telephone":
             value_html = '<span class="cred-sep"> | </span>'.join(
                 f'<a href="tel:{dict(C.PHONES)[n.strip()]}">{esc(n.strip())}</a>' for n in value.split("|"))
+        elif label == "Mobile":
+            if value.strip() != C.WHATSAPP_DISPLAY:
+                raise ValueError(f"Contact Details: Mobile {value!r} is not WHATSAPP_DISPLAY in site_config.py")
+            value_html = f'<a href="tel:{C.MOBILE_TEL}">{esc(value.strip())}</a>'
         else:
             value_html = esc(value)
         office_lines.append(f'<span class="office-label">{esc(label)}:</span> {value_html}')
