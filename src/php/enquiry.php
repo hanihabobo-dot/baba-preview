@@ -194,10 +194,12 @@ function visitor(): string
 
 /**
  * Opens a JSON file under a lock and lets $change edit its decoded value (an array; [] for a new file), then saves
- * it. A file that another request removed while this one waited for the lock is opened again, so no count is lost.
- * Returns ['ok' => what $change returns], or null when the file cannot be opened or saved.
+ * it (only if changed). A file that another request removed while this one waited for the lock is opened again, so
+ * no count is lost. With $wait false, a file locked by another request is left alone (null). $after runs once the
+ * file is saved, still under the lock. Returns ['ok' => what $change returns], or null when the file cannot be
+ * opened, locked or saved.
  */
-function with_file(string $file, callable $change): ?array
+function with_file(string $file, callable $change, bool $wait = true, ?callable $after = null): ?array
 {
     for ($try = 0; $try < 5; $try++) {
         $fh = @fopen($file, 'c+');
@@ -205,7 +207,7 @@ function with_file(string $file, callable $change): ?array
             return null;
         }
         @chmod($file, 0600);                                     // for this account only (they hold enquiries)
-        if (!flock($fh, LOCK_EX)) {
+        if (!flock($fh, $wait ? LOCK_EX : LOCK_EX | LOCK_NB)) {
             fclose($fh);
             return null;
         }
@@ -217,11 +219,16 @@ function with_file(string $file, callable $change): ?array
             fclose($fh);
             continue;
         }
-        $data = json_decode((string) stream_get_contents($fh), true);
+        $raw = (string) stream_get_contents($fh);
+        $data = json_decode($raw, true);
         $data = is_array($data) ? $data : [];
         $result = $change($data);
         $json = (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        $saved = ftruncate($fh, 0) && rewind($fh) && fwrite($fh, $json) === strlen($json) && fflush($fh);
+        $saved = $json === $raw
+            || (ftruncate($fh, 0) && rewind($fh) && fwrite($fh, $json) === strlen($json) && fflush($fh));
+        if ($saved && $after !== null) {
+            $after($data);
+        }
         flock($fh, LOCK_UN);
         fclose($fh);
         return $saved ? ['ok' => $result] : null;
@@ -336,6 +343,7 @@ function send_held(array &$held, int $now): void
         $held['dropped'] = [];
         $held['last'] = $now;
     } else {
+        $held['tried'] = $now;                                   // tried again a minute later at the soonest
         error_log('enquiry.php: mail() did not accept the email with the kept enquiries');
     }
 }
@@ -348,11 +356,13 @@ function send_held(array &$held, int $now): void
  * of the newest one from the visitor address with the most kept, as long as that address has more than one;
  * otherwise, over the byte limit, of the largest one kept, and over the count limit only (or when it is the largest
  * itself) it is refused. The address of an enquiry dropped this way is named in the next combined email. $add is
- * an enquiry to keep (with its visitor key under 'who'), or null. Returns false when it could not be kept.
+ * an enquiry to keep (with its visitor key under 'who'), or null. Returns false when it could not be kept. The time
+ * the next combined email is due (0 when nothing is kept) goes into the small file "due", so the Contact page's
+ * request (send_if_due) need not open the queue; $wait false leaves a queue in use by another request alone.
  */
-function hold_and_flush(string $dir, ?array $add, int $now): bool
+function hold_and_flush(string $dir, ?array $add, int $now, bool $wait = true): bool
 {
-    $r = with_file($dir . '/held.json', function (array &$held) use ($add, $now): bool {
+    $r = with_file($dir . '/held.json', function (array &$held) use ($dir, $add, $now): bool {
         $held += ['last' => 0, 'items' => [], 'dropped' => []];
         $held['items'] = is_array($held['items']) ? array_values($held['items']) : [];
         $held['dropped'] = is_array($held['dropped']) ? array_slice(array_values($held['dropped']), -HOLD_MAX) : [];
@@ -363,7 +373,8 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
         };
         $due = function () use (&$held, $now, $full): bool {
             $wait = $full() ? HOLD_FULL_EVERY : HOLD_EVERY;
-            return $held['items'] !== [] && $now - (int) $held['last'] >= $wait;
+            return $held['items'] !== [] && $now - (int) $held['last'] >= $wait
+                && $now - (int) ($held['tried'] ?? 0) >= 60;
         };
         if ($due()) {
             send_held($held, $now);
@@ -427,8 +438,36 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
             send_held($held, $now);
         }
         return $kept;
+    }, $wait, function (array $held) use ($dir): void {
+        // Once the queue is saved and while it is still locked, so it never lags behind a later save: when the next
+        // combined email is due (the soonest time the checks above allow), or 0 when nothing is kept.
+        $next = 0;
+        if ($held['items'] !== []) {
+            $wait = count($held['items']) * 10 >= HOLD_MAX * 9 || held_bytes($held['items']) * 10 >= HOLD_BYTES * 9
+                ? HOLD_FULL_EVERY : HOLD_EVERY;
+            $next = max((int) $held['last'] + $wait, (int) ($held['tried'] ?? 0) + 60, 1);
+        }
+        if (@file_put_contents($dir . '/due', (string) $next) === false) {
+            @unlink($dir . '/due');                           // a missing file counts as due
+            error_log('enquiry.php: cannot write ' . $dir . '/due');
+        }
+        @chmod($dir . '/due', 0600);
     });
     return $r !== null && $r['ok'];
+}
+
+/**
+ * For the Contact page's request: sends the kept enquiries if they are due, reading only the small file "due"
+ * otherwise, so a flood of such requests costs little and never waits for the queue.
+ */
+function send_if_due(string $dir, int $now): void
+{
+    $due = @file_get_contents($dir . '/due');
+    // A missing file (before the first enquiry is kept, or after a failed write) counts as due; an empty one (read
+    // while it was being written) does not.
+    if ($due === false ? @is_file($dir . '/held.json') : ((int) $due > 0 && $now >= (int) $due)) {
+        hold_and_flush($dir, null, $now, false);
+    }
 }
 
 // ---------------------------------------------------------------- the request
@@ -439,7 +478,7 @@ if ($method === 'GET' || $method === 'HEAD') {
     // when no new enquiry comes in.
     $dir = count_dir();
     if ($dir !== null) {
-        hold_and_flush($dir, null, time());
+        send_if_due($dir, time());
     }
     header('Location: /contact', true, 303);
     exit;
