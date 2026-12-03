@@ -23,7 +23,7 @@ const RATE_LIMIT = 5;        // enquiries sent from one visitor address (an IPv6
 const RATE_TOTAL = 20;       // ... and from all visitors together ...
 const RATE_WINDOW = 3600;    // ... within this many seconds; past the limit for all visitors, enquiries are kept ...
 const HOLD_EVERY = 1800;     // ... and sent together in one email at most this often (seconds) ...
-const HOLD_FULL_EVERY = 300; // ... or this often while the queue is full ...
+const HOLD_FULL_EVERY = 300; // ... or this often while the queue is nine tenths full ...
 const HOLD_MAX = 100;        // ... up to this many at a time ...
 const HOLD_BYTES = 2000000;  // ... and this much text ...
 const HOLD_PER_VISITOR = 2;  // ... and up to this many from one visitor address
@@ -211,7 +211,7 @@ function with_file(string $file, callable $change): ?array
         $data = json_decode((string) stream_get_contents($fh), true);
         $data = is_array($data) ? $data : [];
         $result = $change($data);
-        $json = (string) json_encode($data);
+        $json = (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $saved = ftruncate($fh, 0) && rewind($fh) && fwrite($fh, $json) === strlen($json) && fflush($fh);
         flock($fh, LOCK_UN);
         fclose($fh);
@@ -291,6 +291,16 @@ function send(string $subject, string $body, ?string $reply_to): bool
     return mail(TO, $subject, $body, $headers, '-f' . TO) || mail(TO, $subject, $body, $headers);
 }
 
+/** The size of kept enquiries as they are written: the bytes (UTF-8) of each address and text. */
+function held_bytes(array $items): int
+{
+    $n = 0;
+    foreach ($items as $item) {
+        $n += strlen((string) ($item['email'] ?? '')) + strlen((string) ($item['text'] ?? ''));
+    }
+    return $n;
+}
+
 /** Sends the kept enquiries (and notes the ones dropped) in one email; on success the queue is emptied. */
 function send_held(array &$held, int $now): void
 {
@@ -324,11 +334,12 @@ function send_held(array &$held, int $now): void
 /**
  * Enquiries that arrive while the hourly limit for all visitors is reached are not refused but kept (held.json: at
  * most HOLD_MAX enquiries and HOLD_BYTES of text, at most HOLD_PER_VISITOR from one visitor address), and sent
- * together in one email at most every HOLD_EVERY seconds, or every HOLD_FULL_EVERY seconds while the queue is full,
- * so the number of emails per hour stays small. When the queue is full, a new enquiry takes the place of the newest
- * one from the visitor address with the most kept, as long as that address has more than one; the address of an
- * enquiry dropped this way is named in the next combined email. $add is an enquiry to keep (with its visitor key
- * under 'who'), or null. Returns false when it could not be kept.
+ * together in one email at most every HOLD_EVERY seconds, or every HOLD_FULL_EVERY seconds while the queue is nine
+ * tenths full, so the number of emails per hour stays small. When the queue is full, a new enquiry takes the place
+ * of the newest one from the visitor address with the most kept, as long as that address has more than one;
+ * otherwise, over the byte limit, of the largest one kept, and over the count limit only (or when it is the largest
+ * itself) it is refused. The address of an enquiry dropped this way is named in the next combined email. $add is
+ * an enquiry to keep (with its visitor key under 'who'), or null. Returns false when it could not be kept.
  */
 function hold_and_flush(string $dir, ?array $add, int $now): bool
 {
@@ -336,9 +347,10 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
         $held += ['last' => 0, 'items' => [], 'dropped' => []];
         $held['items'] = is_array($held['items']) ? array_values($held['items']) : [];
         $held['dropped'] = is_array($held['dropped']) ? array_slice(array_values($held['dropped']), -HOLD_MAX) : [];
+        // Nearly full (nine tenths of either limit) counts as full, so a queue kept just under a limit still goes out
+        // every HOLD_FULL_EVERY seconds.
         $full = function () use (&$held): bool {
-            return count($held['items']) >= HOLD_MAX
-                || strlen((string) json_encode($held['items'])) >= HOLD_BYTES;
+            return count($held['items']) * 10 >= HOLD_MAX * 9 || held_bytes($held['items']) * 10 >= HOLD_BYTES * 9;
         };
         $due = function () use (&$held, $now, $full): bool {
             $wait = $full() ? HOLD_FULL_EVERY : HOLD_EVERY;
@@ -361,25 +373,43 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
                 $held['items'][] = $add;
                 $per[$who] = ($per[$who] ?? 0) + 1;
                 $over = function () use (&$held): bool {
-                    return count($held['items']) > HOLD_MAX
-                        || strlen((string) json_encode($held['items'])) > HOLD_BYTES;
+                    return count($held['items']) > HOLD_MAX || held_bytes($held['items']) > HOLD_BYTES;
                 };
-                while ($over()) {                             // over a limit: drop from the address with the most
+                $new_in = true;                               // the new enquiry is still the last item
+                while ($over()) {
+                    // Over a limit: drop the newest older enquiry of the address with the most kept. When every
+                    // address has one: over the byte limit, drop the largest enquiry (the new one is refused if it
+                    // is the largest); over the count limit only, refuse the new one.
                     arsort($per);
                     $top = (string) key($per);
-                    if ($per[$top] <= 1) {
-                        array_pop($held['items']);            // one enquiry per address everywhere: refuse the new one
-                        $kept = false;
-                        break;
-                    }
-                    for ($i = count($held['items']) - 2; $i >= 0; $i--) {
-                        if ((string) ($held['items'][$i]['who'] ?? '') === $top) {
-                            $gone = array_splice($held['items'], $i, 1)[0];
-                            $held['dropped'][] = ['at' => (int) ($gone['at'] ?? 0),
-                                'email' => (string) ($gone['email'] ?? '')];
-                            $per[$top]--;
-                            break;
+                    $last = $new_in ? count($held['items']) - 1 : -1;
+                    $i = -1;
+                    if ($per[$top] > 1) {
+                        for ($j = count($held['items']) - ($new_in ? 2 : 1); $j >= 0 && $i < 0; $j--) {
+                            if ((string) ($held['items'][$j]['who'] ?? '') === $top) {
+                                $i = $j;
+                            }
                         }
+                    } elseif (held_bytes($held['items']) <= HOLD_BYTES && $new_in) {
+                        $i = $last;
+                    } else {
+                        $size = -1;
+                        foreach ($held['items'] as $j => $item) {
+                            $b = held_bytes([$item]);
+                            if ($b > $size || ($b === $size && $j === $last)) {
+                                $size = $b;
+                                $i = $j;
+                            }
+                        }
+                    }
+                    $gone = array_splice($held['items'], $i, 1)[0];
+                    $per[(string) ($gone['who'] ?? '')]--;
+                    if ($i === $last) {
+                        $kept = false;                        // the new enquiry itself
+                        $new_in = false;
+                    } else {
+                        $held['dropped'][] = ['at' => (int) ($gone['at'] ?? 0),
+                            'email' => (string) ($gone['email'] ?? '')];
                     }
                 }
             }

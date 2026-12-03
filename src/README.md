@@ -106,10 +106,12 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   visitor address (an IPv6 address by its /48 network). It sends at most 20 enquiries an hour from all
   visitors together, which keeps a flood from filling the mailbox or using up the hosting's hourly email
   allowance; enquiries beyond that are not refused but kept (up to 100 and 2 MB, at most 2 from one visitor
-  address) and sent together in one email: the first at once, then at most every 30 minutes, or every 5
-  minutes while the queue is full, each time an enquiry arrives. When the queue is full, a new enquiry takes
-  the place of one from the address with the most kept, and the next combined email names the address of
-  each enquiry dropped that way. So a flood from a few addresses cannot keep others out; only one from about
+  address; the 2 MB counts the bytes of the addresses and texts) and sent together in one email: the first
+  at once, then at most every 30 minutes, or every 5 minutes while the queue is nine tenths full, each time
+  an enquiry arrives. When a new enquiry would take the queue over a limit, it takes the place of one from
+  the address with the most kept; if every address has one, it takes the place of the largest one kept when
+  the 2 MB is exceeded (unless it is the largest itself), and is refused when only the 100 is. The next
+  combined email names the address of each enquiry dropped that way. So a flood from a few addresses cannot keep others out; only one from about
   a hundred addresses every five minutes can (a challenge such as a CAPTCHA would be the next step).
   The counts are small files holding only times, named by a hash of the address, in `.blf-enquiry` (mode
   0700): beside the web root, in the hosting account's home folder, where it can be made, else inside the
