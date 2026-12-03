@@ -155,6 +155,7 @@ function count_dir(): ?string
         $dir = rtrim($parent, '/') . '/.blf-enquiry';
         if (!@is_dir($dir) && @mkdir($dir, 0700)) {
             @file_put_contents($dir . '/.htaccess', "Require all denied\n");
+            @chmod($dir . '/.htaccess', 0644);
         }
         clearstatcache();
         if (!@is_link($dir) && @is_dir($dir) && @is_writable($dir)) {
@@ -191,6 +192,7 @@ function with_file(string $file, callable $change): ?array
         if ($fh === false) {
             return null;
         }
+        @chmod($file, 0600);                                     // for this account only (they hold enquiries)
         if (!flock($fh, LOCK_EX)) {
             fclose($fh);
             return null;
@@ -315,7 +317,8 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
                 $parts[] = '==================== Enquiry ' . ($i + 1) . ' of ' . $n . ', received '
                     . gmdate('j M Y, H:i', (int) ($item['at'] ?? 0)) . ' UTC';
                 $parts[] = 'Answer to: ' . (string) ($item['email'] ?? '');
-                $parts[] = (string) ($item['text'] ?? '');
+                // Each line of the enquiry is indented, so no text in it can pass for the next "Answer to:" line.
+                $parts[] = '    ' . str_replace("\n", "\n    ", (string) ($item['text'] ?? ''));
                 $parts[] = '';
             }
             if (send('Website enquiries kept back by the hourly limit (' . $n . ')', implode("\n", $parts), null)) {

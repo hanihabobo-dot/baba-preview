@@ -109,8 +109,9 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   most every 30 minutes, once a later enquiry arrives, so a flood cannot close the form to real visitors.
   The counts are small files holding only times, named by a hash of the address, in `.blf-enquiry` (mode
   0700): beside the web root, in the hosting account's home folder, where it can be made, else inside the
-  web root (the `.htaccess` refuses it to visitors). Kept enquiries wait there in `held.json` until they
-  are sent. A visitor's count goes an hour after its last enquiry; beyond 2,000 addresses an hour, new
+  web root (the main `.htaccess` and one inside the folder each refuse it to visitors). Its files are
+  readable by the account only (0600). Kept enquiries wait there in `held.json` until they are sent, and
+  stay there if sending fails. A visitor's count goes an hour after its last enquiry; beyond 2,000 addresses an hour, new
   ones share one count. If the counts cannot be kept, nothing is sent (the answer is 503 and the error
   log says why), so the limits never switch off silently. It drops what fills the
   hidden spam-trap field (`extra`), and answers the form's script with JSON (a short page without
