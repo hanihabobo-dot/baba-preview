@@ -7,8 +7,9 @@
 #   Variables  FTP_REMOTE_DIR          the folder that babalawfirm.net shows, as the FTP account sees it: "/" when the
 #                                      account opens straight in it, "/public_html/" when public_html is inside
 #              AUTO_UPLOAD             "on": upload after every push to main. Anything else (or not set): only by hand
-#              FTP_VERIFY_CERTIFICATE  "no" only if the upload stops because the server's certificate names another
-#                                      host (the connection stays encrypted); not set means "yes"
+#              FTP_VERIFY_CERTIFICATE  not set means "yes". If the upload stops because the server's certificate
+#                                      names another host, set FTP_HOST to the name on the certificate instead;
+#                                      "no" lets anyone on the way pose as the server and take the password
 #
 # By hand: Actions > "Upload to babalawfirm.net" > Run workflow. The "dry run" box (ticked by default) only logs in and
 # lists what would be uploaded. Files are added or replaced, never deleted. Steps: src/package_production.py --dir

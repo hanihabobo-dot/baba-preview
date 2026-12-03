@@ -8,8 +8,10 @@
 # secrets and variables. FTP_HOST is the server name, with ":port" when the port is not 21. FTP_REMOTE_DIR is the
 # folder that babalawfirm.net shows, as the FTP account sees it ("/" when the account opens straight in it).
 #
-# - The password never travels in clear: no TLS, no login. The server's certificate is checked as a browser would;
-#   FTP_VERIFY_CERTIFICATE=no skips that check (still encrypted) for a server whose certificate names another host.
+# - The password never travels in clear: no TLS, no login. The server's certificate is checked as a browser would.
+#   If it names another host (common on shared hosting: the server's own name, not ftp.<domain>), set FTP_HOST to
+#   the name on the certificate. FTP_VERIFY_CERTIFICATE=no skips the check, but then anyone on the way can pose as
+#   the server and take the password: a last resort, set back to yes after the upload.
 # - Files are added or replaced, never deleted: whatever else is on the server (old files, mail, certificates) stays.
 # - Every file is sent each time (the site is about 6 MB): with a fresh checkout, dates say nothing about changes.
 #   A file is overwritten in place, so it is never missing while its new version arrives.

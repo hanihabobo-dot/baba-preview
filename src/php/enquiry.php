@@ -155,11 +155,15 @@ function encode_header(string $s): string
  */
 function count_dir(): ?string
 {
-    // A site in a folder of another site's web root (an addon domain in public_html/<domain>, say) keeps the folder
-    // in its own web root, where its own .htaccess refuses it, and not in the other site's.
-    $up = dirname(__DIR__);
-    $parents = in_array(strtolower(basename($up)), ['public_html', 'www', 'htdocs', 'html', 'httpdocs'], true)
-        ? [__DIR__] : [$up, __DIR__];
+    // A site in a folder of another site's web root (an addon domain in public_html/<domain>, at any depth) keeps the
+    // folder in its own web root, where its own .htaccess refuses it, and not in the other site's.
+    $parents = [dirname(__DIR__), __DIR__];
+    for ($up = dirname(__DIR__); $up !== dirname($up); $up = dirname($up)) {
+        if (in_array(strtolower(basename($up)), ['public_html', 'www', 'htdocs', 'html', 'httpdocs'], true)) {
+            $parents = [__DIR__];
+            break;
+        }
+    }
     foreach ($parents as $parent) {
         $dir = rtrim($parent, '/') . '/.blf-enquiry';
         if (!@is_dir($dir)) {
@@ -194,10 +198,11 @@ function visitor(): string
 
 /**
  * Opens a JSON file under a lock and lets $change edit its decoded value (an array; [] for a new file), then saves
- * it (only if changed). A file that another request removed while this one waited for the lock is opened again, so
- * no count is lost. With $wait false, a file locked by another request is left alone (null). $after runs once the
- * file is saved, still under the lock. Returns ['ok' => what $change returns], or null when the file cannot be
- * opened, locked or saved.
+ * it (only if changed) by writing a new file and renaming it over the old one, so a failed write (a full disk, say)
+ * leaves the old content whole. A file that another request removed or replaced while this one waited for the lock
+ * is opened again, so no count is lost. With $wait false, a file locked by another request is left alone (null).
+ * $after runs once the file is saved, still under the lock. Returns ['ok' => what $change returns], or null when the
+ * file cannot be opened, locked or saved.
  */
 function with_file(string $file, callable $change, bool $wait = true, ?callable $after = null): ?array
 {
@@ -224,8 +229,7 @@ function with_file(string $file, callable $change, bool $wait = true, ?callable 
         $data = is_array($data) ? $data : [];
         $result = $change($data);
         $json = (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        $saved = $json === $raw
-            || (ftruncate($fh, 0) && rewind($fh) && fwrite($fh, $json) === strlen($json) && fflush($fh));
+        $saved = $json === $raw || replace_file($file, $json);
         if ($saved && $after !== null) {
             $after($data);
         }
@@ -234,6 +238,24 @@ function with_file(string $file, callable $change, bool $wait = true, ?callable 
         return $saved ? ['ok' => $result] : null;
     }
     return null;
+}
+
+/** Writes $file anew (mode 0600) through a temporary file renamed over it; false, with $file unchanged, on failure. */
+function replace_file(string $file, string $content): bool
+{
+    $tmp = $file . '.new';
+    $fh = @fopen($tmp, 'w');
+    if ($fh === false) {
+        return false;
+    }
+    @chmod($tmp, 0600);
+    $ok = fwrite($fh, $content) === strlen($content) && fflush($fh);
+    fclose($fh);
+    if ($ok && @rename($tmp, $file)) {
+        return true;
+    }
+    @unlink($tmp);
+    return false;
 }
 
 /**
