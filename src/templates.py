@@ -1427,7 +1427,7 @@ def header(ctx, page, overlay):
   <div class="container mobile-menu-foot">
     <ul class="mobile-contact" role="list">
       <li><span class="mobile-contact-label">Email</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
-      <li><span class="mobile-contact-label">WhatsApp</span><a href="{esc(C.WHATSAPP_HREF)}" rel="noopener">{C.WHATSAPP_DISPLAY}</a></li>
+      <li><span class="mobile-contact-label">Mobile</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
       <li><span class="mobile-contact-label">Telephone</span><span class="mobile-contact-tels">{tel_links()}</span></li>
     </ul>
   </div>
@@ -1448,7 +1448,7 @@ def footer(ctx, page):
     <nav class="footer-nav" aria-label="Footer"><ul role="list">{nav}</ul></nav>
     <ul role="list" class="footer-contact">
       <li><span class="footer-label">Email</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
-      <li><span class="footer-label">WhatsApp</span><a href="{esc(C.WHATSAPP_HREF)}" rel="noopener">{C.WHATSAPP_DISPLAY}</a></li>
+      <li><span class="footer-label">Mobile</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
       <li><span class="footer-label">Telephone</span><span class="footer-tels">{tel_links()}</span></li>
     </ul>
     <address class="footer-address">

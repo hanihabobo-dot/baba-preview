@@ -137,7 +137,7 @@
 @media (min-width: 64em) { .header-actions { display: none; } }   /* with the six links (00-base.css) */
 @media (max-width: 374px) { .brand-logo { height: 34px; } .header-icon { width: 42px; } }
 
-/* Mobile menu: email, WhatsApp, telephone */
+/* Mobile menu: email, mobile, telephone (last, as its two numbers wrap under the label on phones) */
 .mobile-contact { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .mobile-contact li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
 .mobile-contact-label { min-width: 6.25rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze-light); }
