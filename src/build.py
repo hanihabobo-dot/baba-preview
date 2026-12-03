@@ -64,6 +64,9 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 RewriteRule (^|/)error_log$ - [F]
+# The contact form's counts (enquiry.php keeps them in .blf-enquiry, beside the web root where it can) are not for
+# visitors either.
+RewriteRule (^|/)\\.blf-enquiry(/|$) - [F]
 # The earlier website's page addresses lead to the new pages in one step, from http:// and www. too
 # (OLD_SITE_REDIRECTS in site_config.py). A 302 is a temporary redirect, for an address that is to have pages of its
 # own again.

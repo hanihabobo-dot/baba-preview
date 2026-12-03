@@ -102,12 +102,17 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   PHP script on the firm's own hosting that emails each enquiry to info@babalawfirm.net with PHP's `mail()`
   (the server's own mail system) and to no other address; the visitor's address goes in Reply-To. The build
   writes it from `src/php/enquiry.php` with the address, name, domain and telephone filled in. It refuses
-  posts from other websites, oversized or incomplete enquiries, and more than 5 sent enquiries an hour from
-  one visitor address (an IPv6 address by its /64 network) or 20 an hour from all visitors together, which
-  keeps a flood from filling the mailbox or using up the hosting's hourly email allowance. The counts are
-  small files holding only times, named by a hash of the address, in a folder of the hosting account's own
-  (mode 0700) in the server's temporary folder; a count goes with the first enquiry more than an hour after
-  its last one. Without such a folder there is no limit, and the error log says so. It drops what fills the
+  posts from other websites, oversized or incomplete enquiries, and more than 5 enquiries an hour from one
+  visitor address (an IPv6 address by its /56 network). It sends at most 20 enquiries an hour from all
+  visitors together, which keeps a flood from filling the mailbox or using up the hosting's hourly email
+  allowance; enquiries beyond that are not refused but kept (up to 50) and sent together in one email at
+  most every 30 minutes, once a later enquiry arrives, so a flood cannot close the form to real visitors.
+  The counts are small files holding only times, named by a hash of the address, in `.blf-enquiry` (mode
+  0700): beside the web root, in the hosting account's home folder, where it can be made, else inside the
+  web root (the `.htaccess` refuses it to visitors). Kept enquiries wait there in `held.json` until they
+  are sent. A visitor's count goes an hour after its last enquiry; beyond 2,000 addresses an hour, new
+  ones share one count. If the counts cannot be kept, nothing is sent (the answer is 503 and the error
+  log says why), so the limits never switch off silently. It drops what fills the
   hidden spam-trap field (`extra`), and answers the form's script with JSON (a short page without
   JavaScript). The "Thank you" shows only on `{"ok": true}`, once the mail system has accepted the message;
   otherwise the form stays and a note gives the email address and telephone numbers, and an address that

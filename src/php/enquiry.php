@@ -8,9 +8,10 @@
  * Runs on PHP 7.2 or later with the standard mail() function (on cPanel hosting, the server's own mail system).
  *
  * Answers: 200 with {"ok": true} once the mail system has accepted the message; 4xx for a request it refuses (wrong
- * method, another website, too large, missing or invalid fields, too many enquiries); 500 if sending failed. The
- * form's script (assets/js/site.js) asks for JSON and shows its "Thank you" only on {"ok": true}; a browser without
- * JavaScript gets a short page instead. Opening the address itself leads to the Contact page.
+ * method, another website, too large, missing or invalid fields, too many enquiries); 500 if sending failed; 503 if
+ * the enquiry counts cannot be kept (then nothing is sent). An enquiry kept back by the limit for all visitors also
+ * gets {"ok": true}: it is sent with the next combined email. The form's script (assets/js/site.js) asks for JSON
+ * and shows its "Thank you" only on {"ok": true}; a browser without JavaScript gets a short page instead. Opening the address itself leads to the Contact page.
  */
 declare(strict_types=1);
 
@@ -18,9 +19,12 @@ const TO = '{{TO}}';
 const SITE = '{{SITE}}';
 const HOST = '{{HOST}}';
 const PHONE = '{{PHONE}}';
-const RATE_LIMIT = 5;        // enquiries sent from one visitor address (an IPv6 address counts by its /64 network) ...
+const RATE_LIMIT = 5;        // enquiries sent from one visitor address (an IPv6 address counts by its /56 network) ...
 const RATE_TOTAL = 20;       // ... and from all visitors together ...
-const RATE_WINDOW = 3600;    // ... within this many seconds
+const RATE_WINDOW = 3600;    // ... within this many seconds; past the limit for all visitors, enquiries are kept ...
+const HOLD_EVERY = 1800;     // ... and sent together in one email at most this often (seconds) ...
+const HOLD_MAX = 50;         // ... up to this many at a time
+const MAX_VISITORS = 2000;   // visitor addresses counted one by one per hour; beyond that the new ones share a count
 const MAX_BYTES = 131072;    // a whole request larger than this is refused
 const TRAP = 'extra';        // the hidden field people never see (enquiry_form in src/templates.py)
 
@@ -140,26 +144,28 @@ function encode_header(string $s): string
 // ---------------------------------------------------------------- the limits
 
 /**
- * The folder for counting enquiries: a folder of this account's own (mode 0700) in the server's temporary folder,
- * made on first use, so that no other account on the server can read or plant files in it. Null when it cannot be
- * made or is not this account's own: then there is no limit, and the error log says so.
+ * The folder for counting enquiries, made on first use (mode 0700): beside the web root, in the hosting account's
+ * own home folder, where it can be; else inside the web root (the .htaccess refuses it to visitors). Both lie in the
+ * account's own folders, so no other account on the server can make it first. Null when neither can be used: then
+ * nothing is sent (the limits never switch off), and the error log says why.
  */
 function count_dir(): ?string
 {
-    $dir = rtrim(sys_get_temp_dir(), '/') . '/blf-enquiry-' . substr(hash('sha256', HOST . '|' . __DIR__), 0, 16);
-    if (!@is_dir($dir)) {
-        @mkdir($dir, 0700);
+    foreach ([dirname(__DIR__), __DIR__] as $parent) {
+        $dir = rtrim($parent, '/') . '/.blf-enquiry';
+        if (!@is_dir($dir) && @mkdir($dir, 0700)) {
+            @file_put_contents($dir . '/.htaccess', "Require all denied\n");
+        }
+        clearstatcache();
+        if (!@is_link($dir) && @is_dir($dir) && @is_writable($dir)) {
+            return $dir;
+        }
     }
-    clearstatcache();
-    if (@is_link($dir) || !@is_dir($dir) || @fileowner($dir) !== @fileowner(__FILE__)
-        || ((int) @fileperms($dir) & 0077) !== 0) {
-        error_log('enquiry.php: no private folder for counting enquiries in ' . sys_get_temp_dir() . ', so no limit');
-        return null;
-    }
-    return $dir;
+    error_log('enquiry.php: no folder for counting enquiries beside or inside ' . __DIR__ . ', so nothing is sent');
+    return null;
 }
 
-/** The visitor's address as counted: an IPv6 address by its /64 network, which one connection usually holds. */
+/** The visitor's address as counted: an IPv6 address by its /56 network, which one customer usually holds. */
 function visitor(): string
 {
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
@@ -170,55 +176,158 @@ function visitor(): string
     if (substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {     // an IPv4 address written as IPv6
         return (string) inet_ntop(substr($bin, 12));
     }
-    return bin2hex(substr($bin, 0, 8)) . '::/64';
+    return bin2hex(substr($bin, 0, 7)) . '::/56';
 }
 
 /**
- * Opens a count file under a lock and lets $change edit its list of enquiry times (only times, the ones older
- * than RATE_WINDOW already dropped), then saves the list. Returns what $change returns, or null without the file.
+ * Opens a JSON file under a lock and lets $change edit its decoded value (an array; [] for a new file), then saves
+ * it. A file that another request removed while this one waited for the lock is opened again, so no count is lost.
+ * Returns ['ok' => what $change returns], or null when the file cannot be opened or saved.
  */
-function with_times(string $file, int $now, callable $change)
+function with_file(string $file, callable $change): ?array
 {
-    $fh = @fopen($file, 'c+');
-    if ($fh === false) {
-        return null;
+    for ($try = 0; $try < 5; $try++) {
+        $fh = @fopen($file, 'c+');
+        if ($fh === false) {
+            return null;
+        }
+        if (!flock($fh, LOCK_EX)) {
+            fclose($fh);
+            return null;
+        }
+        clearstatcache(true, $file);
+        $open = fstat($fh);
+        $there = @stat($file);
+        if (!is_array($open) || !is_array($there) || $open['ino'] !== $there['ino'] || $open['dev'] !== $there['dev']) {
+            flock($fh, LOCK_UN);                                 // removed or replaced meanwhile: open it again
+            fclose($fh);
+            continue;
+        }
+        $data = json_decode((string) stream_get_contents($fh), true);
+        $data = is_array($data) ? $data : [];
+        $result = $change($data);
+        $json = (string) json_encode($data);
+        $saved = ftruncate($fh, 0) && rewind($fh) && fwrite($fh, $json) === strlen($json) && fflush($fh);
+        flock($fh, LOCK_UN);
+        fclose($fh);
+        return $saved ? ['ok' => $result] : null;
     }
-    flock($fh, LOCK_EX);
-    $times = json_decode((string) stream_get_contents($fh), true);
-    $times = array_values(array_filter(is_array($times) ? $times : [], function ($t) use ($now): bool {
-        return is_int($t) && $t > $now - RATE_WINDOW;
-    }));
-    $result = $change($times);
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, (string) json_encode(array_values($times)));
-    fflush($fh);
-    flock($fh, LOCK_UN);
-    fclose($fh);
-    return $result;
+    return null;
 }
 
-/** Takes one of the $max places of a count for this enquiry; false when all are taken. */
-function take(string $file, int $max, int $now): bool
+/**
+ * Takes one of the $max places of a count (a list of enquiry times; those older than RATE_WINDOW drop out) for this
+ * enquiry. True when taken, false when all are taken, null when the count cannot be kept.
+ */
+function take(string $file, int $max, int $now): ?bool
 {
-    return with_times($file, $now, function (array &$times) use ($max, $now): bool {
+    $r = with_file($file, function (array &$times) use ($max, $now): bool {
+        $times = array_values(array_filter($times, function ($t) use ($now): bool {
+            return is_int($t) && $t > $now - RATE_WINDOW;
+        }));
         if (count($times) >= $max) {
             return false;
         }
         $times[] = $now;
         return true;
-    }) !== false;
+    });
+    return $r === null ? null : (bool) $r['ok'];
 }
 
 /** Gives back the place this enquiry took (it was not sent). */
 function give_back(string $file, int $now): void
 {
-    with_times($file, $now, function (array &$times) use ($now): void {
+    with_file($file, function (array &$times) use ($now): void {
         $i = array_search($now, $times, true);
         if ($i !== false) {
             array_splice($times, (int) $i, 1);
         }
     });
+}
+
+/** Removes the visitors' counts with nothing in the last hour, each under its own lock. */
+function clean_up(string $dir, int $now): void
+{
+    foreach (@glob($dir . '/v-*.json') ?: [] as $old) {
+        if ((int) @filemtime($old) >= $now - RATE_WINDOW) {
+            continue;
+        }
+        $fh = @fopen($old, 'r');
+        if ($fh === false) {
+            continue;
+        }
+        if (flock($fh, LOCK_EX | LOCK_NB)) {                     // a count in use right now is left alone
+            $open = fstat($fh);
+            if (is_array($open) && $open['mtime'] < $now - RATE_WINDOW) {
+                @unlink($old);
+            }
+            flock($fh, LOCK_UN);
+        }
+        fclose($fh);
+    }
+}
+
+/** Emails $body to TO; true once the mail system has accepted it. */
+function send(string $subject, string $body, ?string $reply_to): bool
+{
+    $body = quoted_printable_encode(str_replace("\n", "\r\n", $body) . "\r\n");
+    $subject = encode_header($subject);
+    $headers = [
+        'From' => '"' . SITE . ' website" <' . TO . '>',
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => 'quoted-printable',
+    ];
+    if ($reply_to !== null) {
+        $headers['Reply-To'] = $reply_to;
+    }
+    // The envelope sender is the firm's own address, so a bounce comes back to it; a host that refuses to set it
+    // gets a second try that leaves it to the server.
+    return mail(TO, $subject, $body, $headers, '-f' . TO) || mail(TO, $subject, $body, $headers);
+}
+
+/**
+ * Enquiries that arrive while the hourly limit for all visitors is reached are not refused but kept (held.json, at
+ * most HOLD_MAX), and sent together in one email at most every HOLD_EVERY seconds. So a flood cannot close the form
+ * to real visitors, and the number of emails per hour stays small. $add is an enquiry to keep, or null. Returns
+ * false when it could not be kept. Sends what is kept once HOLD_EVERY has passed since the last such email.
+ */
+function hold_and_flush(string $dir, ?array $add, int $now): bool
+{
+    $r = with_file($dir . '/held.json', function (array &$held) use ($add, $now): bool {
+        $held += ['last' => 0, 'items' => []];
+        if (!is_array($held['items'])) {
+            $held['items'] = [];
+        }
+        $kept = true;
+        if ($add !== null) {
+            if (count($held['items']) >= HOLD_MAX) {
+                $kept = false;
+            } else {
+                $held['items'][] = $add;
+            }
+        }
+        $n = count($held['items']);
+        if ($n > 0 && $now - (int) $held['last'] >= HOLD_EVERY) {
+            $parts = ['The hourly limit of the Contact page was reached, so the enquiries below (' . $n . ') were kept'
+                . ' and are sent together. Each one names the address to answer.', ''];
+            foreach (array_values($held['items']) as $i => $item) {
+                $parts[] = '==================== Enquiry ' . ($i + 1) . ' of ' . $n . ', received '
+                    . gmdate('j M Y, H:i', (int) ($item['at'] ?? 0)) . ' UTC';
+                $parts[] = 'Answer to: ' . (string) ($item['email'] ?? '');
+                $parts[] = (string) ($item['text'] ?? '');
+                $parts[] = '';
+            }
+            if (send('Website enquiries kept back by the hourly limit (' . $n . ')', implode("\n", $parts), null)) {
+                $held['items'] = [];
+                $held['last'] = $now;
+            } else {
+                error_log('enquiry.php: mail() did not accept the email with the kept enquiries');
+            }
+        }
+        return $kept;
+    });
+    return $r !== null && $r['ok'];
 }
 
 // ---------------------------------------------------------------- the request
@@ -271,29 +380,10 @@ if (!function_exists('mail')) {
     finish(500, false, 'not-sent');
 }
 
-$now = time();
-$dir = count_dir();
-$mine = $all = null;
-if ($dir !== null) {
-    foreach (@glob($dir . '/*.json') ?: [] as $old) {           // counts with nothing in the last hour go
-        if ((int) @filemtime($old) < $now - RATE_WINDOW) {
-            @unlink($old);
-        }
-    }
-    $mine = $dir . '/' . hash('sha256', HOST . '|' . visitor()) . '.json';
-    $all = $dir . '/all.json';
-    if (!take($mine, RATE_LIMIT, $now)) {
-        finish(429, false, 'too-many');
-    }
-    if (!take($all, RATE_TOTAL, $now)) {
-        give_back($mine, $now);
-        finish(429, false, 'too-many');
-    }
-}
 
 // ---------------------------------------------------------------- the email
 
-$lines = ['New enquiry from the Contact page of ' . HOST, ''];
+$lines = [];
 foreach (FIELDS as $name => $spec) {
     if ($name !== 'message' && $values[$name] !== '') {
         $lines[] = $spec[0] . ': ' . $values[$name];
@@ -303,27 +393,51 @@ $lines[] = 'Privacy acknowledgement: yes';
 $lines[] = '';
 $lines[] = 'Message:';
 $lines[] = $values['message'];
-$lines[] = '';
-$lines[] = '-- ';
-$lines[] = 'Reply to this email to answer ' . $values['name'] . '.';
-$body = quoted_printable_encode(str_replace("\n", "\r\n", implode("\n", $lines)) . "\r\n");
+$text = implode("\n", $lines);
 
-$subject = encode_header('Website enquiry: ' . $values['subject']);
-$headers = [
-    'From' => '"' . SITE . ' website" <' . TO . '>',
-    'Reply-To' => $values['email'],
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => 'quoted-printable',
-];
-// The envelope sender is the firm's own address, so a bounce comes back to it; a host that refuses to set it gets a
-// second try that leaves it to the server.
-$sent = mail(TO, $subject, $body, $headers, '-f' . TO) || mail(TO, $subject, $body, $headers);
-if (!$sent) {
-    if ($mine !== null && $all !== null) {
+// ---------------------------------------------------------------- the limits, then sending
+
+$now = time();
+$dir = count_dir();
+if ($dir === null) {
+    finish(503, false, 'not-sent');
+}
+clean_up($dir, $now);
+$overflow = $dir . '/v-overflow.json';
+$mine = $dir . '/v-' . hash('sha256', HOST . '|' . visitor()) . '.json';
+if (!@is_file($mine) && count(@glob($dir . '/v-*.json') ?: []) >= MAX_VISITORS) {
+    $mine = $overflow;                         // very many addresses this hour: the new ones share one count
+}
+$took = take($mine, $mine === $overflow ? RATE_TOTAL : RATE_LIMIT, $now);
+if ($took === null) {
+    error_log('enquiry.php: the counts in ' . $dir . ' cannot be kept, so nothing is sent');
+    finish(503, false, 'not-sent');
+}
+if (!$took) {
+    finish(429, false, 'too-many');
+}
+$all = $dir . '/all.json';
+$room = take($all, RATE_TOTAL, $now);
+if ($room === null) {
+    give_back($mine, $now);
+    error_log('enquiry.php: the counts in ' . $dir . ' cannot be kept, so nothing is sent');
+    finish(503, false, 'not-sent');
+}
+if (!$room) {
+    // The limit for all visitors is reached: keep the enquiry for the next combined email instead of refusing it.
+    if (!hold_and_flush($dir, ['at' => $now, 'email' => $values['email'], 'text' => $text], $now)) {
         give_back($mine, $now);
-        give_back($all, $now);
+        finish(429, false, 'too-many');
     }
+    finish(200, true, 'ok');
+}
+hold_and_flush($dir, null, $now);                // sends what was kept earlier, once it is due
+
+$body = 'New enquiry from the Contact page of ' . HOST . "\n\n" . $text . "\n\n-- \n"
+    . 'Reply to this email to answer ' . $values['name'] . '.';
+if (!send('Website enquiry: ' . $values['subject'], $body, $values['email'])) {
+    give_back($mine, $now);
+    give_back($all, $now);
     error_log('enquiry.php: mail() did not accept the message');
     finish(500, false, 'not-sent');
 }
