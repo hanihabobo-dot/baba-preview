@@ -108,7 +108,7 @@ preview 404 page sends those two old addresses on instead (`LEGACY_404_REDIRECTS
   allowance; enquiries beyond that are not refused but kept (up to 100 and 2 MB, at most 2 from one visitor
   address; the 2 MB counts the bytes of the addresses and texts) and sent together in one email: the first
   at once, then at most every 30 minutes, or every 5 minutes while the queue is nine tenths full, each time
-  an enquiry arrives. When a new enquiry would take the queue over a limit, it takes the place of one from
+  an enquiry arrives or someone opens the Contact page (it asks the script, which sends what is due). When a new enquiry would take the queue over a limit, it takes the place of one from
   the address with the most kept; if every address has one, it takes the place of the largest one kept when
   the 2 MB is exceeded (unless it is the largest itself), and is refused when only the 100 is. The next
   combined email names the address of each enquiry dropped that way. So a flood from a few addresses cannot keep others out; only one from about

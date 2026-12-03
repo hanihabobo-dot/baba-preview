@@ -148,16 +148,25 @@ function encode_header(string $s): string
 
 /**
  * The folder for counting enquiries, made on first use (mode 0700): beside the web root, in the hosting account's
- * own home folder, where it can be; else inside the web root (the .htaccess refuses it to visitors). Both lie in the
+ * own home folder, where it can be; else inside the web root (the .htaccess refuses it to visitors, and so does one
+ * of its own). Both lie in the
  * account's own folders, so no other account on the server can make it first. Null when neither can be used: then
  * nothing is sent (the limits never switch off), and the error log says why.
  */
 function count_dir(): ?string
 {
-    foreach ([dirname(__DIR__), __DIR__] as $parent) {
+    // A site in a folder of another site's web root (an addon domain in public_html/<domain>, say) keeps the folder
+    // in its own web root, where its own .htaccess refuses it, and not in the other site's.
+    $up = dirname(__DIR__);
+    $parents = in_array(strtolower(basename($up)), ['public_html', 'www', 'htdocs', 'html', 'httpdocs'], true)
+        ? [__DIR__] : [$up, __DIR__];
+    foreach ($parents as $parent) {
         $dir = rtrim($parent, '/') . '/.blf-enquiry';
-        if (!@is_dir($dir) && @mkdir($dir, 0700)) {
-            @file_put_contents($dir . '/.htaccess', "Require all denied\n");
+        if (!@is_dir($dir)) {
+            @mkdir($dir, 0700);
+        }
+        if (@is_dir($dir) && !@is_link($dir) && !@is_file($dir . '/.htaccess')
+            && @file_put_contents($dir . '/.htaccess', "Require all denied\n") !== false) {
             @chmod($dir . '/.htaccess', 0644);
         }
         clearstatcache();
@@ -426,6 +435,12 @@ function hold_and_flush(string $dir, ?array $add, int $now): bool
 
 $method = (string) ($_SERVER['REQUEST_METHOD'] ?? '');
 if ($method === 'GET' || $method === 'HEAD') {
+    // The Contact page asks for this address (HEAD) each time it is opened, so kept enquiries go out once due even
+    // when no new enquiry comes in.
+    $dir = count_dir();
+    if ($dir !== null) {
+        hold_and_flush($dir, null, time());
+    }
     header('Location: /contact', true, 303);
     exit;
 }

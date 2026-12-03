@@ -215,6 +215,12 @@
   }
 
   $$('form[data-form]').forEach(function (form) {
+    // The firm's own form script sends the enquiries it kept back once they are due, each time it is asked; opening
+    // the Contact page asks it, so they do not wait for the next enquiry.
+    var script = form.getAttribute('data-endpoint');
+    if (script && /\.php$/.test(script) && window.fetch) {
+      fetch(script, { method: 'HEAD', redirect: 'manual', credentials: 'omit' }).catch(function () {});
+    }
     var summary = $('[data-error-summary]', form);
     var fields = $$('.field', form);
     fields.forEach(function (field) {
