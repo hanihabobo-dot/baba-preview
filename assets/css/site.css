@@ -798,9 +798,9 @@ html.menu-open { overflow: hidden; }
 @media (min-width: 64em) { .header-actions { display: none; } }   /* with the six links (00-base.css) */
 @media (max-width: 374px) { .brand-logo { height: 34px; } .header-icon { width: 42px; } }
 
-/* Mobile menu: email, mobile, telephone (last, as its two numbers wrap under the label on phones) */
-.mobile-contact { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
-.mobile-contact li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+/* Mobile menu: email, mobile, telephone, each label on its own line with the address or number under it */
+.mobile-contact { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.mobile-contact li { display: grid; justify-items: start; }
 .mobile-contact-label { min-width: 6.25rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze-light); }
 
 /* ---------- Floating WhatsApp button, bottom right on every page (site colours, not WhatsApp green).
@@ -1364,8 +1364,10 @@ html.menu-open .wa-float { display: none; }
 .office-label { color: var(--ink-soft); }
 .office-line a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; color: var(--navy); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; }
 .office-line a:hover { color: var(--bronze-ink); text-decoration-color: var(--bronze); }
-/* Phones: the two telephone numbers one under the other, without the bar that would hang at the end of a line */
+/* Phones: the label (Telephone, Mobile, Fax) on its own line with the number under it, and the two telephone
+   numbers one under the other, without the bar that would hang at the end of a line */
 @media (max-width: 479px) {
+  .office-label { display: block; }
   .office-line .cred-sep { display: none; }
   .office-line .cred-sep + a { display: flex; width: fit-content; }
 }

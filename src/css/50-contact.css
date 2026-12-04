@@ -39,8 +39,10 @@
 .office-label { color: var(--ink-soft); }
 .office-line a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; color: var(--navy); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; }
 .office-line a:hover { color: var(--bronze-ink); text-decoration-color: var(--bronze); }
-/* Phones: the two telephone numbers one under the other, without the bar that would hang at the end of a line */
+/* Phones: the label (Telephone, Mobile, Fax) on its own line with the number under it, and the two telephone
+   numbers one under the other, without the bar that would hang at the end of a line */
 @media (max-width: 479px) {
+  .office-label { display: block; }
   .office-line .cred-sep { display: none; }
   .office-line .cred-sep + a { display: flex; width: fit-content; }
 }
