@@ -200,13 +200,15 @@ function visitor(): string
  * Opens a JSON file under a lock and lets $change edit its decoded value (an array; [] for a new file), then saves
  * it (only if changed) by writing a new file and renaming it over the old one, so a failed write (a full disk, say)
  * leaves the old content whole. A file that another request removed or replaced while this one waited for the lock
- * is opened again, so no count is lost. With $wait false, a file locked by another request is left alone (null).
- * $after runs once the file is saved, still under the lock. Returns ['ok' => what $change returns], or null when the
- * file cannot be opened, locked or saved.
+ * is opened again, so no count is lost (each save sends every request waiting on the old file back to open it
+ * again, hence the many tries). With $wait false, a file locked by another request is left alone (null).
+ * $before_save runs with the new value just before it is saved, under the lock: another request sees the new file
+ * only once it is renamed into place, so what $before_save writes never lags behind a later save. Returns
+ * ['ok' => what $change returns], or null when the file cannot be opened, locked or saved.
  */
-function with_file(string $file, callable $change, bool $wait = true, ?callable $after = null): ?array
+function with_file(string $file, callable $change, bool $wait = true, ?callable $before_save = null): ?array
 {
-    for ($try = 0; $try < 5; $try++) {
+    for ($try = 0; $try < 50; $try++) {
         $fh = @fopen($file, 'c+');
         if ($fh === false) {
             return null;
@@ -228,11 +230,11 @@ function with_file(string $file, callable $change, bool $wait = true, ?callable 
         $data = json_decode($raw, true);
         $data = is_array($data) ? $data : [];
         $result = $change($data);
+        if ($before_save !== null) {
+            $before_save($data);
+        }
         $json = (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $saved = $json === $raw || replace_file($file, $json);
-        if ($saved && $after !== null) {
-            $after($data);
-        }
         flock($fh, LOCK_UN);
         fclose($fh);
         return $saved ? ['ok' => $result] : null;
@@ -240,10 +242,14 @@ function with_file(string $file, callable $change, bool $wait = true, ?callable 
     return null;
 }
 
-/** Writes $file anew (mode 0600) through a temporary file renamed over it; false, with $file unchanged, on failure. */
+/**
+ * Writes $file anew (mode 0600) through a temporary file renamed over it; false, with $file unchanged, on failure.
+ * The temporary file has a name of its own, so one left behind by a request that stopped halfway (which clean_up
+ * removes) is never reused.
+ */
 function replace_file(string $file, string $content): bool
 {
-    $tmp = $file . '.new';
+    $tmp = $file . '.' . getmypid() . '-' . bin2hex(pack('N', mt_rand())) . '.new';
     $fh = @fopen($tmp, 'w');
     if ($fh === false) {
         return false;
@@ -288,7 +294,10 @@ function give_back(string $file, int $now): void
     });
 }
 
-/** Removes the visitors' counts with nothing in the last hour, each under its own lock. */
+/**
+ * Removes the visitors' counts with nothing in the last hour, each under its own lock, and temporary files that a
+ * request left behind when it stopped halfway.
+ */
 function clean_up(string $dir, int $now): void
 {
     foreach (@glob($dir . '/v-*.json') ?: [] as $old) {
@@ -300,13 +309,24 @@ function clean_up(string $dir, int $now): void
             continue;
         }
         if (flock($fh, LOCK_EX | LOCK_NB)) {                     // a count in use right now is left alone
+            // A save renames a new file into place, so the name must still be this (locked, old) file: else it is
+            // a count just saved by another request, which stays.
+            clearstatcache(true, $old);
             $open = fstat($fh);
-            if (is_array($open) && $open['mtime'] < $now - RATE_WINDOW) {
+            $there = @stat($old);
+            if (is_array($open) && is_array($there) && $open['ino'] === $there['ino']
+                && $open['dev'] === $there['dev'] && $open['mtime'] < $now - RATE_WINDOW) {
                 @unlink($old);
             }
             flock($fh, LOCK_UN);
         }
         fclose($fh);
+    }
+    foreach (@glob($dir . '/*.new') ?: [] as $tmp) {
+        $made = @filemtime($tmp);                                // false once renamed into place meanwhile
+        if ($made !== false && $made < $now - RATE_WINDOW) {
+            @unlink($tmp);
+        }
     }
 }
 
@@ -339,9 +359,24 @@ function held_bytes(array $items): int
     return $n;
 }
 
-/** Sends the kept enquiries (and notes the ones dropped) in one email; on success the queue is emptied. */
-function send_held(array &$held, int $now): void
+/** When the kept enquiries were last tried to be sent (the small file "sending"; 0 for never). */
+function last_try(string $dir): int
 {
+    return (int) @file_get_contents($dir . '/sending');
+}
+
+/**
+ * Sends the kept enquiries (and notes the ones dropped) in one email; on success the queue is emptied. Each try is
+ * first noted in the small file "sending", outside the queue's own file: if the queue cannot be saved afterwards (a
+ * full disk, say), the same email is not sent again before HOLD_FULL_EVERY has passed. No note, no email.
+ */
+function send_held(array &$held, int $now, string $dir): void
+{
+    if (@file_put_contents($dir . '/sending', (string) $now) === false) {
+        error_log('enquiry.php: cannot write ' . $dir . '/sending, so the kept enquiries are not sent yet');
+        return;
+    }
+    @chmod($dir . '/sending', 0600);
     $n = count($held['items']);
     $parts = ['The hourly limit of the Contact page was reached, so the enquiries below (' . $n . ') were kept and'
         . ' are sent together. Each one names the address to answer.', ''];
@@ -364,8 +399,7 @@ function send_held(array &$held, int $now): void
         $held['items'] = [];
         $held['dropped'] = [];
         $held['last'] = $now;
-    } else {
-        $held['tried'] = $now;                                   // tried again a minute later at the soonest
+    } else {                                                     // tried again HOLD_FULL_EVERY later
         error_log('enquiry.php: mail() did not accept the email with the kept enquiries');
     }
 }
@@ -380,12 +414,14 @@ function send_held(array &$held, int $now): void
  * itself) it is refused. The address of an enquiry dropped this way is named in the next combined email. $add is
  * an enquiry to keep (with its visitor key under 'who'), or null. Returns false when it could not be kept. The time
  * the next combined email is due (0 when nothing is kept) goes into the small file "due", so the Contact page's
- * request (send_if_due) need not open the queue; $wait false leaves a queue in use by another request alone.
+ * request (send_if_due) need not open the queue; $wait false leaves a queue in use by another request alone. Two
+ * tries to send are always at least HOLD_FULL_EVERY apart (send_held).
  */
 function hold_and_flush(string $dir, ?array $add, int $now, bool $wait = true): bool
 {
     $r = with_file($dir . '/held.json', function (array &$held) use ($dir, $add, $now): bool {
         $held += ['last' => 0, 'items' => [], 'dropped' => []];
+        unset($held['tried']);                                // kept here by an earlier version; now in "sending"
         $held['items'] = is_array($held['items']) ? array_values($held['items']) : [];
         $held['dropped'] = is_array($held['dropped']) ? array_slice(array_values($held['dropped']), -HOLD_MAX) : [];
         // Nearly full (nine tenths of either limit) counts as full, so a queue kept just under a limit still goes out
@@ -393,13 +429,13 @@ function hold_and_flush(string $dir, ?array $add, int $now, bool $wait = true): 
         $full = function () use (&$held): bool {
             return count($held['items']) * 10 >= HOLD_MAX * 9 || held_bytes($held['items']) * 10 >= HOLD_BYTES * 9;
         };
-        $due = function () use (&$held, $now, $full): bool {
+        $due = function () use (&$held, $now, $full, $dir): bool {
             $wait = $full() ? HOLD_FULL_EVERY : HOLD_EVERY;
             return $held['items'] !== [] && $now - (int) $held['last'] >= $wait
-                && $now - (int) ($held['tried'] ?? 0) >= 60;
+                && $now - last_try($dir) >= HOLD_FULL_EVERY;
         };
         if ($due()) {
-            send_held($held, $now);
+            send_held($held, $now, $dir);
         }
         $kept = true;
         if ($add !== null) {
@@ -457,17 +493,17 @@ function hold_and_flush(string $dir, ?array $add, int $now, bool $wait = true): 
             }
         }
         if ($due()) {                                         // the first enquiry after a quiet spell goes out at once
-            send_held($held, $now);
+            send_held($held, $now, $dir);
         }
         return $kept;
     }, $wait, function (array $held) use ($dir): void {
-        // Once the queue is saved and while it is still locked, so it never lags behind a later save: when the next
-        // combined email is due (the soonest time the checks above allow), or 0 when nothing is kept.
+        // Just before the queue is saved, under its lock: when the next combined email is due (the soonest time the
+        // checks above allow), or 0 when nothing is kept.
         $next = 0;
         if ($held['items'] !== []) {
             $wait = count($held['items']) * 10 >= HOLD_MAX * 9 || held_bytes($held['items']) * 10 >= HOLD_BYTES * 9
                 ? HOLD_FULL_EVERY : HOLD_EVERY;
-            $next = max((int) $held['last'] + $wait, (int) ($held['tried'] ?? 0) + 60, 1);
+            $next = max((int) $held['last'] + $wait, last_try($dir) + HOLD_FULL_EVERY, 1);
         }
         if (@file_put_contents($dir . '/due', (string) $next) === false) {
             @unlink($dir . '/due');                           // a missing file counts as due
@@ -484,6 +520,9 @@ function hold_and_flush(string $dir, ?array $add, int $now, bool $wait = true): 
  */
 function send_if_due(string $dir, int $now): void
 {
+    if ($now - last_try($dir) < HOLD_FULL_EVERY) {
+        return;                                                  // tried a moment ago
+    }
     $due = @file_get_contents($dir . '/due');
     // A missing file (before the first enquiry is kept, or after a failed write) counts as due; an empty one (read
     // while it was being written) does not.
