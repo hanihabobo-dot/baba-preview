@@ -29,8 +29,13 @@ on:
 permissions:
   contents: read
 
+# Uploads wait for each other in one queue. GitHub drops a waiting run whenever a newer run joins its queue, so only
+# runs that upload join this one: a dry run, or a push while AUTO_UPLOAD is off, gets a queue of its own and can never
+# cancel an upload that is waiting its turn.
 concurrency:
-  group: upload-babalawfirm
+  group: >-
+    ${{ ((github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && vars.AUTO_UPLOAD == 'on'))
+    && 'upload-babalawfirm' || format('upload-babalawfirm-check-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
