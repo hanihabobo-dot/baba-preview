@@ -68,10 +68,15 @@ ErrorDocument 404 /404.html
 
 # Files are added to the hosting, never deleted, so scripts of an earlier website can still be on it. Every PHP file
 # other than the Contact form's script is refused, so none of them can run or be read as text (copies such as
-# x.php.bak too). This block also holds in folders whose own .htaccess replaces the rewrite rules below.
-<FilesMatch "(^|/){keep_name}[^/]*\\.(?i:php\\d*|pht|phtml|phar)(\\.[^/]*)?$">
+# x.php.bak or x.php~ too). This block also holds in folders whose own .htaccess replaces the rewrite rules below, and
+# it refuses through both of Apache's access systems, so such a folder would have to allow both to undo it.
+<FilesMatch "(^|/){keep_name}[^/]*\\.(?i:php|pht|phar)[^/]*$">
   <IfModule mod_authz_core.c>
     Require all denied
+  </IfModule>
+  <IfModule mod_access_compat.c>
+    Order allow,deny
+    Deny from all
   </IfModule>
   <IfModule !mod_authz_core.c>
     Order allow,deny
@@ -86,7 +91,15 @@ RewriteRule (^|/)error_log$ - [F]
 RewriteRule (^|/)\\.blf-enquiry(/|$) - [F]
 # The same for PHP addresses (see the FilesMatch block above), also when a path follows the script's name, as in
 # /x.php/y.
-{keep_script}RewriteRule \\.(php[0-9]*|pht|phtml|phar)(/|\\.|$) - [F,NC]
+{keep_script}RewriteRule \\.(php|pht|phar) - [F,NC]
+# Nor is anything else that may be left on the hosting: hidden files and folders that exist there (.env, .git/),
+# backup copies, database dumps, archives, logs, settings and scripts (server-side includes too). Certificate checks
+# under /.well-known/ stay reachable.
+RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
+RewriteCond %{{REQUEST_FILENAME}} -f [OR]
+RewriteCond %{{REQUEST_FILENAME}} -d
+RewriteRule (^|/)\\. - [F]
+RewriteRule (~|\\.(bak|old|orig|save|swp|swo|tmp|sql|log|ini|inc|sh|shtml|cgi|pl|gz|bz2|xz|tgz|tar|zip|7z|rar))$ - [F,NC]
 # The earlier website's page addresses lead to the new pages in one step, from http:// and www. too
 # (OLD_SITE_REDIRECTS in site_config.py). A 302 is a temporary redirect, for an address that is to have pages of its
 # own again.

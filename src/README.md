@@ -11,13 +11,14 @@ python3 src/build.py --set-password  # set or change the preview password, then 
 The production build also writes `.htaccess` for Apache / cPanel hosting (`production_htaccess()` in `build.py`):
 HTTPS and the bare domain, extensionless addresses, the 404 page, a refusal (403) of every PHP file except the
 Contact form's `enquiry.php`, copies such as `x.php.bak` and files in folders with rewrite rules of their own
-included (the upload never deletes files, so an earlier website's scripts could otherwise still run or be read), the
-earlier website's page addresses (`OLD_SITE_REDIRECTS` in `site_config.py`: 301 to the new pages; its Arabic pages
-302 to the home page, a temporary redirect, until the site has Arabic pages of its own), security headers (HSTS,
-nosniff, Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and compression, and
-`enquiry.php`, the Contact form's mail script (from `src/php/enquiry.php`, see "Enquiry form" below).
-`src/package_production.py` makes the upload ZIP from a production build without touching the preview (`--dir DIR`
-writes the same files into a folder instead).
+included, and of hidden files, backup copies, database dumps, archives, logs and scripts (the upload never deletes
+files, so what an earlier website left could otherwise still run or be read; a download offered as `.zip` or in
+another of those formats would need that rule changed), the earlier website's page addresses (`OLD_SITE_REDIRECTS`
+in `site_config.py`: 301 to the new pages; its Arabic pages 302 to the home page, a temporary redirect, until the
+site has Arabic pages of its own), security headers (HSTS, nosniff, Referrer-Policy, frame protection,
+Permissions-Policy), cache rules, MIME types and compression, and `enquiry.php`, the Contact form's mail script
+(from `src/php/enquiry.php`, see "Enquiry form" below). `src/package_production.py` makes the upload ZIP from a
+production build without touching the preview (`--dir DIR` writes the same files into a folder instead).
 
 Uploading: `.github/workflows/upload-production.yml` builds that folder and uploads it to the firm's hosting with
 `src/upload_production.sh` (FTP with TLS, through lftp). It runs by hand from the Actions tab (a dry run unless the
