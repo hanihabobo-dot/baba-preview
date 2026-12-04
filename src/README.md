@@ -9,11 +9,13 @@ python3 src/build.py --set-password  # set or change the preview password, then 
 ```
 
 The production build also writes `.htaccess` for Apache / cPanel hosting (`production_htaccess()` in
-`build.py`): HTTPS and the bare domain, extensionless addresses, the 404 page, the earlier website's page
-addresses (`OLD_SITE_REDIRECTS` in `site_config.py`: 301 to the new pages; its Arabic pages 302 to the home
-page, a temporary redirect, until the site has Arabic pages of its own), security headers (HSTS, nosniff,
-Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and compression, and
-`enquiry.php`, the Contact form's mail script (from `src/php/enquiry.php`, see "Enquiry form" below).
+`build.py`): HTTPS and the bare domain, extensionless addresses, the 404 page, a refusal (403) of every PHP address
+except the Contact form's `enquiry.php` (the upload never deletes files, so an earlier website's scripts could
+otherwise still run), the earlier website's page addresses (`OLD_SITE_REDIRECTS` in `site_config.py`: 301 to the
+new pages; its Arabic pages 302 to the home page, a temporary redirect, until the site has Arabic pages of its own),
+security headers (HSTS, nosniff, Referrer-Policy, frame protection, Permissions-Policy), cache rules, MIME types and
+compression, and `enquiry.php`, the Contact form's mail script (from `src/php/enquiry.php`, see "Enquiry form"
+below).
 `src/package_production.py` makes the upload ZIP from a production build without touching the preview
 (`--dir DIR` writes the same files into a folder instead).
 

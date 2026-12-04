@@ -48,6 +48,18 @@ if [[ "$LFTP_PASSWORD" == *$'\n'* || "$LFTP_PASSWORD" == *$'\r'* ]]; then
   echo "upload_production: the FTP password holds a line break; save it again without one" >&2
   exit 1
 fi
+if [[ "$FTP_HOST" == *://* ]]; then
+  echo "upload_production: FTP_HOST is the server's name alone (with :port if needed), without ftp:// or ftps://" >&2
+  exit 1
+fi
+# On GitHub the log may be public, and lftp's own messages (a failed name lookup, a certificate for another name)
+# print the server's name. GitHub hides each secret's exact value, but not the name inside "name:port" or a value
+# trimmed above, so those are hidden too.
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+  for value in "$FTP_HOST" "${FTP_HOST%:*}" "$FTP_USERNAME"; do
+    echo "::add-mask::$value"
+  done
+fi
 if [[ ! -f "$site/index.html" || ! -f "$site/.htaccess" ]]; then
   echo "upload_production: $site is not the production site (no index.html or .htaccess)" >&2
   exit 1
@@ -67,6 +79,7 @@ remote="${remote%/}/"
 # lftp reads its commands as text: quote each value ("..." with \ and " escaped) so no value can add a command.
 q() { local s="${1//\\/\\\\}"; s="${s//\"/\\\"}"; printf '"%s"' "$s"; }
 mirror="mirror --reverse --overwrite --no-perms --parallel=3"
+tls12='set ssl:priority "NORMAL:-VERS-TLS1.3"'
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -102,9 +115,10 @@ differing() {
 
 # Sends one part of the site ($1), every file, then checks the size of each on the server. A file that did not arrive
 # whole is sent again, up to three times, before the upload stops with an error: some servers cut files short over
-# TLS 1.3 while the transfer still reports success, so the further tries use TLS 1.2.
+# TLS 1.3 while the transfer still reports success, so the further tries use TLS 1.2 ($tls12). $2 holds settings for
+# the first try.
 send() {
-  session "$mirror --transfer-all --verbose=1${dry_run:+ --dry-run} $1 $(q "$site/") ."
+  session "$mirror --transfer-all --verbose=1${dry_run:+ --dry-run} $1 $(q "$site/") ." "${2:-}"
   if [[ -n "$dry_run" ]]; then
     return 0
   fi
@@ -115,7 +129,7 @@ send() {
       return 0
     fi
     echo "upload_production: $left file(s) did not arrive whole; sending them again over TLS 1.2 ($try of 3)"
-    session "$mirror --ignore-time --verbose=1 $1 $(q "$site/") ." 'set ssl:priority "NORMAL:-VERS-TLS1.3"'
+    session "$mirror --ignore-time --verbose=1 $1 $(q "$site/") ." "$tls12"
   done
   left="$(differing "$1")"
   if [[ "$left" != 0 ]]; then
@@ -126,5 +140,6 @@ send() {
 
 send '--exclude-glob "*.html" --exclude-glob .htaccess'
 send '--include-glob "*.html"'
-send '--include-glob .htaccess'
+# .htaccess goes over TLS 1.2 from the first try: one cut short would break every page until it is sent again.
+send '--include-glob .htaccess' "$tls12"
 echo "upload_production: ${dry_run:+(dry run) }$(find "$site" -type f | wc -l) files to $remote on the server"
