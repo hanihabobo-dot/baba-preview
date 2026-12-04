@@ -297,11 +297,11 @@ em, .italic { font-style: italic; }
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
   background: var(--ivory); color: var(--navy);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
 }
-.site-header.is-overlay { background: transparent; color: var(--ivory); border-bottom-color: transparent; }
-.site-header.is-overlay.is-solid { background: var(--ivory); color: var(--navy); border-bottom-color: var(--line); }
+.site-header.is-overlay { background: transparent; color: var(--ivory); }
+.site-header.is-overlay.is-solid { background: var(--ivory); color: var(--navy); }
 .site-header.is-hidden { transform: translateY(-100%); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 main { padding-top: var(--header-h); display: block; }
