@@ -300,7 +300,7 @@ em, .italic { font-style: italic; }
   border-bottom: 1px solid var(--line);
   transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
 }
-.site-header.is-overlay { background: transparent; color: var(--ivory); border-bottom-color: rgba(245,242,236,0.18); }
+.site-header.is-overlay { background: transparent; color: var(--ivory); border-bottom-color: transparent; }
 .site-header.is-overlay.is-solid { background: var(--ivory); color: var(--navy); border-bottom-color: var(--line); }
 .site-header.is-hidden { transform: translateY(-100%); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
