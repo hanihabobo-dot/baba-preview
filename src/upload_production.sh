@@ -15,8 +15,10 @@
 # - Files are added or replaced, never deleted: whatever else is on the server (old files, mail, certificates) stays.
 # - Every file is sent each time (the site is about 6 MB): with a fresh checkout, dates say nothing about changes.
 #   A file is overwritten in place, so it is never missing while its new version arrives.
-# - Everything except the pages goes first, the pages last. A new page asks for site.css?v=<new version>; if that
-#   came before the new stylesheet, a browser would keep the old stylesheet under the new address for a year.
+# - Everything except the pages goes first, then the pages, and .htaccess last. A new page asks for
+#   site.css?v=<new version>; if that came before the new stylesheet, a browser would keep the old stylesheet under
+#   the new address for a year. The new .htaccess (DirectoryIndex index.html) is what switches the front page from
+#   the old site's index.php to the new index.html, so it goes once everything else is in place.
 # - After each part, the size of every file on the server is checked; one that did not arrive whole is sent again.
 # - --dry-run logs in and lists what would be uploaded, without changing anything.
 set -euo pipefail
@@ -122,6 +124,7 @@ send() {
   fi
 }
 
-send '--exclude-glob "*.html"'
+send '--exclude-glob "*.html" --exclude-glob .htaccess'
 send '--include-glob "*.html"'
+send '--include-glob .htaccess'
 echo "upload_production: ${dry_run:+(dry run) }$(find "$site" -type f | wc -l) files to $remote on the server"

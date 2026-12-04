@@ -37,7 +37,7 @@ jobs:
   upload:
     if: github.event_name == 'workflow_dispatch' || vars.AUTO_UPLOAD == 'on'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - name: Check the settings
         env:
