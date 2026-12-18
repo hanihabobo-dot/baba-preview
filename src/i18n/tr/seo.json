@@ -1,0 +1,216 @@
+{
+ "/": {
+  "page": "Home",
+  "title": "Baba Hukuk Bürosu | Suriye’de İş Dünyası İçin Hukuki Danışmanlık",
+  "description": "Baba Hukuk Bürosu, yurt içindeki ve yurt dışındaki müvekkillere Suriye’de iş, yatırım, düzenleyici işlemler ve uyuşmazlık çözümü konularında danışmanlık verir. 1969’da kurulmuştur."
+ },
+ "/our-firm": {
+  "page": "Our Firm",
+  "title": "Baba Hukuk Bürosu | Şam’da Suriye Hukuk Bürosu",
+  "description": "Şam’da şirketlere ve yatırımcılara şirketler, ticaret, düzenleyici işlemler ve uyuşmazlık çözümü alanlarında danışmanlık veren bağımsız Suriye hukuk bürosu."
+ },
+ "/our-people": {
+  "page": "Our People",
+  "title": "Ekibimiz | Baba Hukuk Bürosu",
+  "description": "Dr. Mohamad Baba önderliğindeki, Kıdemli Hukuk Danışmanı Tawfeeq Baba’nın yargı ve tahkim deneyimiyle desteklenen 25 avukattan oluşan Baba Hukuk Bürosu ekibiyle tanışın."
+ },
+ "/our-people/tawfeeq-baba": {
+  "page": "Tawfeeq Baba — Profile",
+  "title": "Tawfeeq Baba, Kıdemli Hukuk Danışmanı | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu Kıdemli Hukuk Danışmanı ve Suriye Danıştayı eski Başkanı Tawfeeq Baba, geniş bir yargı ve tahkim deneyimi sunar."
+ },
+ "/our-people/mohamad-baba": {
+  "page": "Dr. Mohamad Baba — Profile",
+  "title": "Dr. Mohamad Baba, Yönetici Ortak | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu Yönetici Ortağı Dr. Mohamad Baba, Suriye’de şirketler ve ticaret hukuku, yabancı yatırım, bankacılık ve tahkim konularında danışmanlık verir."
+ },
+ "/capabilities/company-formation": {
+  "page": "Company Formation & Corporate Structuring",
+  "title": "Suriye’de Şirket Kuruluşu | Baba Hukuk Bürosu",
+  "description": "Suriye’de Şirketler Kanunu çerçevesinde şirket kuruluşu ve kurumsal yapılandırma konusunda hukuki danışmanlık; şubeler, yabancı ortaklık ve tescil işlemleri dahil."
+ },
+ "/capabilities/corporate-governance": {
+  "page": "Corporate Governance & Compliance",
+  "title": "Suriye’de Kurumsal Yönetim ve Uyum | Baba Hukuk Bürosu",
+  "description": "Yerli ve yabancı şirketler için kurumsal yönetim, pay sahibi hakları, yönetim kurulları, imza yetkisi ve Suriye şirketler hukukuna uyum konusunda danışmanlık."
+ },
+ "/capabilities/corporate-commercial": {
+  "page": "Corporate & Commercial",
+  "title": "Suriye’de Şirketler ve Ticaret Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye hukuku çerçevesinde ticari sözleşmeler, acentelik ve distribütörlük, ortak girişimler ve sınır ötesi işlemler. Suriye’deki şirketler için hukuki danışmanlık."
+ },
+ "/capabilities/mergers-acquisitions": {
+  "page": "Mergers, Acquisitions & Restructuring",
+  "title": "Suriye’de Birleşme ve Devralmalar | Baba Hukuk Bürosu",
+  "description": "Suriye’de birleşme, devralma, pay devri, hukuki durum tespiti, birleşme kontrolü ve kurumsal yeniden yapılandırma konularında hukuki danışmanlık."
+ },
+ "/capabilities/foreign-investment": {
+  "page": "Foreign Investment & Market Entry",
+  "title": "Suriye’de Yabancı Yatırım ve Pazara Giriş | Baba Hukuk Bürosu",
+  "description": "Suriye’ye giren yabancı yatırımcılar için danışmanlık: 2021 tarihli ve 18 sayılı Yatırım Kanunu, pazara giriş yapıları, şubeler, ticari acenteler, lisanslar ve teminatlar."
+ },
+ "/capabilities/market-feasibility-studies": {
+  "page": "Market & Feasibility Studies",
+  "title": "Suriye’de Pazar ve Fizibilite Çalışmaları | Baba Hukuk Bürosu",
+  "description": "Suriye’deki projeler için ticari, mali ve hukuki analizi bir araya getiren pazar çalışmaları, fizibilite çalışmaları ve yatırım potansiyeli değerlendirmeleri."
+ },
+ "/capabilities/banking-finance": {
+  "page": "Banking & Finance",
+  "title": "Suriye’de Bankacılık ve Finans Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye hukuku çerçevesinde bankacılık düzenlemesi, finansman, teminat, İslami finans, ticaret finansmanı, döviz ve kara para aklamayla mücadele konularında danışmanlık."
+ },
+ "/capabilities/regulatory-compliance-sanctions": {
+  "page": "Regulatory Compliance & Sanctions",
+  "title": "Suriye’de Mevzuata Uyum ve Yaptırımlar | Baba Hukuk Bürosu",
+  "description": "Suriye’de iş yapmaya ilişkin mevzuata uyum, yaptırım taraması, karşı taraf durum tespiti ve kara para aklamayla mücadele gereklilikleri."
+ },
+ "/capabilities/arbitration-dispute-resolution": {
+  "page": "Arbitration & Dispute Resolution",
+  "title": "Suriye’de Tahkim ve Uyuşmazlık Çözümü | Baba Hukuk Bürosu",
+  "description": "Suriye’de 2008 tarihli ve 4 sayılı Tahkim Kanunu ve New York Sözleşmesi çerçevesinde tahkim, ticari davalar ve hakem kararlarının tenfizi."
+ },
+ "/capabilities/projects-construction-infrastructure": {
+  "page": "Projects, Construction & Infrastructure",
+  "title": "Suriye’de İnşaat ve Altyapı Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye’de inşaat sözleşmeleri, FIDIC, kamu-özel ortaklığı ve altyapı projeleri, kamu sektörü sözleşmeleri ve inşaat uyuşmazlıkları konusunda hukuki danışmanlık."
+ },
+ "/capabilities/real-estate-development": {
+  "page": "Real Estate & Development",
+  "title": "Suriye’de Gayrimenkul ve Gayrimenkul Geliştirme Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye hukuku çerçevesinde gayrimenkul işlemleri, mülkiyet durum tespiti, yabancı mülkiyeti, kiralama, gayrimenkul geliştirme lisansları ve proje üzerinden satışlar."
+ },
+ "/capabilities/employment": {
+  "page": "Employment",
+  "title": "Suriye’de İş Hukuku | Baba Hukuk Bürosu",
+  "description": "İş sözleşmeleri, 2010 tarihli ve 17 sayılı İş Kanunu, sosyal sigorta, fesih, yabancı çalışanlar ve iş uyuşmazlıkları. Suriye’deki işverenler için danışmanlık."
+ },
+ "/capabilities/intellectual-property-data-protection": {
+  "page": "Intellectual Property & Data Protection",
+  "title": "Suriye’de Fikri Mülkiyet ve Veri Koruma | Baba Hukuk Bürosu",
+  "description": "Suriye’de faaliyet gösteren şirketler için marka, patent ve telif hakkı koruması ile 2024 tarihli ve 12 sayılı Kanun kapsamında kişisel verilere uyum."
+ },
+ "/capabilities/technology-fintech": {
+  "page": "Technology & FinTech (capability)",
+  "title": "Suriye’de Teknoloji ve FinTek Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye’de teknoloji sözleşmeleri, elektronik işlemler, FinTek lisanslaması ve elektronik ödeme düzenlemesi. Dijital işletmeler için hukuki danışmanlık."
+ },
+ "/capabilities/tax-customs": {
+  "page": "Tax & Customs",
+  "title": "Suriye’de Vergi ve Gümrük Hukuku | Baba Hukuk Bürosu",
+  "description": "Suriye’de kurumlar vergisi, vergi uyuşmazlıkları, gümrük sınıflandırması ve değerlemesi, ithalat ve ihracat usulleri ile yatırım teşvikleri."
+ },
+ "/capabilities/government-public-procurement": {
+  "page": "Regulatory, Government & Public Procurement",
+  "title": "Suriye’de Kamu Sözleşmeleri ve İhaleler | Baba Hukuk Bürosu",
+  "description": "Suriye kamu makamları nezdinde kamu ihaleleri, kamu sözleşmeleri, idari sözleşmeler, lisanslama ve düzenleyici onaylar."
+ },
+ "/capabilities/administrative-law-council-of-state": {
+  "page": "Administrative Law & Council of State Proceedings",
+  "title": "İdare Hukuku ve Danıştay | Baba Hukuk Bürosu",
+  "description": "İdari kararlara itiraz, iptal ve tazminat davaları ile Suriye Danıştayı nezdindeki yargılamalar."
+ },
+ "/industries/banking-financial-services": {
+  "page": "Banking & Financial Services",
+  "title": "Suriye’de Bankacılık ve Finansal Hizmetler | Baba Hukuk Bürosu",
+  "description": "Suriye’deki bankalara, finans kuruluşlarına, sigortacılara ve ödeme hizmeti sağlayıcılarına lisanslama, uyum, finansman ve sınır ötesi bankacılık konularında hukuki danışmanlık."
+ },
+ "/industries/construction-infrastructure": {
+  "page": "Construction & Infrastructure",
+  "title": "Suriye’de İnşaat Sektörü | Baba Hukuk Bürosu",
+  "description": "Suriye’deki müteahhitlere, geliştiricilere, danışmanlara ve yatırımcılara ihale, sınıflandırma, kamu sözleşmeleri, FIDIC ve talepler konularında hukuki danışmanlık."
+ },
+ "/industries/real-estate-urban-development": {
+  "page": "Real Estate & Urban Development",
+  "title": "Suriye’de Gayrimenkul ve Kentsel Gelişim | Baba Hukuk Bürosu",
+  "description": "Suriye’deki geliştiricilere, yatırımcılara ve arsa sahiplerine mülkiyet, imar, geliştirme projeleri, proje üzerinden satışlar, kiralama ve kamu makamları konularında hukuki danışmanlık."
+ },
+ "/industries/energy-power": {
+  "page": "Energy & Power",
+  "title": "Suriye’de Enerji ve Elektrik Sektörü | Baba Hukuk Bürosu",
+  "description": "Suriye’de elektrik üretimi, yenilenebilir enerji, bağımsız üretici ve kamu-özel ortaklığı projeleri, petrol ve doğal gaz, enerji transiti ve proje finansmanı konularında hukuki danışmanlık."
+ },
+ "/industries/telecommunications": {
+  "page": "Telecommunications",
+  "title": "Suriye’de Telekomünikasyon Sektörü | Baba Hukuk Bürosu",
+  "description": "Suriye’deki telekomünikasyon operatörlerine, altyapı yatırımcılarına ve tedarikçilere lisanslama, frekans, pazara giriş, şebekeler ve uyum konularında hukuki danışmanlık."
+ },
+ "/industries/technology-fintech": {
+  "page": "Technology & FinTech (industry)",
+  "title": "Suriye’de Teknoloji ve FinTek Sektörü | Baba Hukuk Bürosu",
+  "description": "Suriye’deki girişimlere, teknoloji şirketlerine ve FinTek işletmelerine yapılandırma, yatırım, ödeme lisanslaması, veri ve fikri mülkiyet konularında hukuki danışmanlık."
+ },
+ "/industries/aviation": {
+  "page": "Aviation",
+  "title": "Suriye’de Havacılık Sektörü | Baba Hukuk Bürosu",
+  "description": "Suriye’deki havayollarına, kiralayıcılara, finansörlere ve havalimanı yatırımcılarına işletme onayları, uçak işlemleri, havalimanları ve uyum konularında hukuki danışmanlık."
+ },
+ "/industries/manufacturing-trade": {
+  "page": "Manufacturing & Trade",
+  "title": "Suriye’de İmalat ve Ticaret | Baba Hukuk Bürosu",
+  "description": "Suriye’deki imalatçılara, ithalatçılara, ihracatçılara ve distribütörlere sanayi lisanslaması, gümrük, acentelik, ticaret finansmanı ve uyuşmazlıklar konusunda hukuki danışmanlık."
+ },
+ "/industries/hospitality-tourism": {
+  "page": "Hospitality & Tourism",
+  "title": "Suriye’de Konaklama ve Turizm | Baba Hukuk Bürosu",
+  "description": "Suriye’deki otel sahiplerine, işletmecilere ve turizm yatırımcılarına yatırım sözleşmeleri, otel geliştirme, yönetim sözleşmeleri ve lisanslama konularında hukuki danışmanlık."
+ },
+ "/industries/healthcare-life-sciences": {
+  "page": "Healthcare & Life Sciences",
+  "title": "Suriye’de Sağlık ve Yaşam Bilimleri | Baba Hukuk Bürosu",
+  "description": "Suriye’deki hastanelere, ilaç ve tıbbi cihaz şirketlerine ve yatırımcılara lisanslama, ürün tescili ve distribütörlük konularında hukuki danışmanlık."
+ },
+ "/industries/diplomatic-missions-ngos": {
+  "page": "Diplomatic Missions, International Organisations & NGOs",
+  "title": "Suriye’de Diplomatik Misyonlar ve STK’lar | Baba Hukuk Bürosu",
+  "description": "Suriye’deki büyükelçiliklere, uluslararası kuruluşlara ve STK’lara bina, yerel personel, sözleşmeler, tescil, lisanslama ve faaliyetler konularında hukuki danışmanlık."
+ },
+ "/contact": {
+  "page": "Contact",
+  "title": "Baba Hukuk Bürosu ile İletişim | Şam, Suriye",
+  "description": "Suriye’de iş, yatırım, şirket işleri, tahkim ve uyuşmazlık çözümüne ilişkin hukuki danışmanlık için Şam’daki Baba Hukuk Bürosu ile iletişime geçin."
+ },
+ "/privacy-policy": {
+  "page": "Privacy Policy",
+  "title": "Gizlilik Politikası | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu’nun web sitesi, talepler ve işe alım süreçleri aracılığıyla sunulan kişisel bilgileri nasıl işlediğini öğrenin."
+ },
+ "/cookie-policy": {
+  "page": "Cookie Policy",
+  "title": "Çerez Politikası | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu web sitesindeki çerezler, web sitesi güvenliği, analitik ve gizlilik tercihleri hakkında bilgi."
+ },
+ "/legal-notice": {
+  "page": "Legal Notice",
+  "title": "Yasal Uyarı | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu web sitesi, mesleki vekâlet ilişkisi ve web sitesinin kullanımı hakkında önemli bilgiler."
+ },
+ "/careers": {
+  "page": "Careers",
+  "title": "Baba Hukuk Bürosu’nda Kariyer | Şam",
+  "description": "Şam’daki Baba Hukuk Bürosu’nda hukuk kariyeri fırsatlarını keşfedin ve özgeçmişinizi nasıl göndereceğinizi öğrenin."
+ },
+ "/capabilities": {
+  "page": "Capabilities",
+  "title": "Çalışma Alanları | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu’nun Suriye’deki on yedi çalışma alanı: şirket kuruluşu ve yabancı yatırımdan bankacılığa, tahkime ve idare hukukuna.",
+  "unapproved": true
+ },
+ "/industries": {
+  "page": "Industries",
+  "title": "Sektörler | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu, Suriye’de bankacılık, inşaat ve enerjiden havacılığa, sağlığa ve STK’lara kadar on bir sektörde müvekkillere danışmanlık verir.",
+  "unapproved": true
+ },
+ "/sitemap": {
+  "page": "Sitemap",
+  "title": "Site Haritası | Baba Hukuk Bürosu",
+  "description": "Baba Hukuk Bürosu web sitesinin tüm sayfaları: büro, ekibimiz, çalışma alanları, sektörler, iletişim ve yasal bilgiler.",
+  "unapproved": true
+ },
+ "/404": {
+  "page": "Page Not Found",
+  "title": "Sayfa Bulunamadı | Baba Hukuk Bürosu",
+  "description": "Aradığınız sayfa taşınmış veya yeniden adlandırılmış olabilir ya da artık mevcut olmayabilir.",
+  "unapproved": true
+ }
+}

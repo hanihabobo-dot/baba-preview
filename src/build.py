@@ -7,6 +7,7 @@
 
 Content: src/content/*.txt (the approved copy, word for word)
 SEO:     src/seo.json (titles and descriptions from Dr. Baba's tables)
+Arabic and Turkish: src/i18n/<code>/ (content, seo.json, ui.json; see "Languages" in src/README.md)
 Styles:  src/css/*.css, concatenated into assets/css/site.css
 Login:   src/preview-login.json (the preview password as a salted PBKDF2 hash, never the password)
 """
@@ -25,9 +26,9 @@ sys.path.insert(0, str(SRC))
 
 import site_config as C                                    # noqa: E402
 import templates as T                                     # noqa: E402
-from markup import parse                                  # noqa: E402
+from check_i18n import check                              # noqa: E402
+from markup import align, parse                           # noqa: E402
 
-SEO = json.loads((SRC / "seo.json").read_text(encoding="utf-8"))
 LOGIN = SRC / "preview-login.json"
 
 
@@ -185,16 +186,26 @@ def enquiry_script():
     return php
 
 
-def registry():
+def registry(lang):
+    """Every page in one language. "path" is the page's address without the language folder ("our-firm"), "href" with it
+    ("ar/our-firm"). T.set_language(lang) must have run."""
     pages = {}
+    folder = SRC if lang["code"] == "en" else SRC / "i18n" / lang["code"]
+    seo = json.loads((folder / "seo.json").read_text(encoding="utf-8"))
     H = ("Home", "")
+
+    def document(name):
+        doc = parse(SRC / "content" / f"{name}.txt")
+        if lang["code"] != "en":
+            doc = align(parse(folder / "content" / f"{name}.txt"), doc, f"{lang['code']}/{name}.txt")
+        return doc
 
     def add(href, out, type_, content, h1, crumbs, section=None, slug=None, body=""):
         key = "/" + href.rstrip("/") if href else "/"
         pages[href] = {
-            "href": href, "out": out, "type": type_, "h1": h1, "crumbs": crumbs, "section_href": section,
-            "slug": slug, "seo": SEO[key], "body_class": body,
-            "doc": parse(SRC / "content" / f"{content}.txt") if content else None,
+            "path": href, "href": lang["prefix"] + href, "out": lang["prefix"] + out, "type": type_, "h1": T.t(h1),
+            "crumbs": [(T.t(label), to) for label, to in crumbs], "section_href": section,
+            "slug": slug, "seo": seo[key], "body_class": body, "doc": document(content) if content else None,
         }
 
     add("", "index.html", "home", "home", "Syrian Law. International Perspective.", [H], body="page-home")
@@ -244,9 +255,7 @@ OBSOLETE = ["people/tawfeeq-baba.html", "people/mohamad-baba.html", "people.html
 
 
 def build(production=False):
-    pages = registry()
     login = json.loads(LOGIN.read_text(encoding="utf-8")) if LOGIN.exists() and not production else None
-    ctx = T.Ctx(pages, production, login)
     logo_defs = (SRC / "partials" / "logo-defs.svg").read_text(encoding="utf-8")
 
     for rel_path in OBSOLETE:
@@ -254,14 +263,27 @@ def build(production=False):
         if p.exists():
             p.unlink()
 
-    written = []
-    for page in pages.values():
-        main = RENDER[page["type"]](ctx, page)
-        html = T.layout(ctx, page, main, page["body_class"], overlay=page["type"] == "home", logo_defs=logo_defs)
-        out = ROOT / page["out"]
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding="utf-8")
-        written.append(page["out"])
+    for lang in C.LANGUAGES[1:]:
+        _, problems = check(lang["code"])
+        if problems:
+            raise SystemExit("\n".join(problems[:20]) + f"\n{lang['code']}: {len(problems)} differences from the English "
+                             f"copy (python3 src/check_i18n.py {lang['code']}); nothing was built")
+
+    written, editions = [], []
+    for lang in C.LANGUAGES:
+        T.set_language(lang)
+        pages = registry(lang)
+        editions.append(pages)
+        ctx = T.Ctx(pages, production, login)
+        for page in pages.values():
+            main = RENDER[page["type"]](ctx, page)
+            html = T.layout(ctx, page, main, page["body_class"], overlay=page["type"] == "home", logo_defs=logo_defs)
+            out = ROOT / page["out"]
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(html, encoding="utf-8")
+            written.append(page["out"])
+    T.set_language(C.LANGUAGES[0])
+    pages = editions[0]
 
     # Preview login (the production build has none).
     if login:
@@ -277,9 +299,14 @@ def build(production=False):
         out.write_text(T.redirect_stub(C.PREVIEW_BASE_PATH + new, T.canonical(new)), encoding="utf-8")
 
     # XML sitemap: every public page at its canonical HTTPS URL (no 404, no redirects).
-    urls = [T.canonical(p["href"]) for p in pages.values() if p["type"] != "404"]
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f"  <url><loc>{u}</loc></url>" for u in urls]
+    # Each address lists the same page in every language.
+    urls = [(T.canonical(p["href"]), p["path"]) for e in editions for p in e.values() if p["type"] != "404"]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for url, path in urls:
+        others = "".join(f'<xhtml:link rel="alternate" hreflang="{l["code"]}" href="{T.canonical(l["prefix"] + path)}"/>'
+                         for l in C.LANGUAGES)
+        xml.append(f"  <url><loc>{url}</loc>{others}</url>")
     xml.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
 
@@ -312,7 +339,7 @@ def build(production=False):
     css += "\n\n".join(p.read_text(encoding="utf-8") for p in css_parts)
     (ROOT / "assets" / "css" / "site.css").write_text(css, encoding="utf-8")
 
-    print(f"Built {len(written)} pages, {0 if production else len(C.LEGACY_REDIRECTS)} redirects, {len(urls)} sitemap URLs "
+    print(f"Built {len(written)} pages in {len(C.LANGUAGES)} languages, {0 if production else len(C.LEGACY_REDIRECTS)} redirects, {len(urls)} sitemap URLs "
           f"({'production' if production else 'preview'}{', login' if login else ''}).")
     if not production and not login:
         print("Warning: src/preview-login.json is missing, so the preview has no login (python3 src/build.py --set-password).")

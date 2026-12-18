@@ -11,7 +11,14 @@ pin, the enquiry-form endpoint and the cookie register.
 SITE_NAME = "Baba Law Firm"
 DOMAIN = "https://babalawfirm.net"          # canonical domain: confirm before launch
 PREVIEW_BASE_PATH = "/baba-preview/"         # GitHub Pages project path (404 page only)
-LANG = "en"
+# The site's languages, in the order of the language menu. English is the approved copy at the root of the site; the
+# others stand in a folder of their own (/ar/, /tr/) with the same pages, built by the same templates from
+# src/i18n/<code>/ (see "Languages" in src/README.md). "short" is the label of the menu's button.
+LANGUAGES = [
+    {"code": "en", "prefix": "", "name": "English", "short": "EN", "dir": "ltr", "og_locale": "en_GB"},
+    {"code": "ar", "prefix": "ar/", "name": "العربية", "short": "ع", "dir": "rtl", "og_locale": "ar_AR"},
+    {"code": "tr", "prefix": "tr/", "name": "Türkçe", "short": "TR", "dir": "ltr", "og_locale": "tr_TR"},
+]
 FOUNDING_YEAR = "1969"
 
 # ---------------------------------------------------------------- contact details
@@ -260,13 +267,13 @@ LEGACY_404_REDIRECTS = {
 }
 # The firm's earlier website at this domain: its page addresses (from its sitemap, 3 December 2026) as patterns of the
 # path, with the new page each one leads to and the redirect's status, so old links and search results don't end on
-# "Page Not Found". /services/ was an alias of /services-2/. The Arabic pages (/ar/...) lead to the home page only
-# until the site has Arabic pages of its own, so their redirect is temporary (302): browsers keep a permanent one (301)
-# for good and would go on sending anyone who once followed an old Arabic link to the home page. Remove that line when
-# the Arabic pages go live. Production only (.htaccess).
+# "Page Not Found". /services/ was an alias of /services-2/. The earlier Arabic addresses lead to the new Arabic pages.
+# Production only (.htaccess).
 OLD_SITE_REDIRECTS = {
     r"about-us/?": ("our-firm", 301),
     r"services(-2)?/?": ("capabilities/", 301),
     r"news/?": ("", 301),
-    r"ar(/.*)?": ("", 302),
+    r"ar/(about-us|من-نحن)/?": ("ar/our-firm", 301),
+    r"ar/services(-2)?/?": ("ar/capabilities/", 301),
+    r"ar/news/?": ("ar/", 301),
 }

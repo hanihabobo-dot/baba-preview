@@ -1,0 +1,44 @@
+# Teknoloji ve FinTek
+~ Suriye’nin Dijital Ekonomisini İnşa Etmek.
+Baba Hukuk Bürosu; teknoloji şirketlerine, girişimlere ve kurucularına, yazılım ve BT hizmet sağlayıcılarına, dijital platformlara, ödeme ve finansal teknoloji işletmelerine, yatırımcılara ve uluslararası teknoloji şirketlerine, Suriye’nin dijital ekonomisinde iş yapmanın hukuki yönleri konusunda danışmanlık sunar.
+Bir işletmenin kuruluşundan yatırıma, büyümeye ve pazara girişe kadar; şirket ve yatırım yapıları, teknoloji ve hizmet sözleşmeleri, finansal teknoloji lisanslaması, veri koruma ve fikri mülkiyet konusunda danışmanlık veriyoruz.
+
+## Suriye’de Teknoloji Sektörü
+~ Şekillenen Bir Dijital Ekonomi.
+Suriye’de, çoğu becerilerini bölgesel ve uluslararası müvekkillere hizmet vererek geliştirmiş büyüyen bir yazılım geliştirici, mühendis ve girişimci topluluğu ile yurt dışındaki teknoloji pazarlarıyla derin bağları olan bir diaspora bulunmaktadır. Dijital hizmetlere yönelik talep; ticaret, bankacılık, kamu hizmetleri, eğitim ve lojistik alanlarında artmaktadır.
+Suriye’ye yönelik uluslararası ekonomik yaptırımların kaldırılması, Suriyeli teknoloji işletmelerini uluslararası bulut hizmetlerinden, geliştirici araçlarından, uygulama platformlarından ve ödeme ağlarından kopartan hukuki engellerin çoğunu ortadan kaldırmış; bunlarla yeniden bağlantı kurma ve uluslararası sağlayıcıların pazara girmesi için fırsatlar yaratmıştır, ancak uygulamada erişim, uygulanabilir hukuki gerekliliklere ve tek tek hizmet sağlayıcıların politikalarına tabi olmaya devam etmektedir. Aynı zamanda yetkili makamlar, elektronik ödemelerin ve elektronik paranın düzenlenmesi, kişisel verilerin korunması ve dijital kamu hizmetlerinin genişletilmesi dâhil sektörün hukuki çerçevesini modernize etmektedir.
+Teknoloji işletmeleri faaliyetlerine bağlı olarak birkaç düzenleyici kurumla ilişki kurar: ağlar ve internet hizmetleri için İletişim ve Bilgi Teknolojileri Bakanlığı ve telekomünikasyon düzenleyicisi, ödemeler ve finansal hizmetler için Suriye Merkez Bankası, kişisel verilerin işlenmesi için kişisel verilerin korunması mevzuatı uyarınca kurulan Kişisel Verileri Koruma Kurumu ile elektronik imza ve tüketicinin korunması bakımından yetkili makamlar.
+
+## Teknoloji İşletmeleri İçin Temel Hukuki Konular
+~ Kuruluştan Ölçeklenmeye.
+**Kuruluş ve yatırım yapıları.** Girişimler; kurucuları, çalışanları ve yatırımcıları barındırabilecek bir şirket türü seçmelidir. İmtiyazlı haklar, hak ediş (vesting) ve çalışan pay teşvikleri gibi girişim yatırımı koşullarının, Suriye hukukunda mevcut şirket türlerine uyarlanması veya uygun bir holding yapısı aracılığıyla uygulanması gerekir.
+
+**Sınır ötesi hizmetler ve gelirler.** Yurt dışındaki müvekkillere hizmet veren Suriyeli teknoloji şirketleri ve Suriyeli müşterilere hizmet veren uluslararası sağlayıcılar; sözleşmesel çerçeveyi, ödemelerin alınmasını ve transferini, döviz gereklerini ve sınır ötesi hizmetlerin vergi rejimini ele almak zorundadır.
+**Finansal teknoloji.** Düzenlemeye tabi ödeme, elektronik para ve diğer finansal hizmet faaliyetleri, Suriye Merkez Bankası çerçevesi uyarınca lisans veya onay gerektirebilir; teknoloji şirketleri ile bankalar arasındaki ortaklıklar ise uygulanabilir düzenleyici gereklere uygun biçimde yapılandırılmalıdır.
+**Veri ve güvenlik.** Kişisel verilerin, Suriye dışında bulunan bulut hizmetleri aracılığıyla yapılanlar dâhil, toplanması, işlenmesi, barındırılması ve sınır ötesi aktarımı; uygulanabilir veri koruma, rıza, izin ve bilgi güvenliği gerekleri bakımından değerlendirilmelidir.
+**Fikri mülkiyet ve yetenek.** Bir teknoloji işletmesinin değeri yazılımının, verilerinin ve markalarının mülkiyetine bağlıdır; bu da kurucuların, çalışanların ve yüklenicilerin haklarının geçerli biçimde devrini ve markaların Suriye’de tescilini gerektirir.
+
+## Nasıl Destek Oluyoruz
+Teknoloji sektörüne yönelik çalışmalarımız şunları kapsar:
+- **Girişim ve Risk Sermayesi Yapılandırması** — Kuruculara şirket kuruluşu, pay sahipleri ve kurucu sözleşmeleri, holding yapıları ve çalışan teşvik düzenlemeleri konusunda danışmanlık veriyoruz.
+- **Yatırım ve Finansman Turları** — Girişimlere ve yatırımcılara, pay ve dönüştürülebilir yatırımlar için yatırım koşulları, durum tespiti ve işlem belgeleri konusunda danışmanlık veriyoruz.
+- **FinTek ve Ödeme Lisanslaması** — Ödeme, elektronik para ve finansal teknoloji işletmelerine ve banka ortaklarına lisanslama ve düzenleyici gerekler konusunda danışmanlık veriyoruz.
+- **Teknoloji ve Hizmet Sözleşmeleri** — Yerli ve sınır ötesi müvekkiller için yazılım geliştirme, SaaS, lisans, dış kaynak kullanımı, barındırma ve BT hizmet sözleşmelerini hazırlıyor ve müzakere ediyoruz.
+- **Veri Koruma ve Siber Güvenlik** — Veri koruma uyumu, rıza, sınır ötesi aktarımlar, bulut barındırma ve bilgi güvenliği yükümlülükleri konusunda danışmanlık veriyoruz.
+- **Fikri Mülkiyet** — Yazılımı, içeriği ve markaları tescil, devir ve lisanslama yoluyla koruyor; çalışanlar ve yükleniciler tarafından oluşturulan hakların mülkiyeti konusunda danışmanlık veriyoruz.
+- **Uluslararası Teknoloji Şirketleri İçin Pazara Giriş** — Yabancı teknoloji sağlayıcılarına Suriye’de işletme modelleri, yerel varlık, dağıtım ve ortaklık düzenlemeleri konusunda danışmanlık veriyoruz.
+- **Teknoloji Uyuşmazlıkları** — Müvekkillerimizi teknoloji sözleşmelerine, fikri mülkiyete, verilere ve dijital hizmetlere ilişkin uyuşmazlıklarda yetkili mahkemeler önünde ve tahkimde temsil ediyoruz.
+
+## İlgili Çalışma Alanları
+- Teknoloji ve FinTek
+- Fikri Mülkiyet ve Veri Koruma
+- Şirket Kuruluşu ve Kurumsal Yapılandırma
+
+- Şirketler ve Ticaret Hukuku
+- Bankacılık ve Finans
+- İş Hukuku
+
+## İletişim
+### Suriye’de Bir Teknoloji İşletmesi mi Kuruyor veya Yatırım mı Yapıyorsunuz?
+Suriye’de teknoloji girişimleri, yatırım, finansal teknoloji, veri koruma ve teknoloji sözleşmeleri konusunda hukuki danışmanlık için Baba Hukuk Bürosu ile iletişime geçin.
+-> Bize Ulaşın →

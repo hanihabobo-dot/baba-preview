@@ -18,6 +18,34 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# The language being built (set_language). t() gives the translation of a text of the templates or of site_config.py,
+# from src/i18n/<code>/ui.json; a text without one stops the build, so no English is left on a translated page.
+LANG = C.LANGUAGES[0]
+_UI = {}
+
+
+def set_language(lang):
+    global LANG, _UI
+    LANG = lang
+    _UI = {}
+    if lang["code"] != "en":
+        path = Path(__file__).resolve().parent / "i18n" / lang["code"] / "ui.json"
+        _UI = json.loads(path.read_text(encoding="utf-8"))
+
+
+def t(text, **values):
+    if LANG["code"] != "en":
+        if text not in _UI:
+            raise SystemExit(f"src/i18n/{LANG['code']}/ui.json: no translation of {text!r}")
+        text = _UI[text]
+    return text.format(**values) if values else text
+
+
+def ltr(html_text):
+    """A number such as +963 ..., kept left to right inside right-to-left text."""
+    return f'<span dir="ltr">{html_text}</span>' if LANG["dir"] == "rtl" else html_text
+
+
 def slugify(text):
     t = plain(text).lower().replace("&", "and")
     t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
@@ -35,6 +63,9 @@ ICON_CHAT = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable
 ICON_PHONE = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
               '<path d="M7.2 3.75h2.6l1.3 4.1-2 1.5a10.6 10.6 0 0 0 5.6 5.6l1.5-2 4.05 1.3v2.6a2 2 0 0 1-2.2 2A15.9 15.9 0 0 1 5.2 5.95a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>')
 
+ICON_GLOBE = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+              '<path d="M12 3.75a8.25 8.25 0 1 0 0 16.5 8.25 8.25 0 0 0 0-16.5zM3.75 12h16.5M12 3.75c2.3 2.2 3.5 5 3.5 8.25s-1.2 6.05-3.5 8.25c-2.3-2.2-3.5-5-3.5-8.25s1.2-6.05 3.5-8.25z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>')
+
 CTA_TARGETS = {
     "Explore Our Capabilities": "capabilities/",
     "Explore Our Industries": "industries/",
@@ -42,6 +73,12 @@ CTA_TARGETS = {
     "Meet Our People": "our-people/",
     "Contact the Firm": "contact",
 }
+
+
+def cta_target(label, default=None):
+    """The page a button label of the copy leads to (the label in the language being built)."""
+    targets = {t(k): v for k, v in CTA_TARGETS.items()}
+    return targets[label] if default is None else targets.get(label, default)
 
 
 def depth(href):
@@ -58,8 +95,8 @@ class Ctx:
         self.preview = not production
         self.login = login                    # preview password hash (src/preview-login.json), or None
         self.by_href = {p["href"]: p for p in pages.values()}
-        self.cap_by_title = {t: s for s, t in C.CAPABILITIES}
-        self.ind_by_title = {t: s for s, t in C.INDUSTRIES}
+        self.cap_by_title = {t(title): s for s, title in C.CAPABILITIES}
+        self.ind_by_title = {t(title): s for s, title in C.INDUSTRIES}
         self.optional = list(C.OPTIONAL_CATEGORIES)
         if C.MAP["VERIFIED"]:
             self.optional.append({
@@ -71,9 +108,14 @@ class Ctx:
 
 
 def rel(frm, to):
-    """Relative URL from the page at `frm` to the page or asset at `to`."""
+    """Relative URL from the page at `frm` to the asset (or the page, with its language folder) at `to`."""
     r = "../" * depth(frm) + to
     return r or "./"
+
+
+def link(frm, to):
+    """Relative URL from the page at `frm` to the page `to` in the same language."""
+    return rel(frm, LANG["prefix"] + to)
 
 
 def canonical(href):
@@ -165,7 +207,7 @@ def img(key, sizes, frm, eager=False, cls="", dims=None):
     return (f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
             f'<img{c} src="{esc(f"{base}-{fallback}.jpg")}" srcset="{srcset("jpg")}" sizes="{sizes}" '
-            f'alt="{esc(p["alt"])}" {load} decoding="async" style="{style}"></picture>')
+            f'alt="{esc(t(p["alt"]))}" {load} decoding="async" style="{style}"></picture>')
 
 
 def jpeg_size(path):
@@ -191,7 +233,7 @@ def header_photo(page):
     The frame is 4:5 and at most 320 px wide (240 px below 960 px). object-fit: cover draws a wider photograph at
     the frame's height, so it is drawn wider than the frame: `sizes` gives the drawn width, or browsers would
     pick a file that is too small."""
-    key = C.PAGE_PHOTOS.get(page["href"])
+    key = C.PAGE_PHOTOS.get(page["path"])
     if not key:
         return ""
     folder = Path(__file__).resolve().parent.parent / C.PHOTO_DIR
@@ -202,9 +244,10 @@ def header_photo(page):
 
 
 def certificate(key, caption, frm):
-    """A framed certificate (Our Firm, Our Heritage). The picture and the "View full size" link under the caption both
+    """A framed certificate (Our Firm, Our Heritage), with its `caption` in English. The picture and the "View full size" link under the caption both
     open the largest JPEG on its own, where a phone's browser lets the reader zoom in. The picture's link is left out
     of the Tab order (the caption's link does the same job), but it stays a link with the picture's alt text."""
+    caption = t(caption)
     folder = Path(__file__).resolve().parent.parent / C.PHOTO_DIR
     largest = f"{key}-{photo_widths(key)[-1]}.jpg"
     full = rel(frm, f"{C.PHOTO_DIR}/{largest}")
@@ -214,7 +257,7 @@ def certificate(key, caption, frm):
       <a class="firm-cert-img" href="{esc(full)}" tabindex="-1">{picture}</a>
       <figcaption class="firm-cert-caption">
         <span>{esc(caption)}</span>
-        {link_arrow(full, "View full size", hidden_suffix=f": {caption}")}
+        {link_arrow(full, t("View full size"), hidden_suffix=f": {caption}")}
       </figcaption>
     </figure>'''
 
@@ -226,7 +269,7 @@ def portrait(slug, name, frm, role=""):
         return (f'<div class="portrait"><picture>'
                 f'<source type="image/avif" srcset="{base}-640.avif 640w, {base}-800.avif 800w" sizes="(min-width: 960px) 30vw, 90vw">'
                 f'<source type="image/webp" srcset="{base}-640.webp 640w, {base}-800.webp 800w" sizes="(min-width: 960px) 30vw, 90vw">'
-                f'<img src="{base}-800.jpg" width="800" height="1000" alt="{esc(name)}{", " + esc(role) if role else ""}, Baba Law Firm" loading="lazy" decoding="async">'
+                f'<img src="{base}-800.jpg" width="800" height="1000" alt="{esc(t(", ").join(x for x in (name, role, t(C.SITE_NAME)) if x))}" loading="lazy" decoding="async">'
                 f'</picture></div>')
     return (f'<div class="portrait"><div class="portrait-ph" aria-hidden="true">'
             f'<span class="portrait-initials">{p["initials"]}</span></div></div>')
@@ -245,7 +288,7 @@ def link_arrow(href, label, extra_cls="", hidden_suffix=""):
 
 
 def cta_href(ctx, page, label):
-    return rel(page["href"], CTA_TARGETS[label])
+    return link(page["href"], cta_target(label))
 
 
 # ---------------------------------------------------------------- The Legal 500 (C.LEGAL500; "on": False hides it)
@@ -267,7 +310,7 @@ def legal500_line():
     if not legal500_on():
         return ""
     return (f'<p class="cta-line firm-l500"><a class="link-arrow" href="{esc(C.LEGAL500["url"])}" target="_blank" '
-            f'rel="noopener"><span>{esc(C.LEGAL500["firm_line"])}<span class="visually-hidden"> (opens in a new tab)'
+            f'rel="noopener"><span>{esc(t(C.LEGAL500["firm_line"]))}<span class="visually-hidden"> {esc(t("(opens in a new tab)"))}'
             f'</span></span>{EXT}</a></p>')
 
 
@@ -277,11 +320,11 @@ def legal500_mark(frm, cls, label):
     if not legal500_on():
         return ""
     L = C.LEGAL500
-    inner = (f'<img src="{esc(rel(frm, L["badge"]))}" alt="{esc(L["badge_alt"])}" decoding="async">' if L["badge"]
+    inner = (f'<img src="{esc(rel(frm, L["badge"]))}" alt="{esc(t(L["badge_alt"]))}" decoding="async">' if L["badge"]
              else f'<span class="l500-word" aria-hidden="true">Legal<span class="l500-num">500</span></span>'
-                  f'<span class="visually-hidden">{esc(label)}</span>')
+                  f'<span class="visually-hidden">{esc(t(label))}</span>')
     return (f'<a class="{cls}" href="{esc(L["url"])}" target="_blank" rel="noopener">{inner}'
-            f'<span class="visually-hidden"> (opens in a new tab)</span></a>')
+            f'<span class="visually-hidden"> {esc(t("(opens in a new tab)"))}</span></a>')
 
 
 def email_links(text):
@@ -308,7 +351,7 @@ def para(text, links=None, cls=""):
 
 def two_lines(text):
     """'A. B.' -> two spans, so a two-sentence tagline sets on two lines."""
-    parts = re.split(r"(?<=\.)\s+(?=[A-Z])", text)
+    parts = re.split(r"(?<=\.)\s+(?=\w)", text)
     if len(parts) == 1:
         return inline(text)
     return " ".join(f'<span class="line">{inline(p)}</span>' for p in parts)
@@ -354,8 +397,8 @@ def breadcrumb_html(page):
         if i == len(crumbs) - 1:
             items.append(f'<li><span aria-current="page">{esc(label)}</span></li>')
         else:
-            items.append(f'<li><a href="{esc(rel(page["href"], href))}">{esc(label)}</a></li>')
-    return f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>'
+            items.append(f'<li><a href="{esc(link(page["href"], href))}">{esc(label)}</a></li>')
+    return f'<nav class="breadcrumb" aria-label="{esc(t("Breadcrumb"))}"><ol>{"".join(items)}</ol></nav>'
 
 
 def page_hero(ctx, page, doc, intro_html=None, cls="", show_crumbs=False, title=None):
@@ -378,7 +421,7 @@ def page_hero(ctx, page, doc, intro_html=None, cls="", show_crumbs=False, title=
 </section>'''
 
 
-def cta_band(ctx, page, section, statement=None, body_blocks=None, button_label="Contact Us", sid="contact"):
+def cta_band(ctx, page, section, statement=None, body_blocks=None, button_label=None, sid="contact"):
     """Closing 'Contact' block: label, statement, sentence and button on navy."""
     blocks = section.blocks if body_blocks is None else body_blocks
     if statement is None:
@@ -386,8 +429,8 @@ def cta_band(ctx, page, section, statement=None, body_blocks=None, button_label=
         statement = h3[0].text if h3 else section.tagline
     paras = "".join(para(b.text, cls="lead") for b in blocks if b.kind == "p")
     cta = [b for b in blocks if b.kind == "cta"]
-    label = strip_arrow(cta[0].text) if cta else button_label
-    target = rel(page["href"], CTA_TARGETS.get(label, "contact"))
+    label = strip_arrow(cta[0].text) if cta else button_label or t("Contact Us")
+    target = link(page["href"], cta_target(label, "contact"))
     stmt = f'<p class="cta-statement">{inline(statement)}</p>' if statement else ""
     return f'''
 <section class="section cta-band cta-band--navy" aria-labelledby="{sid}-title">
@@ -403,7 +446,7 @@ def cta_band(ctx, page, section, statement=None, body_blocks=None, button_label=
 
 
 def rail_section(ctx, page, s, cls="", body=None, sid=None, links=None, after=""):
-    sid = sid or slugify(s.heading)
+    sid = sid or slugify(s.key)
     tagline = f'<p class="sec-tagline">{inline(s.tagline)}</p>' if s.tagline else ""
     content = body if body is not None else render_blocks(ctx, page, s.blocks, links)
     return f'''
@@ -437,8 +480,8 @@ def render_home(ctx, page):
   <div class="container hero-sub">
     <div class="hero-intro">{intro}</div>
     <div class="hero-actions">
-      {btn(rel(h, "capabilities/"), "Explore Our Capabilities", "btn--light")}
-      {btn(rel(h, "contact"), "Contact Us", "btn--ghost-light")}
+      {btn(link(h, "capabilities/"), t("Explore Our Capabilities"), "btn--light")}
+      {btn(link(h, "contact"), t("Contact Us"), "btn--ghost-light")}
     </div>
   </div>
 </section>'''
@@ -477,7 +520,7 @@ def render_home(ctx, page):
     <div>
       <p class="sec-tagline">{inline(s.tagline)}</p>
       {lead_items(items, "stage", "stage-name", "stage-desc", numbered=True)}
-      <p class="cta-line">{link_arrow(rel(h, "capabilities/"), "Explore Our Capabilities")}</p>
+      <p class="cta-line">{link_arrow(link(h, "capabilities/"), t("Explore Our Capabilities"))}</p>
     </div>
   </div>
 </section>'''
@@ -499,7 +542,7 @@ def render_home(ctx, page):
     links = []
     for name in ind_items:
         slug = ctx.ind_by_title[plain(name)]
-        links.append(f'<li><a class="ind-link" href="{esc(rel(h, "industries/" + slug))}"><span>{inline(name)}</span>{ARROW}</a></li>')
+        links.append(f'<li><a class="ind-link" href="{esc(link(h, "industries/" + slug))}"><span>{inline(name)}</span>{ARROW}</a></li>')
     industries = f'''
 <section class="section home-industries" aria-labelledby="industries-title">
   <div class="container rail">
@@ -508,7 +551,7 @@ def render_home(ctx, page):
       <p class="sec-tagline">{inline(s.tagline)}</p>
       <div class="prose">{"".join(para(b.text) for b in s.blocks if b.kind == "p")}</div>
       <ul class="ind-links" role="list">{"".join(links)}</ul>
-      <p class="cta-line">{link_arrow(rel(h, "industries/"), "Explore Our Industries")}</p>
+      <p class="cta-line">{link_arrow(link(h, "industries/"), t("Explore Our Industries"))}</p>
     </div>
   </div>
 </section>'''
@@ -523,7 +566,7 @@ def render_home(ctx, page):
     </div>
     <div class="home-people-text reveal">
       <div class="prose">{"".join(para(b.text) for b in s.blocks if b.kind == "p")}</div>
-      <p class="cta-line">{link_arrow(rel(h, "our-people/"), "Meet Our People")}</p>
+      <p class="cta-line">{link_arrow(link(h, "our-people/"), t("Meet Our People"))}</p>
     </div>
   </div>
 </section>'''
@@ -535,7 +578,7 @@ def render_home(ctx, page):
     <h2 class="label sec-label" id="contact-title">{esc(s.heading)}</h2>
     <p class="sec-tagline">{inline(s.tagline)}</p>
     {"".join(para(b.text, cls="lead") for b in s.blocks if b.kind == "p")}
-    <div class="actions">{btn(rel(h, "contact"), "Contact Us")}</div>
+    <div class="actions">{btn(link(h, "contact"), t("Contact Us"))}</div>
   </div>
 </section>'''
     return hero + glance + market + helpsec + why + industries + people + contact
@@ -581,12 +624,12 @@ def render_firm(ctx, page):
 <section class="section section--sand firm-pair" aria-label="{esc(a.heading)}; {esc(b.heading)}">
   <div class="container firm-pair-grid">
     <div class="firm-pair-col reveal">
-      <h2 class="label sec-label" id="{slugify(a.heading)}">{esc(a.heading)}</h2>
+      <h2 class="label sec-label" id="{slugify(a.key)}">{esc(a.heading)}</h2>
       <p class="sec-tagline">{inline(a.tagline)}</p>
       <div class="prose">{render_blocks(ctx, page, a.blocks)}</div>
     </div>
     <div class="firm-pair-col reveal">
-      <h2 class="label sec-label" id="{slugify(b.heading)}">{esc(b.heading)}</h2>
+      <h2 class="label sec-label" id="{slugify(b.key)}">{esc(b.heading)}</h2>
       <p class="sec-tagline">{inline(b.tagline)}</p>
       <div class="prose">{render_blocks(ctx, page, b.blocks)}</div>
     </div>
@@ -600,12 +643,12 @@ def render_firm(ctx, page):
 
 def person_row(ctx, page, name, blocks, alt=False):
     """A lawyer on Our People: portrait, role, name, credentials, introduction, link."""
-    slug = [s for s, n in C.PEOPLE if n == name][0]
+    slug = [s for s, n in C.PEOPLE if t(n) == name][0]
     head = blocks[0].text                                   # **Role** \\ credentials
     role, cred = [x.strip() for x in head.split(" \\\\ ", 1)]
     role = plain(role)
     paras = [b for b in blocks[1:] if b.kind == "p"]
-    href = rel(page["href"], "our-people/" + slug)
+    href = link(page["href"], "our-people/" + slug)
     return f'''
       <li class="person-row{' person-row--alt' if alt else ''}">
         <a class="person-portrait" href="{esc(href)}" tabindex="-1" aria-hidden="true">{portrait(slug, name, page["href"], role)}</a>
@@ -614,7 +657,7 @@ def person_row(ctx, page, name, blocks, alt=False):
           <h3 class="h2 person-name"><a href="{esc(href)}">{esc(name)}</a></h3>
           <p class="person-cred">{cred_line(cred)}</p>
           <div class="prose">{"".join(para(p.text) for p in paras)}</div>
-          <p class="cta-line">{link_arrow(href, "View Profile", hidden_suffix=": " + name)}</p>
+          <p class="cta-line">{link_arrow(href, t("View Profile"), hidden_suffix=": " + name)}</p>
         </div>
       </li>'''
 
@@ -674,13 +717,13 @@ def render_profile(ctx, page):
     bio = d.section("Profile")
     facts = []
     for s in d.sections:
-        if s.heading in ("Profile", "Contact"):
+        if s.key in ("Profile", "Contact"):
             continue
-        sid = slugify(s.heading)
-        if s.heading.startswith("Areas of"):
+        sid = slugify(s.key)
+        if s.key.startswith("Areas of"):
             items = s.blocks[0].items
             body = '<ul class="fact-list" role="list">' + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"
-        elif s.heading == "Professional Background":
+        elif s.key == "Professional Background":
             rows = []
             for b in s.blocks:
                 parts = b.text.split(" \\\\ ")
@@ -688,14 +731,14 @@ def render_profile(ctx, page):
                 rest = "".join(f'<span class="tl-line">{inline(x)}</span>' for x in parts[1:])
                 rows.append(f'<li class="tl-item"><strong class="tl-when">{esc(when)}</strong>{rest}</li>')
             body = '<ol class="timeline" role="list">' + "".join(rows) + "</ol>"
-        elif s.heading == "Education":
+        elif s.key == "Education":
             rows = []
             for b in s.blocks:
                 parts = b.text.split(" \\\\ ")
                 lines = "".join(f'<span class="edu-line">{inline(x)}</span>' for x in parts[1:])
                 rows.append(f'<li class="edu-item"><strong class="edu-degree">{inline(plain(parts[0]))}</strong>{lines}</li>')
             body = '<ul class="edu-list" role="list">' + "".join(rows) + "</ul>"
-        elif s.heading == "Languages":
+        elif s.key == "Languages":
             body = "".join(f'<p class="langs">{cred_line(b.text)}</p>' for b in s.blocks)
         else:   # memberships
             body = "".join(para(b.text) for b in s.blocks)
@@ -725,7 +768,7 @@ def render_profile(ctx, page):
       <p class="cta-statement">{esc(firm)}</p>
       <p class="lead">{esc(place)}</p>{more_html}
     </div>
-    <div class="cta-actions">{btn(rel(page["href"], CTA_TARGETS[label]), label, "btn--light")}</div>
+    <div class="cta-actions">{btn(link(page["href"], cta_target(label)), label, "btn--light")}</div>
   </div>
 </section>'''
     return hero + body + band
@@ -736,13 +779,13 @@ def render_profile(ctx, page):
 def related_band(ctx, page, sections):
     cols = []
     for s in sections:
-        kind = "capabilities" if s.heading == "Related Capabilities" else "industries"
+        kind = "capabilities" if s.key == "Related Capabilities" else "industries"
         lookup = ctx.cap_by_title if kind == "capabilities" else ctx.ind_by_title
         items = []
         for name in s.blocks[0].items:
             slug = lookup[plain(name)]
-            items.append(f'<li><a class="related-link" href="{esc(rel(page["href"], kind + "/" + slug))}"><span>{inline(name)}</span>{ARROW}</a></li>')
-        sid = slugify(s.heading)
+            items.append(f'<li><a class="related-link" href="{esc(link(page["href"], kind + "/" + slug))}"><span>{inline(name)}</span>{ARROW}</a></li>')
+        sid = slugify(s.key)
         cols.append(f'''
     <section class="related-col" aria-labelledby="{sid}">
       <h2 class="label sec-label" id="{sid}">{esc(s.heading)}</h2>
@@ -763,13 +806,13 @@ def render_practice(ctx, page):
                      "".join(para(b.text, cls="lead" if i == 0 else "") for i, b in enumerate(d.intro)) + "</div>")
     secs = []
     for s in d.sections:
-        if s.heading in ("Related Capabilities", "Related Industries", "Contact"):
+        if s.key in ("Related Capabilities", "Related Industries", "Contact"):
             continue
-        if s.heading == "How We Assist":
+        if s.key == "How We Assist":
             intro = "".join(para(b.text, cls="svc-intro") for b in s.blocks if b.kind == "p")
             lists = "".join(lead_items(b.items, "svc-list", "svc-name", "svc-desc") for b in s.blocks if b.kind == "ul")
             secs.append(rail_section(ctx, page, s, cls="doc-sec--assist", body=intro + lists))
-        elif s.heading.startswith("Key Legal Issues"):
+        elif s.key.startswith("Key Legal Issues"):
             rows = []
             for b in s.blocks:
                 lead, rest = split_bold_lead(b.text)
@@ -783,7 +826,7 @@ def render_practice(ctx, page):
   <div class="container">{"".join(secs)}
   </div>
 </div>'''
-    related = related_band(ctx, page, [s for s in d.sections if s.heading.startswith("Related ")])
+    related = related_band(ctx, page, [s for s in d.sections if s.key.startswith("Related ")])
     contact = d.section("Contact")
     return hero + body + related + cta_band(ctx, page, contact)
 
@@ -802,9 +845,9 @@ def render_index(ctx, page):
     def row(i, slug, tag):
         doc = ctx.pages[folder + slug]["doc"]
         return f'''
-      <li><a class="cap-row" href="{esc(rel(page["href"], folder + slug))}">
+      <li><a class="cap-row" href="{esc(link(page["href"], folder + slug))}">
         <span class="cap-row-num" aria-hidden="true">{i:02d}</span>
-        <{tag} class="cap-row-title">{esc(titles[slug])}</{tag}>
+        <{tag} class="cap-row-title">{esc(t(titles[slug]))}</{tag}>
         <p class="cap-row-desc">{inline(doc.tagline)}</p>
         <span class="cap-row-arrow">{ARROW}</span>
       </a></li>'''
@@ -820,9 +863,9 @@ def render_index(ctx, page):
         grouped = [s for _, slugs in C.CAPABILITY_GROUPS for s in slugs]
         if sorted(grouped) != sorted(titles):
             raise ValueError("CAPABILITY_GROUPS must list every capability exactly once")
-        chips = "".join(f'<li><a class="chip" href="#{slugify(g)}">{esc(g)}</a></li>' for g, _ in C.CAPABILITY_GROUPS)
+        chips = "".join(f'<li><a class="chip" href="#{slugify(g)}">{esc(t(g))}</a></li>' for g, _ in C.CAPABILITY_GROUPS)
         jump = f'''
-      <nav class="chips cap-jump" aria-label="Capability groups">
+      <nav class="chips cap-jump" aria-label="{esc(t("Capability groups"))}">
         <ul role="list">{chips}</ul>
       </nav>'''
         groups, n = [], 0
@@ -831,7 +874,7 @@ def render_index(ctx, page):
             n += len(slugs)
             groups.append(f'''
     <section class="cap-group" aria-labelledby="{slugify(g)}">
-      <h2 class="label sec-label cap-group-title" id="{slugify(g)}">{esc(g)}</h2>
+      <h2 class="label sec-label cap-group-title" id="{slugify(g)}">{esc(t(g))}</h2>
       <ol class="cap-rows" role="list">{rows}
       </ol>
     </section>''')
@@ -839,7 +882,7 @@ def render_index(ctx, page):
     d = page["doc"]
     # The introduction may give the number of entries in words ("seventeen areas of practice"): the build stops if
     # an entry is added or removed and the sentence is not changed with it.
-    said = re.search(r"\b([A-Za-z]+|\d+) areas of practice\b", " ".join(b.text for b in d.intro if b.kind == "p"))
+    said = re.search(r"\b([A-Za-z]+|\d+) areas of practice\b", " ".join(b.src for b in d.intro if b.kind == "p"))
     if said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS.get(said[1].lower())) != len(items):
         raise ValueError(f'{page["href"]}: the introduction says "{said[0]}", but {len(items)} entries are listed')
     photo = header_photo(page)
@@ -915,15 +958,15 @@ def render_contact(ctx, page):
         if not sep:
             office_lines.append(nowrap(esc(line)))
             continue
-        if label == "Telephone":
+        if label == t("Telephone"):
             value_html = '<span class="cred-sep"> | </span>'.join(
                 f'<a href="tel:{dict(C.PHONES)[n.strip()]}">{esc(n.strip())}</a>' for n in value.split("|"))
-        elif label == "Mobile":
+        elif label == t("Mobile"):
             if value.strip() != C.WHATSAPP_DISPLAY:
                 raise ValueError(f"Contact Details: Mobile {value!r} is not WHATSAPP_DISPLAY in site_config.py")
             value_html = f'<a href="tel:{C.MOBILE_TEL}">{esc(value.strip())}</a>'
         else:
-            value_html = esc(value)
+            value_html = ltr(esc(value))
         office_lines.append(f'<span class="office-label">{esc(label)}:</span> {value_html}')
     office_html = "".join(f'\n        <p class="office-line">{x}</p>' for x in office_lines)
     det_html = f'''
@@ -980,7 +1023,7 @@ def render_contact(ctx, page):
     otext_plain = strip_arrow(otext)
     head, last = otext_plain.rsplit(" ", 1)
     other_html = (f'<p class="other-line"><strong>{inline(oname)}</strong><span class="sep"> — </span>'
-                  f'{inline(head)} <a class="inline-arrow" href="{esc(rel(h, "careers"))}">{esc(last)}{ARROW}</a></p>')
+                  f'{inline(head)} <a class="inline-arrow" href="{esc(link(h, "careers"))}">{esc(last)}{ARROW}</a></p>')
     visit_html = f'''
 <section class="section visit" aria-labelledby="visit-our-office">
   <div class="visit-band on-dark">
@@ -1010,37 +1053,43 @@ def quick_contact(h):
     The SVG is generated locally by src/make_email_qr.py from C.EMAIL_HREF; no QR service is called."""
     return f'''
       <section class="quick-contact" aria-labelledby="quick-contact">
-        <h2 class="label sec-label" id="quick-contact">Quick Contact</h2>
-        <p class="quick-contact-text">Scan the QR code to email us directly.</p>
+        <h2 class="label sec-label" id="quick-contact">{esc(t("Quick Contact"))}</h2>
+        <p class="quick-contact-text">{esc(t("Scan the QR code to email us directly."))}</p>
         <div class="quick-contact-card">
-          <img class="quick-contact-qr" src="{esc(rel(h, "assets/img/qr/email-qr.svg"))}" width="168" height="168" alt="QR code to email Baba Law Firm at {C.EMAIL}" loading="lazy" decoding="async">
+          <img class="quick-contact-qr" src="{esc(rel(h, "assets/img/qr/email-qr.svg"))}" width="168" height="168" alt="{esc(t("QR code to email Baba Law Firm at {email}", email=C.EMAIL))}" loading="lazy" decoding="async">
           <a class="quick-contact-mail" href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a>
         </div>
       </section>'''
 
 
+def policy_link(frm):
+    """The words "Cookie Policy" as a link to that page."""
+    return f'<a href="{esc(link(frm, "cookie-policy"))}">{esc(t("Cookie Policy"))}</a>'
+
+
 def map_block(ctx, page):
     if C.MAP["VERIFIED"]:
         lat, lng = C.MAP["LAT"], C.MAP["LNG"]
-        src = f"https://maps.google.com/maps?q={lat},{lng}&z=17&output=embed"
+        src = f"https://maps.google.com/maps?q={lat},{lng}&z=17&output=embed" + ("" if LANG["code"] == "en" else f"&hl={LANG['code']}")
         directions = f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+        note = t("Loading the map connects to Google, which may set cookies. See our {link}.", link=policy_link(page["href"]))
         return f'''
-      <div class="contact-map" data-map data-map-src="{esc(src)}" data-map-title="Google Map: Baba Law Firm, Damascus">
+      <div class="contact-map" data-map data-map-src="{esc(src)}" data-map-title="{esc(t("Google Map: Baba Law Firm, Damascus"))}">
         <div class="contact-map-ph">
-          <p class="contact-map-addr">{nowrap(esc(C.ADDRESS_LINE))}</p>
-          <button type="button" class="btn btn--light btn--sm" data-map-load><span>Load Google Map</span></button>
-          <p class="contact-map-note">Loading the map connects to Google, which may set cookies. See our <a href="{esc(rel(page["href"], "cookie-policy"))}">Cookie Policy</a>.</p>
+          <p class="contact-map-addr">{nowrap(esc(t(C.ADDRESS_LINE)))}</p>
+          <button type="button" class="btn btn--light btn--sm" data-map-load><span>{esc(t("Load Google Map"))}</span></button>
+          <p class="contact-map-note">{note}</p>
         </div>
       </div>
-      <p class="map-directions"><a class="link-arrow" href="{esc(directions)}" target="_blank" rel="noopener"><span>Get Directions<span class="visually-hidden"> (opens in a new tab)</span></span>{EXT}</a></p>'''
+      <p class="map-directions"><a class="link-arrow" href="{esc(directions)}" target="_blank" rel="noopener"><span>{esc(t("Get Directions"))}<span class="visually-hidden"> {esc(t("(opens in a new tab)"))}</span></span>{EXT}</a></p>'''
     note = ('<p class="preview-note">Preview: the map and a “Get Directions” link will be added once the exact office location is confirmed.</p>'
             if ctx.preview else "")
     return f'''
       <div class="map-pending">
         <div class="map-pending-media" aria-hidden="true">{img("panorama", "(min-width: 960px) 50vw, 100vw", page["href"])}</div>
         <div class="map-pending-text">
-          <p class="map-pending-firm">Baba Law Firm</p>
-          <p class="map-pending-addr">{nowrap(esc(C.ADDRESS_LINE))}</p>
+          <p class="map-pending-firm">{esc(t(C.SITE_NAME))}</p>
+          <p class="map-pending-addr">{nowrap(esc(t(C.ADDRESS_LINE)))}</p>
           {note}
         </div>
       </div>'''
@@ -1060,13 +1109,18 @@ def enquiry_form(ctx, page, fields):
                 f'<p class="field-error" id="{fid}-error"></p></div>')
 
     names = [plain(x) for x in fields]
-    area_opts = "".join(f"<option>{esc(t)}</option>" for _, t in C.CAPABILITIES) + "<option>Other</option>"
-    lang_opts = "".join(f"<option>{l}</option>" for l in ("Arabic", "English", "French"))
-    ack_label = [x for x in fields if x.startswith("**Privacy acknowledgement")][0]
+    def option(text):
+        # The value stays English in every language, so the firm's enquiry emails read the same.
+        value = "" if LANG["code"] == "en" else f' value="{esc(text)}"'
+        return f"<option{value}>{esc(t(text))}</option>"
+
+    area_opts = "".join(option(title) for _, title in C.CAPABILITIES) + option("Other")
+    lang_opts = "".join(option(l) for l in ("Arabic", "English", "French"))
+    ack_label = [x for x in fields if split_lead(x)[0]][0]         # **Privacy acknowledgement *** — ...
     ack_title, ack_text = split_lead(ack_label)
     ack_title = plain(ack_title)
-    pp = rel(page["href"], "privacy-policy")
-    ack_html = inline(ack_text, {"Privacy Policy": f'<a href="{esc(pp)}" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>'})
+    pp = link(page["href"], "privacy-policy")
+    ack_html = inline(ack_text, {t("Privacy Policy"): f'<a href="{esc(pp)}" target="_blank" rel="noopener">{esc(t("Privacy Policy"))}<span class="visually-hidden"> {esc(t("(opens in a new tab)"))}</span></a>'})
     req_ack = ack_title.endswith(" *")
     ack_legend = ack_title[:-2] if req_ack else ack_title
 
@@ -1096,8 +1150,8 @@ def enquiry_form(ctx, page, fields):
         + field("enq-tel", names[3], inp("enq-tel", "telephone", "tel", auto="tel", extra=' inputmode="tel" maxlength="40"'))
         + "</div>",
         '<div class="form-row form-row--2">'
-        + field("enq-area", names[4], f'<select class="select" id="enq-area" name="area" aria-describedby="enq-area-error"><option value="">Select…</option>{area_opts}</select>')
-        + field("enq-lang", names[5], f'<select class="select" id="enq-lang" name="language" aria-describedby="enq-lang-error"><option value="">Select…</option>{lang_opts}</select>')
+        + field("enq-area", names[4], f'<select class="select" id="enq-area" name="area" aria-describedby="enq-area-error"><option value="">{esc(t("Select…"))}</option>{area_opts}</select>')
+        + field("enq-lang", names[5], f'<select class="select" id="enq-lang" name="language" aria-describedby="enq-lang-error"><option value="">{esc(t("Select…"))}</option>{lang_opts}</select>')
         + "</div>",
         field("enq-subject", names[6], inp("enq-subject", "subject", req=True, extra=' maxlength="200"'), full=True),
         field("enq-message", names[7], '<textarea class="textarea" id="enq-message" name="message" required maxlength="8000" aria-describedby="enq-message-error" rows="7"></textarea>', full=True),
@@ -1107,29 +1161,31 @@ def enquiry_form(ctx, page, fields):
           <p class="field-error" id="enq-privacy-error"></p>
         </fieldset>''',
     ]
+    mail_link = f'<a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a>'
     by_email_note = (f'''
       <div class="form-failure form-mailto" id="enquiry-mailto" tabindex="-1" hidden role="status">
-        <p class="form-success-title">One more step</p>
-        <p>Your enquiry is ready in a new email to {C.EMAIL}. Please press Send in your email app. If no email opened,
-        write to <a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a> or call {tel_links("cred-sep")}.</p>
+        <p class="form-success-title">{esc(t("One more step"))}</p>
+        <p>{t("""Your enquiry is ready in a new email to {address}. Please press Send in your email app. If no email opened,
+        write to {email} or call {phones}.""", address=C.EMAIL, email=mail_link, phones=tel_links("cred-sep"))}</p>
       </div>''' if by_email else "")
-    submit_label = "Submit Enquiry"
-    success_note = ('<p class="preview-note">Preview: this form is not yet connected, so no message has been sent. '
-                    'On the live website, enquiries are delivered to info@babalawfirm.net.</p>' if preview else "")
+    submit_label = esc(t("Submit Enquiry"))
+    preview_note = t("Preview: this form is not yet connected, so no message has been sent. "
+                     "On the live website, enquiries are delivered to {email}.", email=C.EMAIL)
+    success_note = f'<p class="preview-note">{preview_note}</p>' if preview else ""
     return f'''
       <form class="form enquiry-form" id="enquiry-form" method="post" novalidate data-form data-success="enquiry-success"{endpoint}{preview}{mailto} aria-labelledby="send-an-enquiry">
         <div class="error-summary" data-error-summary tabindex="-1" hidden role="alert"></div>
         {"".join(rows)}
-        <div class="hp" aria-hidden="true"><label for="enq-extra">Leave this field empty</label><input type="text" id="enq-extra" name="extra" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="enq-extra">{esc(t("Leave this field empty"))}</label><input type="text" id="enq-extra" name="extra" tabindex="-1" autocomplete="off"></div>
         <div class="form-submit"><button class="btn btn--primary" type="submit"><span>{submit_label}</span>{ARROW}</button></div>
       </form>
       <div class="form-success" id="enquiry-success" tabindex="-1" hidden role="status">
-        <p class="form-success-title">Thank you.</p>
-        <p>We will review your message and contact you to discuss how we may assist.</p>
+        <p class="form-success-title">{esc(t("Thank you."))}</p>
+        <p>{esc(t("We will review your message and contact you to discuss how we may assist."))}</p>
         {success_note}
       </div>
       <div class="form-failure" id="enquiry-failure" tabindex="-1" hidden role="alert">
-        <p>Your enquiry could not be sent. Please email <a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a> or call {tel_links("cred-sep")}.</p>
+        <p>{t("Your enquiry could not be sent. Please email {email} or call {phones}.", email=mail_link, phones=tel_links("cred-sep"))}</p>
       </div>{by_email_note}'''
 
 
@@ -1147,20 +1203,20 @@ def render_legal(ctx, page):
     h = page["href"]
     meta = ""
     intro_blocks = list(d.intro)
-    if intro_blocks and intro_blocks[0].kind == "p" and intro_blocks[0].text.startswith("Effective from"):
+    if intro_blocks and intro_blocks[0].kind == "p" and intro_blocks[0].src.startswith("Effective from"):
         meta = f'<div class="legal-meta"><p class="legal-updated"><span>{esc(intro_blocks[0].text)}</span></p></div>'
         intro_blocks = intro_blocks[1:]
     hero = page_hero(ctx, page, d, intro_html=meta, cls="legal-hero")
 
     links = {
-        "Contact page": f'<a href="{esc(rel(h, "contact"))}">Contact page</a>',
-        "Cookie Policy": f'<a href="{esc(rel(h, "cookie-policy"))}">Cookie Policy</a>',
-        "Privacy Policy": f'<a href="{esc(rel(h, "privacy-policy"))}">Privacy Policy</a>',
+        t(name): f'<a href="{esc(link(h, target))}">{esc(t(name))}</a>'
+        for name, target in (("Contact page", "contact"), ("Cookie Policy", "cookie-policy"), ("Privacy Policy", "privacy-policy"))
     }
-    settings_btn = '<button type="button" class="inline-link" data-cookie-settings>Cookie Settings</button>'
+    settings = t("Cookie Settings")
+    settings_btn = f'<button type="button" class="inline-link" data-cookie-settings>{esc(settings)}</button>'
     toc, secs = [], []
     for s in d.sections:
-        sid = slugify(re.sub(r"^\d+\.\s+", "", s.heading))
+        sid = slugify(re.sub(r"^\d+\.\s+", "", s.key))
         head_html, head_text = legal_heading(s.heading)
         num = re.match(r"^(\d+)\.", s.heading)
         toc_num = f'<span class="legal-toc-num">{num.group(1)}</span>' if num else ""
@@ -1168,18 +1224,17 @@ def render_legal(ctx, page):
         parts = []
         if s.tagline:
             parts.append(f'<p class="italic-line">{inline(s.tagline, email_links(s.tagline) or None)}</p>')
-        if s.heading == "Contact Information":
+        if s.key == "Contact Information":
             parts.append(legal_address(d, s))
         else:
             for b in s.blocks:
                 if b.kind == "p":
-                    t = b.text
-                    l = {k: v for k, v in links.items() if k in t and k != d.title}
-                    if "Cookie Settings →" in t:
-                        l["Cookie Settings →"] = settings_btn
-                    elif "Cookie Settings" in t:
-                        l["Cookie Settings"] = settings_btn
-                    parts.append(para(t, l))
+                    l = {k: v for k, v in links.items() if k in b.text and k != d.title}
+                    if settings + " →" in b.text:
+                        l[settings + " →"] = settings_btn
+                    elif settings in b.text:
+                        l[settings] = settings_btn
+                    parts.append(para(b.text, l))
                 elif b.kind == "ul":
                     parts.append('<ul class="legal-list bullets">' + "".join(f"<li>{inline(i)}</li>" for i in b.items) + "</ul>")
                 elif b.kind == "h3":
@@ -1193,12 +1248,12 @@ def render_legal(ctx, page):
   <div class="container legal-layout">
     <div class="legal-toc-col">
       <nav class="legal-toc" aria-labelledby="toc-title">
-        <p class="legal-toc-title" id="toc-title">On this page</p>
+        <p class="legal-toc-title" id="toc-title">{esc(t("On this page"))}</p>
         <ol class="legal-toc-list" role="list">{toc_list}</ol>
       </nav>
       <details class="legal-toc-m">
-        <summary><span>On this page</span><span class="legal-toc-m-icon" aria-hidden="true"></span></summary>
-        <nav aria-label="On this page (collapsed list)"><ol class="legal-toc-list" role="list">{toc_list}</ol></nav>
+        <summary><span>{esc(t("On this page"))}</span><span class="legal-toc-m-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="{esc(t("On this page (collapsed list)"))}"><ol class="legal-toc-list" role="list">{toc_list}</ol></nav>
       </details>
     </div>
     <article class="legal-article">
@@ -1217,7 +1272,7 @@ def legal_address(d, s):
     mail_label, mail = ps[2].split(": ", 1)
     tel_label, tels = ps[3].split(": ", 1)
     tel_html = '<span class="legal-sep">|</span>'.join(
-        f'<a href="tel:{dict(C.PHONES)[t.strip()]}">{esc(t.strip())}</a>' for t in tels.split("|"))
+        f'<a href="tel:{dict(C.PHONES)[n.strip()]}">{esc(n.strip())}</a>' for n in tels.split("|"))
     return f'''
       <address class="legal-address">
         <p class="legal-address-firm">{first}</p>
@@ -1233,16 +1288,16 @@ def render_careers(ctx, page):
     hero = page_hero(ctx, page, d, cls="careers-hero")
     secs = []
     for s in d.sections:
-        if s.heading == "What We Look For":
+        if s.key == "What We Look For":
             body = lead_items(s.blocks[0].items, "skills", "skill-name", "skill-desc")
             secs.append(rail_section(ctx, page, s, body=body))
-        elif s.heading == "Current Opportunities":
+        elif s.key == "Current Opportunities":
             ps = [b for b in s.blocks if not b.text.startswith("[")]
             body = "".join(para(b.text) for b in ps)
-            body += ('<div class="vacancies" role="status"><p>There are currently no advertised vacancies. '
-                     'General applications are welcome.</p></div>')
+            body += ('<div class="vacancies" role="status"><p>'
+                     + esc(t("There are currently no advertised vacancies. General applications are welcome.")) + '</p></div>')
             secs.append(rail_section(ctx, page, s, body=body))
-        elif s.heading == "Apply to Join Us":
+        elif s.key == "Apply to Join Us":
             parts = []
             for b in s.blocks:
                 if b.kind == "cta":
@@ -1250,8 +1305,8 @@ def render_careers(ctx, page):
                 else:
                     parts.append(para(b.text))
             secs.append(rail_section(ctx, page, s, cls="doc-sec--apply", body="".join(parts)))
-        elif s.heading == "Applicant Privacy":
-            l = {"Privacy Policy": f'<a href="{esc(rel(h, "privacy-policy"))}">Privacy Policy</a>'}
+        elif s.key == "Applicant Privacy":
+            l = {t("Privacy Policy"): f'<a href="{esc(link(h, "privacy-policy"))}">{esc(t("Privacy Policy"))}</a>'}
             secs.append(rail_section(ctx, page, s, links=l))
         else:
             secs.append(rail_section(ctx, page, s))
@@ -1266,24 +1321,24 @@ def render_sitemap(ctx, page):
     h = page["href"]
 
     def li(href, label):
-        return f'<li><a href="{esc(rel(h, href))}">{esc(label)}</a></li>'
+        return f'<li><a href="{esc(link(h, href))}">{esc(t(label))}</a></li>'
     groups = [
         ("The Firm", [("", "Home"), ("our-firm", "Our Firm"), ("our-people/", "Our People")] +
          [("our-people/" + s, n) for s, n in C.PEOPLE]),
-        ("Capabilities", [("capabilities/", "All Capabilities")] + [("capabilities/" + s, t) for s, t in C.CAPABILITIES]),
-        ("Industries", [("industries/", "All Industries")] + [("industries/" + s, t) for s, t in C.INDUSTRIES]),
+        ("Capabilities", [("capabilities/", "All Capabilities")] + [("capabilities/" + s, n) for s, n in C.CAPABILITIES]),
+        ("Industries", [("industries/", "All Industries")] + [("industries/" + s, n) for s, n in C.INDUSTRIES]),
         ("Contact and Information", [("contact", "Contact"), ("careers", "Careers"), ("privacy-policy", "Privacy Policy"),
                                      ("cookie-policy", "Cookie Policy"), ("legal-notice", "Legal Notice")]),
     ]
     cols = "".join(
-        f'<section class="sitemap-group" aria-labelledby="sm-{slugify(g)}"><h2 class="label sec-label" id="sm-{slugify(g)}">{esc(g)}</h2>'
+        f'<section class="sitemap-group" aria-labelledby="sm-{slugify(g)}"><h2 class="label sec-label" id="sm-{slugify(g)}">{esc(t(g))}</h2>'
         f'<ul class="sitemap-list" role="list">{"".join(li(a, b) for a, b in items)}</ul></section>'
         for g, items in groups)
     return f'''
 <section class="index-page sitemap-page" aria-labelledby="page-title">
   <div class="container">
     {breadcrumb_html(page)}
-    <h1 class="h1 page-title" id="page-title">Sitemap</h1>
+    <h1 class="h1 page-title" id="page-title">{esc(t("Sitemap"))}</h1>
     <div class="sitemap-grid">{cols}</div>
   </div>
 </section>'''
@@ -1291,13 +1346,13 @@ def render_sitemap(ctx, page):
 
 def render_404(ctx, page):
     links = [("our-firm", "Our Firm"), ("capabilities/", "Capabilities"), ("industries/", "Industries"), ("contact", "Contact")]
-    items = "".join(f"<li>{link_arrow(href, label)}</li>" for href, label in links)
+    items = "".join(f"<li>{link_arrow(link(page['href'], href) if LANG['prefix'] else href, t(label))}</li>" for href, label in links)
     return f'''
 <section class="nf" aria-labelledby="nf-title">
   <div class="container nf-grid">
     <div class="nf-text">
-      <h1 class="h1" id="nf-title">Page Not Found</h1>
-      <p class="lead">The page you are looking for may have been moved or renamed, or may no longer be available.</p>
+      <h1 class="h1" id="nf-title">{esc(t("Page Not Found"))}</h1>
+      <p class="lead">{esc(t("The page you are looking for may have been moved or renamed, or may no longer be available."))}</p>
       <ul class="nf-links" role="list">{items}</ul>
     </div>
     <div class="nf-arch" aria-hidden="true"><div class="nf-arch-frame"><span class="nf-code">404</span></div></div>
@@ -1352,7 +1407,7 @@ def jsonld(ctx, page):
         graph.append({
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "name": label, "item": canonical(href)}
+                {"@type": "ListItem", "position": i + 1, "name": label, "item": canonical(LANG["prefix"] + href)}
                 for i, (label, href) in enumerate(crumbs)
             ],
         })
@@ -1377,8 +1432,8 @@ def jsonld(ctx, page):
                       "provider": {"@id": C.DOMAIN + "/#firm"},
                       "areaServed": {"@type": "Country", "name": "Syria"}})
     if page["type"] == "home":
-        graph.append({"@type": "WebSite", "@id": C.DOMAIN + "/#website", "url": C.DOMAIN + "/",
-                      "name": C.SITE_NAME, "inLanguage": "en", "publisher": {"@id": C.DOMAIN + "/#firm"}})
+        graph.append({"@type": "WebSite", "@id": url + "#website", "url": url,
+                      "name": t(C.SITE_NAME), "inLanguage": LANG["code"], "publisher": {"@id": C.DOMAIN + "/#firm"}})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     return '<script type="application/ld+json">' + data.replace("</", "<\\/") + "</script>"
 
@@ -1387,48 +1442,60 @@ def jsonld(ctx, page):
 
 def tel_links(sep="footer-sep"):
     """Both telephone numbers, 'A | B', as in the footer and the mobile menu (`sep`: the separator's class)."""
-    return f'<span class="{sep}" aria-hidden="true"> | </span>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in C.PHONES)
+    return f'<span class="{sep}" aria-hidden="true"> | </span>'.join(f'<a href="tel:{tel}">{d}</a>' for d, tel in C.PHONES)
+
+
+def language_menu(page):
+    """The language menu in the header: the same page in each language. It opens without JavaScript (<details>)."""
+    path = "" if page["type"] == "404" else page["path"]
+    items = "".join(
+        f'<li><a href="{esc(rel(page["href"], l["prefix"] + path))}" lang="{l["code"]}" hreflang="{l["code"]}" dir="{l["dir"]}"'
+        f'{" aria-current=" + chr(34) + "true" + chr(34) if l is LANG else ""}>{esc(l["name"])}</a></li>' for l in C.LANGUAGES)
+    return (f'<details class="lang" data-lang><summary class="lang-button"><span class="visually-hidden">{esc(t("Language"))}: {esc(LANG["name"])}</span>'
+            f'{ICON_GLOBE}<span class="lang-short" aria-hidden="true">{esc(LANG["short"])}</span></summary>'
+            f'<ul class="lang-list" role="list">{items}</ul></details>')
 
 
 def header(ctx, page, overlay):
     h = page["href"]
     # One item is current: the page itself when it is in the menu (Sanctions & Compliance), else its section.
-    cur = h if h in dict(C.PRIMARY_NAV) else page.get("section_href")
+    cur = page["path"] if page["path"] in dict(C.PRIMARY_NAV) else page.get("section_href")
     def current(href):
         if href != cur:
             return ""
-        return ' aria-current="page"' if href == h else ' aria-current="true"'
-    items = "".join(f'<li><a href="{esc(rel(h, href))}"{current(href)}>{esc(label)}</a></li>'
+        return ' aria-current="page"' if href == page["path"] else ' aria-current="true"'
+    items = "".join(f'<li><a href="{esc(link(h, href))}"{current(href)}>{esc(t(label))}</a></li>'
                     for href, label in C.PRIMARY_NAV)
-    home = rel(h, "")
+    home = link(h, "")
     brand = (f'<a class="brand" href="{esc(home)}"><svg class="brand-logo" viewBox="0 0 1230 314" aria-hidden="true" focusable="false">'
-             f'<use href="#baba-logo"/></svg><span class="visually-hidden">Baba Law Firm — home</span></a>')
+             f'<use href="#baba-logo"/></svg><span class="visually-hidden">{esc(t("Baba Law Firm — home"))}</span></a>')
     return f'''
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">{esc(t("Skip to main content"))}</a>
 <header class="site-header{' is-overlay' if overlay else ''}" data-header>
   <div class="container header-inner">
     {brand}
-    <nav class="primary-nav" aria-label="Main"><ul class="nav-list" role="list">{items}</ul></nav>
+    <nav class="primary-nav" aria-label="{esc(t("Main"))}"><ul class="nav-list" role="list">{items}</ul></nav>
+    {language_menu(page)}
     <div class="header-actions">
-      <a class="header-icon" href="{esc(C.EMAIL_HREF)}">{ICON_MAIL}<span class="visually-hidden">Email {C.EMAIL}</span></a>
-      <a class="header-icon" href="{esc(C.WHATSAPP_HREF)}" rel="noopener">{ICON_CHAT}<span class="visually-hidden">WhatsApp {C.WHATSAPP_DISPLAY}</span></a>
+      <a class="header-icon" href="{esc(C.EMAIL_HREF)}">{ICON_MAIL}<span class="visually-hidden">{esc(t("Email"))} {C.EMAIL}</span></a>
+      <a class="header-icon header-icon--chat" href="{esc(C.WHATSAPP_HREF)}" rel="noopener">{ICON_CHAT}<span class="visually-hidden">{esc(t("WhatsApp"))} {ltr(C.WHATSAPP_DISPLAY)}</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
-        <span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        <span class="menu-toggle-label">{esc(t("Menu"))}</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
 </header>
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="{esc(t("Menu"))}" hidden data-menu>
   <div class="mobile-menu-top container">
     {brand.replace('class="brand"', 'class="brand" tabindex="-1"')}
-    <button class="menu-close" type="button" data-menu-close><span>Close</span><span class="menu-x" aria-hidden="true"></span></button>
+    <button class="menu-close" type="button" data-menu-close><span>{esc(t("Close"))}</span><span class="menu-x" aria-hidden="true"></span></button>
   </div>
-  <nav class="container mobile-nav" aria-label="Main menu"><ul class="mobile-nav-list" role="list">{items}</ul></nav>
+  <nav class="container mobile-nav" aria-label="{esc(t("Main menu"))}"><ul class="mobile-nav-list" role="list">{items}</ul></nav>
   <div class="container mobile-menu-foot">
     <ul class="mobile-contact" role="list">
-      <li><span class="mobile-contact-label">Email</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
-      <li><span class="mobile-contact-label">Mobile</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
-      <li><span class="mobile-contact-label">Telephone</span><span class="mobile-contact-tels">{tel_links()}</span></li>
+      <li><span class="mobile-contact-label">{esc(t("Email"))}</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
+      <li><span class="mobile-contact-label">{esc(t("Mobile"))}</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
+      <li><span class="mobile-contact-label">{esc(t("Telephone"))}</span><span class="mobile-contact-tels">{tel_links()}</span></li>
     </ul>
   </div>
 </div>'''
@@ -1436,39 +1503,39 @@ def header(ctx, page, overlay):
 
 def footer(ctx, page):
     h = page["href"]
-    nav = "".join(f'<li><a href="{esc(rel(h, href))}">{esc(label)}</a></li>' for href, label in C.FOOTER_NAV)
-    legal = "".join(f'<li><a href="{esc(rel(h, href))}">{esc(label)}</a></li>' for href, label in C.FOOTER_LEGAL)
+    nav = "".join(f'<li><a href="{esc(link(h, href))}">{esc(t(label))}</a></li>' for href, label in C.FOOTER_NAV)
+    legal = "".join(f'<li><a href="{esc(link(h, href))}">{esc(t(label))}</a></li>' for href, label in C.FOOTER_LEGAL)
     return f'''
 <footer class="site-footer">
   <div class="ablaq-band" aria-hidden="true"></div>
   <div class="container footer-top">
     <div class="footer-brand">
-      <a class="brand" href="{esc(rel(h, ''))}"><svg class="brand-logo" viewBox="0 0 1230 314" aria-hidden="true" focusable="false"><use href="#baba-logo"/></svg><span class="visually-hidden">Baba Law Firm — home</span></a>{legal500_mark(h, "footer-l500", "The Legal 500")}
+      <a class="brand" href="{esc(link(h, ''))}"><svg class="brand-logo" viewBox="0 0 1230 314" aria-hidden="true" focusable="false"><use href="#baba-logo"/></svg><span class="visually-hidden">{esc(t("Baba Law Firm — home"))}</span></a>{legal500_mark(h, "footer-l500", "The Legal 500")}
     </div>
-    <nav class="footer-nav" aria-label="Footer"><ul role="list">{nav}</ul></nav>
+    <nav class="footer-nav" aria-label="{esc(t("Footer"))}"><ul role="list">{nav}</ul></nav>
     <ul role="list" class="footer-contact">
-      <li><span class="footer-label">Email</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
-      <li><span class="footer-label">Mobile</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
-      <li><span class="footer-label">Telephone</span><span class="footer-tels">{tel_links()}</span></li>
+      <li><span class="footer-label">{esc(t("Email"))}</span><a href="{esc(C.EMAIL_HREF)}">{C.EMAIL}</a></li>
+      <li><span class="footer-label">{esc(t("Mobile"))}</span><a href="tel:{C.MOBILE_TEL}">{C.WHATSAPP_DISPLAY}</a></li>
+      <li><span class="footer-label">{esc(t("Telephone"))}</span><span class="footer-tels">{tel_links()}</span></li>
     </ul>
     <address class="footer-address">
-      <span class="footer-label">Office</span>
-      <span class="footer-firm">{C.SITE_NAME}</span>
-      <span>{nowrap(esc(C.ADDRESS_LINE))}</span>
-      <span>{esc(C.PO_BOX_LINE)}</span>
+      <span class="footer-label">{esc(t("Office"))}</span>
+      <span class="footer-firm">{esc(t(C.SITE_NAME))}</span>
+      <span>{nowrap(esc(t(C.ADDRESS_LINE)))}</span>
+      <span>{esc(t(C.PO_BOX_LINE))}</span>
     </address>
   </div>
   <div class="container footer-bottom">
-    <ul role="list" class="footer-legal">{legal}<li><button type="button" class="link-button" data-cookie-settings>Cookie Settings</button></li><li><a href="{esc(rel(h, 'sitemap'))}">Sitemap</a></li></ul>
-    <p class="footer-copy">&copy; <span data-year>2026</span> Baba Law Firm. All rights reserved.</p>
+    <ul role="list" class="footer-legal">{legal}<li><button type="button" class="link-button" data-cookie-settings>{esc(t("Cookie Settings"))}</button></li><li><a href="{esc(link(h, 'sitemap'))}">{esc(t("Sitemap"))}</a></li></ul>
+    <p class="footer-copy">&copy; <span data-year>2026</span> {esc(t(C.SITE_NAME))}. {esc(t("All rights reserved."))}</p>
   </div>
 </footer>'''
 
 
 def whatsapp_button():
     """Floating WhatsApp link, bottom right on every page (client notes of 29 October); site.js keeps it clear of the cookie banner."""
-    return (f'<a class="wa-float" href="{esc(C.WHATSAPP_HREF)}" rel="noopener" title="WhatsApp" data-wa-float>{ICON_CHAT}'
-            f'<span class="visually-hidden">WhatsApp {C.WHATSAPP_DISPLAY}</span></a>')
+    return (f'<a class="wa-float" href="{esc(C.WHATSAPP_HREF)}" rel="noopener" title="{esc(t("WhatsApp"))}" data-wa-float>{ICON_CHAT}'
+            f'<span class="visually-hidden">{esc(t("WhatsApp"))} {ltr(C.WHATSAPP_DISPLAY)}</span></a>')
 
 
 def cookie_ui(ctx, page):
@@ -1478,75 +1545,100 @@ def cookie_ui(ctx, page):
     if opt:
         rows = "".join(f'''
         <div class="consent-row">
-          <div><h3 class="consent-name" id="c-{o["key"]}-l">{esc(o["name"])}</h3><p id="c-{o["key"]}-d">{esc(o["description"])}</p></div>
+          <div><h3 class="consent-name" id="c-{o["key"]}-l">{esc(t(o["name"]))}</h3><p id="c-{o["key"]}-d">{esc(t(o["description"]))}</p></div>
           <label class="switch"><input type="checkbox" name="{o["key"]}" aria-labelledby="c-{o["key"]}-l" aria-describedby="c-{o["key"]}-d" data-consent-toggle="{o["key"]}"><span class="switch-ui" aria-hidden="true"></span></label>
         </div>''' for o in opt)
         toggles = f'''
       <fieldset class="consent-list">
-        <legend class="visually-hidden">Cookie categories</legend>
+        <legend class="visually-hidden">{esc(t("Cookie categories"))}</legend>
         <div class="consent-row">
-          <div><h3 class="consent-name">Strictly necessary</h3><p>Required for the website to work securely, including the record of your choices here.</p></div>
-          <span class="consent-fixed">Always on</span>
+          <div><h3 class="consent-name">{esc(t("Strictly necessary"))}</h3><p>{esc(t("Required for the website to work securely, including the record of your choices here."))}</p></div>
+          <span class="consent-fixed">{esc(t("Always on"))}</span>
         </div>{rows}
       </fieldset>'''
     if C.COOKIE_REGISTER:
         trs = "".join(
-            f'<tr><th scope="row" data-label="Name"><code>{esc(c["name"])}</code></th><td data-label="Provider">{esc(c["provider"])}</td>'
-            f'<td data-label="Purpose">{esc(c["purpose"])}</td><td data-label="Category">{esc(c["category"])}</td><td data-label="Duration">{esc(c["duration"])}</td></tr>'
+            f'<tr><th scope="row" data-label="{esc(t("Name"))}"><code>{esc(c["name"])}</code></th>'
+            + "".join(f'<td data-label="{esc(t(k))}">{esc(t(c[k.lower()]))}</td>' for k in ("Provider", "Purpose", "Category", "Duration"))
+            + "</tr>"
             for c in C.COOKIE_REGISTER)
+        heads = "".join(f'<th scope="col">{esc(t(k))}</th>' for k in ("Name", "Provider", "Purpose", "Category", "Duration"))
         register = f'''
       <div class="cookie-table-wrap"><table class="cookie-table">
-        <caption class="visually-hidden">Cookie register</caption>
-        <thead><tr><th scope="col">Name</th><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">Category</th><th scope="col">Duration</th></tr></thead>
+        <caption class="visually-hidden">{esc(t("Cookie register"))}</caption>
+        <thead><tr>{heads}</tr></thead>
         <tbody>{trs}</tbody>
       </table></div>'''
     elif not opt:
-        register = '<p class="register-empty">This website currently sets no cookies and uses no similar technologies.</p>'
+        register = f'<p class="register-empty">{esc(t("This website currently sets no cookies and uses no similar technologies."))}</p>'
     else:
         register = ""
     listed = {c["category"] for c in C.COOKIE_REGISTER}
-    register += "".join(f'<p class="register-note">{esc(o["register_note"])}</p>'
+    register += "".join(f'<p class="register-note">{esc(t(o["register_note"]))}</p>'
                         for o in opt if o.get("register_note") and o["name"] not in listed)
-    actions = ('<button type="submit" class="btn btn--primary btn--sm" value="save" data-consent="save"><span>Save Choices</span></button>'
-               '<button type="submit" class="btn btn--ghost btn--sm" value="reject" data-consent="reject"><span>Reject Optional</span></button>'
-               if opt else '<button type="submit" class="btn btn--primary btn--sm" value="close"><span>Close</span></button>')
-    intro = ("Strictly necessary technologies are always active. Optional technologies are used only with your consent, "
+    actions = (f'<button type="submit" class="btn btn--primary btn--sm" value="save" data-consent="save"><span>{esc(t("Save Choices"))}</span></button>'
+               f'<button type="submit" class="btn btn--ghost btn--sm" value="reject" data-consent="reject"><span>{esc(t("Reject Optional"))}</span></button>'
+               if opt else f'<button type="submit" class="btn btn--primary btn--sm" value="close"><span>{esc(t("Close"))}</span></button>')
+    intro = t("Strictly necessary technologies are always active. Optional technologies are used only with your consent, "
              "and you can change your choice here at any time." if opt else
              "Strictly necessary technologies are always active. Optional technologies, if introduced, will be used only with your consent.")
     dialog = f'''
 <dialog class="cookie-dialog" aria-labelledby="cookie-dialog-title" data-cookie-dialog>
   <form method="dialog" class="cookie-dialog-inner">
-    <h2 id="cookie-dialog-title" class="h3">Cookie Settings</h2>
-    <p>{intro} See our <a href="{esc(rel(h, 'cookie-policy'))}">Cookie Policy</a>.</p>
+    <h2 id="cookie-dialog-title" class="h3">{esc(t("Cookie Settings"))}</h2>
+    <p>{intro} {t("See our {link}.", link=policy_link(h))}</p>
     {toggles}
-    <h3 class="register-title">Cookie Register</h3>
+    <h3 class="register-title">{esc(t("Cookie Register"))}</h3>
     {register}
     <div class="cookie-actions">{actions}</div>
   </form>
 </dialog>'''
     banner = ""
     if opt:
-        names = ", ".join(o["name"].lower() for o in opt)
+        names = t(", ").join(t(o["name"]).lower() for o in opt)
+        ask = t("We use strictly necessary technologies to run this website. With your consent, we would also like to use "
+                "optional technologies ({names}). See our {link}.", names=esc(names), link=policy_link(h))
         banner = f'''
-<div class="cookie-banner" role="region" aria-label="Cookie consent" hidden data-cookie-banner>
+<div class="cookie-banner" role="region" aria-label="{esc(t("Cookie consent"))}" hidden data-cookie-banner>
   <div class="cookie-banner-inner">
-    <p class="cookie-title">Cookies on this website</p>
-    <p>We use strictly necessary technologies to run this website. With your consent, we would also like to use optional technologies ({esc(names)}). See our <a href="{esc(rel(h, 'cookie-policy'))}">Cookie Policy</a>.</p>
+    <p class="cookie-title">{esc(t("Cookies on this website"))}</p>
+    <p>{ask}</p>
     <div class="cookie-actions">
-      <button type="button" class="btn btn--primary btn--sm" data-consent="reject"><span>Reject</span></button>
-      <button type="button" class="btn btn--primary btn--sm" data-consent="accept"><span>Accept</span></button>
-      <button type="button" class="link-button" data-cookie-settings>Settings</button>
+      <button type="button" class="btn btn--primary btn--sm" data-consent="reject"><span>{esc(t("Reject"))}</span></button>
+      <button type="button" class="btn btn--primary btn--sm" data-consent="accept"><span>{esc(t("Accept"))}</span></button>
+      <button type="button" class="link-button" data-cookie-settings>{esc(t("Settings"))}</button>
     </div>
   </div>
 </div>'''
     return banner + dialog
 
 
+# The form's messages in assets/js/site.js (MSG there), by their names.
+SCRIPT_MESSAGES = {
+    "required": "This field is required.",
+    "confirm": "Please confirm to continue.",
+    "email": "Enter an email address in the format name@example.com.",
+    "tel": "Enter a telephone number using digits, spaces and an optional +.",
+    "emailRefused": "This email address could not be accepted. Please check it for typing errors.",
+    "summary": "Please correct the following",
+    "map": "Map",
+}
+PRELOAD_FONTS = {
+    "en": ["manrope-latin-wght-normal.woff2", "cormorant-garamond-latin-wght-normal.woff2"],
+    "ar": ["ibm-plex-sans-arabic-arabic-400-normal.woff2", "noto-naskh-arabic-arabic-wght-normal.woff2"],
+    "tr": ["manrope-latin-wght-normal.woff2", "manrope-latin-ext-wght-normal.woff2", "cormorant-garamond-latin-wght-normal.woff2"],
+}
+
+
 def layout(ctx, page, main_html, body_class, overlay=False, logo_defs=""):
     h = page["href"]
     seo = page["seo"]
     is404 = page["type"] == "404"
-    base = f'<base href="{C.PREVIEW_BASE_PATH if ctx.preview else "/"}">\n' if is404 else ""
+    # The server answers a missing address with /404.html, whatever its folder: hence its <base>, and the script that
+    # sends a visitor of a translated section on to the 404 page in that language.
+    root404 = is404 and not LANG["prefix"]
+    site_root = C.PREVIEW_BASE_PATH if ctx.preview else "/"
+    base = f'<base href="{site_root}">\n' if root404 else ""
     robots = "noindex, nofollow" if (ctx.preview or is404) else "index, follow"
     url = canonical(h)
     canon = "" if is404 else f'<link rel="canonical" href="{url}">\n'
@@ -1556,36 +1648,52 @@ def layout(ctx, page, main_html, body_class, overlay=False, logo_defs=""):
     desc = esc(seo["description"])
     ld = "" if is404 else jsonld(ctx, page)
     opt_keys = ",".join(o["key"] for o in ctx.optional)
+    html_dir = "" if LANG["dir"] == "ltr" else f' dir="{LANG["dir"]}"'
+    # The same page in the other languages, for search engines (each page lists all of them and itself).
+    alternates = "" if is404 else "".join(
+        f'<link rel="alternate" hreflang="{code}" href="{canonical(prefix + page["path"])}">\n'
+        for code, prefix in [(l["code"], l["prefix"]) for l in C.LANGUAGES] + [("x-default", "")])
+    preload = "".join(f'<link rel="preload" href="{a("assets/fonts/" + f)}" as="font" type="font/woff2" crossorigin>\n'
+                      for f in PRELOAD_FONTS.get(LANG["code"], PRELOAD_FONTS["en"])
+                      if (Path(__file__).resolve().parent.parent / "assets" / "fonts" / f).is_file())
+    messages = ""
+    if LANG["code"] != "en":       # site.js holds the English messages
+        data = json.dumps({k: t(v) for k, v in SCRIPT_MESSAGES.items()}, ensure_ascii=False).replace("</", "<\\/")
+        messages = f"<script>window.BLF_MSG={data}</script>\n"
     moved = ""
-    if is404 and ctx.preview:
+    if root404 and ctx.preview:
         # Old preview addresses with no stub file (C.LEGACY_404_REDIRECTS): sent on before the login gate runs.
         targets = json.dumps({C.PREVIEW_BASE_PATH + old: C.PREVIEW_BASE_PATH + new for old, new in C.LEGACY_404_REDIRECTS.items()})
         moved = (f"<script>var BLF_MOVED={targets}[location.pathname];"
                  f"if(BLF_MOVED)location.replace(BLF_MOVED+location.search+location.hash)</script>\n")
+    if root404:
+        folders = "|".join(l["code"] for l in C.LANGUAGES if l["prefix"])
+        moved += (f"<script>(function(){{var m=location.pathname.slice({len(site_root)}).match(/^({folders})(?=\\/)/);"
+                  f"if(m)location.replace('{site_root}'+m[1]+'/404.html')}})()</script>\n")
     gate = ""
     if ctx.login:
         # Preview login: the page stays hidden until the password has been entered on this device.
-        to = C.PREVIEW_BASE_PATH + "login" if is404 else rel(h, "login")
-        gate = (f"<script>{'if(!BLF_MOVED)' if moved else ''}try{{if(localStorage.getItem('blf-preview')!=='{ctx.login['hash']}')throw 0}}catch(e){{"
+        to = C.PREVIEW_BASE_PATH + "login" if root404 else rel(h, "login")
+        gate = (f"<script>{'if(!BLF_MOVED)' if root404 else ''}try{{if(localStorage.getItem('blf-preview')!=='{ctx.login['hash']}')throw 0}}catch(e){{"
                 f"document.documentElement.style.display='none';"
                 f"location.replace('{to}?next='+encodeURIComponent(location.pathname+location.search+location.hash))}}</script>\n")
     return f'''<!doctype html>
-<html lang="{C.LANG}">
+<html lang="{LANG["code"]}"{html_dir}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {base}{moved}{gate}<title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
-{canon}<meta property="og:type" content="{"profile" if page["type"] == "profile" else "website"}">
-<meta property="og:locale" content="en_GB">
-<meta property="og:site_name" content="Baba Law Firm">
+{canon}{alternates}<meta property="og:type" content="{"profile" if page["type"] == "profile" else "website"}">
+<meta property="og:locale" content="{LANG["og_locale"]}">
+<meta property="og:site_name" content="{esc(t(C.SITE_NAME))}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 {og_url}<meta property="og:image" content="{og_image()}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Baba Law Firm">
+<meta property="og:image:alt" content="{esc(t(C.SITE_NAME))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -1594,9 +1702,7 @@ def layout(ctx, page, main_html, body_class, overlay=False, logo_defs=""):
 <link rel="icon" href="{a('assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="{a('assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{a('assets/img/apple-touch-icon.png')}">
-<link rel="preload" href="{a('assets/fonts/manrope-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{a('assets/fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{a('assets/css/site.css')}?v={asset_version()}">
+{preload}<link rel="stylesheet" href="{a('assets/css/site.css')}?v={asset_version()}">
 <script>document.documentElement.classList.add('js');setTimeout(function(){{if(!window.BLF_READY)document.documentElement.classList.remove('js')}},2500)</script>
 {ld}
 </head>
@@ -1608,7 +1714,7 @@ def layout(ctx, page, main_html, body_class, overlay=False, logo_defs=""):
 {footer(ctx, page)}
 {whatsapp_button()}
 {cookie_ui(ctx, page)}
-<script src="{a('assets/js/site.js')}?v={asset_version()}" defer></script>
+{messages}<script src="{a('assets/js/site.js')}?v={asset_version()}" defer></script>
 </body>
 </html>
 '''
@@ -1667,7 +1773,7 @@ def login_page(ctx, logo_defs):
     """Preview only: asks for the password whose salted hash is in src/preview-login.json."""
     L = ctx.login
     return f'''<!doctype html>
-<html lang="{C.LANG}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

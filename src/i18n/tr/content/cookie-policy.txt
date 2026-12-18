@@ -1,0 +1,27 @@
+# Çerez Politikası
+~ Açık Bilgi. Bilinçli Tercihler.
+Bu web sitesinin ilk yayımlandığı tarihten itibaren geçerlidir.
+Bu Çerez Politikası, Baba Hukuk Bürosu’nun web sitesinde çerezleri ve benzeri teknolojileri nasıl kullandığını açıklar. Gizlilik Politikası ile birlikte okunmalıdır.
+
+## Çerezler Nedir?
+Çerezler, bir web sitesi ziyaret edildiğinde cihazda saklanan küçük metin dosyalarıdır. Web sitesi işlevlerini desteklemek, tercihleri hatırlamak, performansı ölçmek veya siteyi kötüye kullanıma karşı korumak için benzeri teknolojiler de kullanılabilir.
+
+## Kullanabileceğimiz Çerezler
+
+### Kesinlikle Gerekli Çerezler
+Bunlar, web sitesi güvenliği, form gönderimi, oturum yönetimi ve gizlilik tercihlerinin kaydedilmesi gibi temel işlevleri destekler. Web sitesinin çalışması için gerekli olduğu ölçüde kullanılırlar.
+
+### Analitik Çerezler
+Analitik etkinleştirilmişse bunlar, toplam web sitesi trafiğini ve ziyaretçilerin siteyi nasıl kullandığını anlamamıza yardımcı olabilir. Zorunlu olmayan analitik çerezler yalnızca izin verilen hâllerde ve gerekli rıza alındıktan sonra etkinleştirilir.
+
+### Üçüncü Taraf ve Güvenlik Teknolojileri
+Web sitemiz barındırma, güvenlik, istenmeyen ileti önleme veya gömülü içerik için üçüncü taraf hizmetler kullanabilir. Hizmete ve yapılandırmaya bağlı olarak bu sağlayıcılar çerez yerleştirebilir veya teknik bilgileri işleyebilir.
+
+## Tercihlerinizi Yönetme
+İsteğe bağlı çerezler kullanıldığında ziyaretçiler bunları çerez bildirimi üzerinden kabul edebilecek veya reddedebilecek ve tercihlerini Çerez Ayarları → üzerinden yeniden gözden geçirebilecektir. Çerezleri tarayıcı ayarlarınız üzerinden de kısıtlayabilir veya silebilirsiniz; ancak zorunlu çerezlerin devre dışı bırakılması web sitesi işlevselliğini etkileyebilir.
+
+## Çerez Kaydı
+Bu web sitesinde halihazırda kullanılan çerezler ve benzeri teknolojiler, sağlayıcıları, amaçları, kategorileri ve süreleriyle birlikte bu web sitesinde bulunan Çerez Ayarları’nda listelenmiştir.
+
+## Güncellemeler ve İletişim
+Web sitesinin teknolojisi veya ilgili gereklilikler değiştiğinde bu Politikayı güncelleyebiliriz. Sorularınız için info@babalawfirm.net adresiyle iletişime geçin.

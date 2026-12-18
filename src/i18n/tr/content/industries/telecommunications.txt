@@ -1,0 +1,44 @@
+# Telekomünikasyon
+~ Lisanslı Şebekeler. Genişleyen Bağlantı.
+Baba Hukuk Bürosu; telekomünikasyon işletmecilerine, altyapı yatırımcılarına, internet ve veri hizmeti sağlayıcılarına, ekipman ve teknoloji tedarikçilerine ve bunların finansörlerine, Suriye’deki telekomünikasyon sektörünün hukuki ve düzenleyici yönleri konusunda danışmanlık sunar.
+Yerli ve uluslararası müvekkillerimize lisanslama, pazara giriş, altyapı projeleri, ticari ve toptan satış düzenlemeleri, mevzuata uyum ve düzenlemeye tabi, sermaye yoğun bir sektörde ortaya çıkan uyuşmazlıklar konusunda danışmanlık veriyoruz.
+
+## Suriye’de Telekomünikasyon Sektörü
+~ Yeniden İnşa Edilen Bir Sektör.
+Suriye’nin iletişim şebekelerinin iyileştirilmesi, ülkenin toparlanmasının bir önceliğidir. Yıllarca süren hasar ve yatırım eksikliği, kapsama, kapasite ve hizmet kalitesinde önemli boşluklar bırakmış; hanelerden, işletmelerden, kamu kurumlarından ve dijital hizmetlerden gelen talep ise artmaya devam etmektedir.
+Sektör, İletişim ve Bilgi Teknolojileri Bakanlığı’nın gözetimi altındadır ve lisans veren, spektrumu ve numaralandırmayı yöneten, teknik ve hizmet yükümlülüklerini belirleyen ve uyumu denetleyen Suriye Telekomünikasyon ve Posta Düzenleme Kurumu tarafından düzenlenir. Devlete ait Suriye Telekom, lisanslı mobil işletmecilerin ve internet servis sağlayıcılarının yanı sıra, sabit hat hizmetlerinin, ulusal iletimin ve uluslararası bağlantının başlıca sağlayıcısı olmaya devam etmektedir.
+Sektör şimdi yeni yatırıma açılmaktadır. Bakanlık, Haziran 2026’da uluslararası bir ihale sürecinin ardından yeni bir mobil işletmecinin seçildiğini duyurmuş ve bu işletmecinin pazara girişi için bir anlaşma imzalamıştır. Ulusal fiber optik omurga, veri merkezleri ve uluslararası bağlantıya ilişkin bir proje rekabetçi bir ihaleyle verilmiş olup, Suriyeli bir devlet fonunun katılımıyla bir ortak girişim aracılığıyla uygulanmaktadır; Bakanlık ayrıca eve kadar fiber şebekeler ve paylaşımlı bina içi kapsama altyapısı için yatırım çağrısında bulunmuştur.
+
+## Telekomünikasyonda Temel Hukuki Konular
+~ Lisanstan Şebekeye.
+**Lisanslama ve spektrum.** Telekomünikasyon hizmetleri ve şebekeleri, yetkili makamdan alınan lisanslar gerektirir; bu lisanslar kapsama, hizmet kalitesi, spektrum kullanımı, lisans bedelleri ve gelir paylaşımına ilişkin koşullara ve lisansların devrine ve hâkimiyet değişikliklerine ilişkin kısıtlamalara tabidir.
+**Pazara giriş ve sahiplik.** Yabancı işletmeciler ve yatırımcılar, uygun yatırım aracını belirlemeli, uygulanabilir sahiplik koşullarını ele almalı ve kamu kurumlarının, yerel ortakların katılımını veya mevcut işletmecilerden varlık ve abone devrini içerebilecek düzenlemeleri yapılandırmalıdır.
+
+**Altyapı ve geçiş hakları.** Şebeke kurulumu; sahalara, kulelere, kanallara ve geçiş haklarına erişime, yerel yönetimlerden alınan ruhsatlara, altyapı paylaşımı düzenlemelerine ve ulusal iletim sağlayıcısıyla yapılan sözleşmelere bağlıdır.
+**Ekipman ve teknoloji tedariki.** Şebeke ekipmanı, yazılım ve hizmetler tip onayı ve gümrük gereklerini karşılamalı; uluslararası tedarik düzenlemeleri ise uygulanabilir ticari ve düzenleyici gerekler ile uyumlu biçimde yapılandırılmalıdır.
+**Ara bağlantı ve ticari düzenlemeler.** Ara bağlantı, dolaşım, toptan kapasite, içerik ve katma değerli hizmet sözleşmeleri ile acentelerle ve distribütörlerle yapılan düzenlemeler, işletmecilerin ve hizmet sağlayıcıların ekonomisini şekillendirir.
+**Veri, güvenlik ve tüketici yükümlülükleri.** İşletmeciler; haberleşmenin gizliliği, bilgi güvenliği, yetkili makamlarla iş birliği ve abonelerin korunmasına ilişkin olarak telekomünikasyon mevzuatından ve lisans koşullarından doğan yükümlülüklere ve işleme faaliyetlerine uygulandığı ölçüde kişisel verilerin korunması mevzuatına tabidir.
+
+## Nasıl Destek Oluyoruz
+Telekomünikasyon sektörüne yönelik çalışmalarımız şunları kapsar:
+- **Lisanslama ve Düzenleyici Onaylar** — Lisans başvuruları, ihaleler ve lisansların yenilenmesi, değiştirilmesi ve devri, spektrum ve numaralandırma ile Bakanlıktan ve düzenleyici kurumdan alınması gereken onaylar konusunda danışmanlık veriyoruz.
+- **Pazara Giriş ve Yatırım Yapılandırması** — Yabancı işletmecilere ve yatırımcılara yatırım araçları, sahiplik koşulları, ortak girişimler ve kamu kurumlarıyla ve yerel ortaklarla yapılan düzenlemeler konusunda danışmanlık veriyoruz.
+- **Şebeke Altyapı Projeleri** — İmtiyaz ve kamu-özel ortaklığı yapıları, saha ve geçiş hakkı düzenlemeleri ile altyapı paylaşımı dâhil fiber, kule, veri merkezi ve bağlantı projeleri konusunda danışmanlık veriyoruz.
+- **Ekipman, Teknoloji ve Dış Kaynak Sözleşmeleri** — Gümrük, tip onayı ve ticari uyum gereklerine dikkat ederek şebeke tedarik, yönetilen hizmetler, yazılım lisanslama ve bakım sözleşmelerini hazırlıyor ve müzakere ediyoruz.
+- **Ara Bağlantı ve Ticari Sözleşmeler** — Ara bağlantı, dolaşım, toptan kapasite, dağıtım, içerik ve katma değerli hizmet sözleşmeleri konusunda danışmanlık veriyoruz.
+- **Mevzuata Uyum** — Lisans koşulları, hizmet kalitesi, tüketicinin korunması, veri koruma ve bilgi güvenliği yükümlülükleri ile düzenleyici incelemeler ve idari cezalar konusunda danışmanlık veriyoruz.
+- **İşlemler ve Yeniden Yapılandırma** — Devralmalar, varlık ve abone devirleri, hâkimiyet değişiklikleri ve telekomünikasyon işletmelerinin yeniden yapılandırılması konusunda danışmanlık veriyoruz.
+- **Telekomünikasyon Uyuşmazlıkları** — Müvekkillerimizi lisanslara, ara bağlantıya, altyapıya ve ticari sözleşmelere ilişkin uyuşmazlıklarda yetkili makamlar ve mahkemeler önünde ve tahkimde temsil ediyoruz.
+
+## İlgili Çalışma Alanları
+- Düzenleyici İşler, Kamu Kurumları ve Kamu İhaleleri
+- Teknoloji ve FinTek
+- Yabancı Yatırım ve Pazara Giriş
+- Fikri Mülkiyet ve Veri Koruma
+- Projeler, İnşaat ve Altyapı
+- Mevzuata Uyum ve Yaptırımlar
+
+## İletişim
+### Suriye’de Telekomünikasyon Şebekelerine mi Yatırım Yapıyor veya Bunları mı İşletiyorsunuz?
+Suriye’de telekomünikasyon lisanslaması, pazara giriş, şebeke altyapısı, ticari sözleşmeler ve mevzuata uyum konusunda hukuki danışmanlık için Baba Hukuk Bürosu ile iletişime geçin.
+-> Bize Ulaşın →

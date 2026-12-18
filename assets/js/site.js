@@ -26,6 +26,7 @@
     summary: 'Please correct the following',
     map: 'Map'
   };
+  if (window.BLF_MSG) Object.keys(MSG).forEach(function (k) { if (window.BLF_MSG[k]) MSG[k] = window.BLF_MSG[k]; }); // translated pages
 
   /* ---------- Year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
@@ -47,6 +48,17 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
+  }
+
+  /* ---------- Language menu: closes on a click elsewhere or Esc; keeps the place on the page ---------- */
+  var lang = $('[data-lang]');
+  if (lang) {
+    document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+    lang.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); }
+    });
+    // the sections have the same #names in every language
+    $$('a', lang).forEach(function (a) { a.addEventListener('click', function () { if (location.hash.length > 1) a.hash = location.hash; }); });
   }
 
   /* ---------- Mobile menu (modal, focus-trapped, Esc to close) ---------- */
@@ -117,7 +129,8 @@
     wa.hidden = false;   // measured in its corner
     if (banner && !banner.hidden) {
       var b = banner.getBoundingClientRect();
-      if (b.right > wa.getBoundingClientRect().left - 8) {
+      var w = wa.getBoundingClientRect();
+      if (b.right > w.left - 8 && b.left < w.right + 8) {   // the corner is on the left on right-to-left pages
         lift = banner.offsetHeight + 12;
         hide = b.top - 12 - wa.offsetHeight < (header ? header.offsetHeight : 0) + 8;
       }

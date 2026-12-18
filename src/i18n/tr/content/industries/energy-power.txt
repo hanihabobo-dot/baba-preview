@@ -1,0 +1,56 @@
+# Enerji ve Elektrik
+~ Toparlanmaya Güç Vermek. Yatırımı Yapılandırmak.
+Baba Hukuk Bürosu; yatırımcılara, geliştiricilere, proje şirketlerine, yüklenicilere, ekipman tedarikçilerine, borç verenlere ve kamu sektörü katılımcılarına, Suriye’deki enerji ve elektrik projelerinin hukuki yönleri konusunda danışmanlık sunar.
+Konvansiyonel ve yenilenebilir üretim, elektrik altyapısı, petrol ve doğal gaz faaliyetleri ile enerji tedarik ve transit düzenlemeleri konusunda; pazara giriş ve proje yapılandırmasından lisanslama, sözleşme ve finansmana, inşaata, işletmeye ve uyuşmazlıkların çözümüne kadar danışmanlık veriyoruz.
+
+## Suriye’de Enerji Sektörü
+~ Özel Yatırıma Açılan Bir Sektör.
+Güvenilir elektrik arzının yeniden sağlanması, Suriye ekonomisinin en acil ihtiyaçları arasındadır. Üretim, iletim ve dağıtım varlıklarının gördüğü zarar, yakıt arzındaki kısıtlar ve hanelerden, sanayiden ve yeniden imardan gelen artan talep, elektrik sektörünü kamu yatırımı, uluslararası ortaklıklar ve özel sermaye için öncelikli hâle getirmiştir.
+Sektör, elektrik, petrol ve maden kaynakları ile su kaynaklarından sorumlu eski bakanlıkların birleştirilmesiyle 2025 yılında kurulan Enerji Bakanlığı’nın gözetimi altındadır.
+2026 tarihli ve 45 sayılı Kararname uyarınca Suriye Elektrik Şirketi (SEC), tüzel kişiliği ile mali ve idari bağımsızlığı bulunan, tamamen devlete ait bir kamu holding şirketi olarak kurulmuş ve Enerji Bakanı’na bağlanmıştır. SEC, elektrik üretiminden ve iletim ile dağıtımdan sorumlu eski kamu kurumlarının ve bunların bağlı şirketlerinin haklarının, yükümlülüklerinin, sözleşmelerinin ve anlaşmalarının halefi olmuştur.
+Şirket; sektör için yatırım stratejileri geliştirmek, yerli ve uluslararası yatırımcıları çekmek, ortaklıklar ve ortak girişimler kurmakla görevlendirilmiştir. Petrol, doğal gaz ve rafineri faaliyetleri Bakanlığın daha geniş enerji portföyü içinde kalmakta ve ilgili devlete ait şirketler aracılığıyla yürütülmektedir.
+2022 yılında değiştirildiği hâliyle elektrik mevzuatı, Bakanlığın özel yatırımcılara konvansiyonel ve yenilenebilir üretim santralleri kurma ve işletme lisansı vermesine imkân tanır. Kamu şebeke işletmecisi, kendi teklif çağrıları yoluyla temin edilen yenilenebilir santrallerin üretimini satın almakla yükümlüdür ve diğer üretimi üzerinde anlaşılan fiyatlarla satın alabilir. Lisanslı üreticiler ayrıca, kamu şebekesini şebeke kullanım sözleşmesi uyarınca, şebeke bedelleri karşılığında ve şebekenin teknik ve mevcut kapasitesi dâhilinde kullanarak büyük ve orta gerilimli tüketicilere doğrudan elektrik sağlayabilir; yenilenebilir üreticiler ise alçak gerilimli tüketicilere özel şebekeler aracılığıyla elektrik sağlayabilir. Daha büyük projeler, kamu-özel ortaklığı, imtiyaz veya yatırım mevzuatı uyarınca lisanslanan yatırım projeleri olarak da yapılandırılabilir. Kasım 2025’te Enerji Bakanlığı, sektördeki ilk bütünleşik kamu-özel ortaklığı olarak nitelendirilen büyük kombine çevrim doğal gaz ve güneş enerjisi santrallerinin inşası ve işletilmesi için uluslararası bir konsorsiyumla nihai anlaşmalar imzalamıştır.
+
+Suriye aynı zamanda bölgesel enerji ticareti için bir transit güzergâhı olarak yeniden öne çıkmaktadır. Nisan 2026’dan bu yana Irak’a ait fuel oil ve diğer petrol ürünleri, Banyas Limanı üzerinden ihraç edilmek üzere Suriye topraklarından karayoluyla taşınmaktadır. Temmuz 2026’da Suriye Petrol Şirketi, Irak–Suriye ham petrol boru hattının Banyas’a kadar iyileştirilmesine ilişkin olarak Irak’ın Basra Petrol Şirketi ile bir mutabakat zaptı, ilgili teknik ve mali etütler için de uluslararası bir konsorsiyumla ikinci bir mutabakat zaptı imzalamıştır; projenin uygulanması kesin anlaşmaların akdedilmesine bağlıdır.
+
+## Enerji Projelerinde Temel Hukuki Konular
+~ Lisanstan Ticari İşletmeye.
+**Lisanslama ve pazar yapısı.** Her proje, düzenleyici dayanağını ortaya koymalıdır: üretim lisansı, izin verilen pazara ulaşma yolu, şebekeye bağlantı ve Bakanlıktan ile diğer yetkili makamlardan alınması gereken onaylar.
+**Bağımsız elektrik üreticisi sözleşmeleri.** Bağımsız bir elektrik projesi, birbirine bağlı bir dizi sözleşmeye dayanır: Devlet ile imtiyaz veya uygulama sözleşmesi, kamu alıcısı ile elektrik alım anlaşması, yakıt tedariki ve taşıması, arazi, şebeke bağlantısı, inşaat ve işletme sözleşmeleri ile borç verenlerin talep ettiği doğrudan sözleşmeler. Bunların finanse edilebilirliği, dizi boyunca riskin tutarlı biçimde paylaştırılmasına bağlıdır; buna alıcının kredi değerliliği, kapasite ve enerji bedeli yapıları, ödeme para birimi ve konvertibilitesi, tarife endekslemesi, yük dağıtımı ve kısıntı riski, al-ya-da-öde yükümlülükleri, mevzuat değişikliği ve mücbir sebep, fesih ödemeleri, hükümet desteği veya garantileri ve santralin süre sonunda devri dâhildir.
+**Petrol ve doğal gaz arama, üretim ve rafinaj.** Üretim öncesi faaliyetler tarihsel olarak devlete ait şirketler tarafından, ayrıca Suriye Petrol Şirketi ile uluslararası petrol şirketleri arasındaki ve çoğu kez ortak işletme şirketleri aracılığıyla uygulanan üretim paylaşımı ve hizmet sözleşmeleri yoluyla yürütülmüştür. Sahaların, gaz işleme tesislerinin ve rafinerilerin iyileştirilmesi; mevcut anlaşmaların statüsü, yeni sözleşme koşullarının müzakeresi, maliyet geri kazanımı, üretimin paylaştırılması ve hasar görmüş tesislerin yeniden işler hâle getirilmesi konularını gündeme getirmektedir.
+**Yakıt tedariki.** Termik santraller, çoğu kez kamu tedarikçilerini ve sınır ötesi düzenlemeleri içeren, gazın veya diğer yakıtların güvenli tedarikine ve taşınmasına ilişkin düzenlemelere ve yakıt tedarik riskinin proje ile alıcı arasında paylaştırılmasına bağlıdır.
+**Arazi, ruhsatlar ve çevre.** Projeler, devlete ait arazinin tahsisi veya kiralanması dâhil sahaya ilişkin güvenli haklar, inşaat ve çevre onayları ile iletim bağlantıları ve geçiş hakları düzenlemeleri gerektirir.
+**Finansman ve uluslararası katılım.** Proje finansmanı; proje varlıkları, sözleşmeleri ve hesapları üzerinde teminat, borç servisini ve getirileri yurt dışına aktarabilme imkânı ile ekipmanın, yüklenicilerin ve fonların hareketini etkileyen uygulanabilir ticari, düzenleyici ve finansal gerekler ile uyum gerektirir.
+
+**Transit, depolama ve ihracat.** Petrol ve petrol ürünlerinin Suriye üzerinden taşınması; devletlerarası düzenlemeleri, gümrük transit usullerini, liman ve terminal hizmetlerini ve transit hâlindeki yükün kaybı, kirlenmesi veya gecikmesinden doğan sorumluluğun paylaşımını içerir. Bu faaliyetlere katılan nakliye ve lojistik şirketleri, genellikle uygun taşımacılık lisansını almak ve Suriye Petrol Şirketi nezdinde yeterlilik kazanmak, hukuki statülerini, mali kapasitelerini, teknik kaynaklarını, emniyet ve çevre sistemlerini ve ilgili deneyimlerini göstermek ve ele aldıkları sevkiyatlar için mali teminat vermek zorundadır.
+**Sözleşmeler ve uyuşmazlıklar.** Mühendislik, tedarik ve inşaat sözleşmeleri, ekipman tedariki ile işletme ve bakım sözleşmeleri elektrik alım anlaşmasıyla uyumlu olmalıdır; kamu karşı taraflarla uyuşmazlıklar ise sözleşmenin hukuki niteliğine ve uygulanabilir kanuni gereklere bağlı olarak idari sözleşmelere, yargı yetkisine ve tahkime ilişkin kuralları gündeme getirebilir.
+
+## Nasıl Destek Oluyoruz
+Enerji ve elektrik sektörüne yönelik çalışmalarımız şunları kapsar:
+- **Pazara Giriş ve Proje Yapılandırması** — Yatırımcılara ve geliştiricilere, bağımsız elektrik üreticisi, kamu-özel ortaklığı, imtiyaz ve yatırım kanunu yapıları dâhil elektrik projeleri için mevcut hukuki yapılar konusunda danışmanlık veriyoruz.
+- **Lisanslama ve Düzenleyici Onaylar** — Üretim lisansları, şebeke bağlantısı, şebekeye erişim ile Enerji Bakanlığı’ndan ve diğer yetkili makamlardan alınması gereken onaylar konusunda danışmanlık veriyoruz.
+- **Bağımsız Elektrik Üreticisi (IPP) Projeleri** — Sponsorlara, geliştiricilere ve borç verenlere; imtiyaz ve uygulama sözleşmeleri, elektrik alım anlaşmaları, yakıt tedariki, arazi ve şebeke bağlantısı sözleşmeleri, hükümet destek düzenlemeleri ve borç verenlerin doğrudan sözleşmeleri dâhil IPP sözleşme yapısının tamamı konusunda danışmanlık veriyoruz.
+- **Elektrik Alım ve Alım Taahhüdü Sözleşmeleri** — Kamu alıcılarıyla ve büyük tüketicilerle elektrik alım anlaşmalarını ve doğrudan tedarik düzenlemelerini, tarife, ödeme, kısıntı ve fesih hükümleri dâhil hazırlıyor ve müzakere ediyoruz.
+- **Yenilenebilir Enerji Projeleri** — Güneş, rüzgâr ve diğer yenilenebilir üretim projeleri konusunda, saha edinimi ve lisanslamadan alım taahhüdüne ve finansmana kadar danışmanlık veriyoruz.
+- **Petrol ve Doğal Gaz Arama, Üretim ve Rafinaj** — Uluslararası ve bölgesel petrol şirketlerine, hizmet sağlayıcılara ve yatırımcılara; üretim paylaşımı, hizmet ve ortak işletme düzenlemeleri, mevcut petrol anlaşmalarının statüsü, saha iyileştirmesi ile rafinaj ve gaz işleme projeleri konusunda danışmanlık veriyoruz.
+- **Yakıt Tedariki ve Enerji Altyapısı** — Yakıt tedarik ve taşıma sözleşmeleri ile iletim ve dağıtım altyapısı projeleri konusunda danışmanlık veriyoruz.
+- **Petrol Transiti, Depolama ve Lojistik** — Nakliye, depolama, ticaret ve lojistik şirketlerine taşımacılık lisanslaması, Suriye Petrol Şirketi nezdinde yeterlilik, transit ve gümrük usulleri, mali teminatlar, terminal ve liman düzenlemeleri ile kamu kurumlarıyla yapılan sözleşmeler konusunda danışmanlık veriyoruz.
+- **İnşaat, Ekipman ve İşletme** — Projenin gelir düzenlemeleriyle uyumlu EPC, ekipman tedariki, uzun vadeli hizmet ile işletme ve bakım sözleşmelerini hazırlıyor ve müzakere ediyoruz.
+- **Proje Finansmanı ve Teminat** — Borç verenlere, sponsorlara ve kalkınma finansmanı kuruluşlarına finansman yapıları, teminat paketleri, doğrudan sözleşmeler ve fon transferi konusunda danışmanlık veriyoruz.
+
+- **Kamu Sözleşmeleri ve Uyuşmazlıklar** — Kamu kurumlarıyla yapılan ihaleler, sözleşmeler ve müzakereler konusunda danışmanlık veriyor, müvekkillerimizi yetkili mahkemeler önünde ve tahkimde uyuşmazlıklarda temsil ediyoruz.
+
+## İlgili Çalışma Alanları
+- Projeler, İnşaat ve Altyapı
+- Düzenleyici İşler, Kamu Kurumları ve Kamu İhaleleri
+- Yabancı Yatırım ve Pazara Giriş
+- Bankacılık ve Finans
+- Mevzuata Uyum ve Yaptırımlar
+- Vergi ve Gümrük
+- Tahkim ve Uyuşmazlık Çözümü
+- Pazar ve Fizibilite Çalışmaları
+
+## İletişim
+### Suriye’de Bir Enerji Projesi mi Geliştiriyor veya Finanse Ediyorsunuz?
+Suriye’de elektrik üretimi, yenilenebilir enerji, petrol ve doğal gaz projeleri, enerji altyapısı, proje finansmanı ve enerji sektörü düzenlemeleri konusunda hukuki danışmanlık için Baba Hukuk Bürosu ile iletişime geçin.
+-> Bize Ulaşın →

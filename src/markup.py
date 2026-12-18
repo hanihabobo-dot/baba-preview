@@ -21,6 +21,7 @@ class Block:
     kind: str                      # p | ul | cta | h3 | note
     text: str = ""
     items: list = field(default_factory=list)
+    src: str = ""                  # the English text; the templates recognise special lines by it in every language
 
 
 @dataclass
@@ -28,6 +29,7 @@ class Section:
     heading: str
     tagline: str = None
     blocks: list = field(default_factory=list)
+    key: str = ""                  # the English heading: names the section in the templates and its #anchor
 
 
 @dataclass
@@ -39,12 +41,12 @@ class Doc:
 
     def section(self, heading):
         for s in self.sections:
-            if s.heading == heading:
+            if s.key == heading:
                 return s
         raise KeyError(f"{self.title}: no section {heading!r}")
 
     def has(self, heading):
-        return any(s.heading == heading for s in self.sections)
+        return any(s.key == heading for s in self.sections)
 
 
 def parse(path):
@@ -109,6 +111,31 @@ def parse(path):
                 continue
             merged.append(b)
         blocks[:] = merged
+    for s in doc.sections:
+        s.key = s.heading
+    for blocks in [doc.intro] + [s.blocks for s in doc.sections]:
+        for b in blocks:
+            b.src = b.text
+    return doc
+
+
+def align(doc, en, name):
+    """Give a translated document the English headings and lines of `en` as its keys, so one set of templates renders
+    every language the same way. Stops the build if the two are not built alike."""
+    def same(a, b, what):
+        if a != b:
+            raise SystemExit(f"{name}: {what} differs from the English file ({a!r}, English {b!r})")
+    same(len(doc.sections), len(en.sections), "number of sections")
+    same(bool(doc.tagline), bool(en.tagline), "tagline")
+    pairs = [(doc.intro, en.intro, "introduction")]
+    for s, e in zip(doc.sections, en.sections):
+        s.key = e.key
+        same(bool(s.tagline), bool(e.tagline), f"tagline of {e.key}")
+        pairs.append((s.blocks, e.blocks, e.key))
+    for blocks, english, what in pairs:
+        same([(b.kind, len(b.items)) for b in blocks], [(b.kind, len(b.items)) for b in english], what)
+        for b, e in zip(blocks, english):
+            b.src = e.text
     return doc
 
 
