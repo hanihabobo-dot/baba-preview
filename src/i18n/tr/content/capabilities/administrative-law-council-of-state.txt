@@ -30,9 +30,9 @@ Müvekkillerimize idari kararların değerlendirilmesinde, itirazların ve yarg�
 - **İdari İşlemlerden Doğan Tazminat** — Hukuka aykırı idari karar, eylem veya ihmallerden doğan tazminat davalarında, sorumluluk ve yargı yetkisine ilişkin ilgili şartlar saklı kalmak kaydıyla, müvekkillere danışmanlık verilmesi ve onların temsil edilmesi.
 - **Ruhsat ve Düzenleyici Kararlara İtiraz** — Ticari lisanslara, izinlere, yatırım onaylarına, düzenleyici yaptırımlara ve ticari faaliyetleri etkileyen kısıtlamalara ilişkin kararlara itiraz konusunda danışmanlık verilmesi.
 - **Kamu Görevi ve Disiplin Uyuşmazlıkları** — Değiştirilmiş hâliyle Devlet Çalışanları Temel Kanunu (2004 tarihli ve 50 sayılı Kanun) kapsamında doğan disiplin kararları, atamalar ve diğer uyuşmazlıklar hakkında yetkili idare mahkemeleri önünde danışmanlık verilmesi.
-- **Mülkiyet Hakları ve İdari Tedbirler** — Mülkiyete ilişkin menfaatleri etkileyen idari kararlar, kamu yararına yönelik kısıtlamalar, kamulaştırmaya ilişkin tedbirler ve tazminat talepleri hakkında, kanunda öngörülen hukuki yollar ve yargı yetkisi çerçevesinde danışmanlık verilmesi.
+- **Mülkiyet Hakları ve İdari Tedbirler** — Mülkiyete ilişkin menfaatleri etkileyen idari kararlar, kamu kullanımına yönelik kısıtlamalar, kamulaştırmaya ilişkin tedbirler ve tazminat talepleri hakkında, kanunda öngörülen hukuki yollar ve yargı yetkisi çerçevesinde danışmanlık verilmesi.
 - **İdari Sözleşme Davaları** — İfa, ödeme, fesih ve tazminat taleplerini de içeren idari sözleşme uyuşmazlıklarında, uygulanabilir yargı yetkisi ve uyuşmazlık çözümü kuralları saklı kalmak kaydıyla, müvekkillere danışmanlık verilmesi ve onların temsil edilmesi.
-- **Danıştay Yargılamaları ve Temyiz** — Danıştay’ın yetkili mahkemeleri önündeki yargılamaların, uygulanabildiği ölçüde Yüksek İdare Mahkemesi nezdindeki temyiz başvuruları dâhil, ve kanuni usul şartlarına uygun diğer yargı yollarının hazırlanması ve yürütülmesi.
+- **Danıştay Yargılamaları ve Temyiz** — Uygulanabildiği ölçüde Yüksek İdare Mahkemesi nezdindeki temyiz başvuruları dâhil olmak üzere Danıştay’ın yetkili mahkemeleri önündeki yargılamaların ve kanuni usul şartlarına uygun diğer yargı yollarının hazırlanması ve yürütülmesi.
 
 ## Danıştay’ın Yargı Yetkisi ve Usulü
 ~ Doğru Merci ve Hukuki Yolu Belirlemek.
@@ -40,7 +40,7 @@ Müvekkillerimize idari kararların değerlendirilmesinde, itirazların ve yarg�
 Doğru merciin belirlenmesi; itiraz konusu idari işlemin veya hukuki ilişkinin niteliğinin, kamu makamının kullandığı yetkilerin ve uyuşmazlığa ilişkin kanun hükümlerinin değerlendirilmesini gerektirir.
 Bir devlet kurumunun dâhil olduğu her uyuşmazlık Danıştay’ın yargı yetkisine girmez. Bazı konular, uygulanabilir mevzuat uyarınca adli yargı mahkemelerine veya diğer yetkili mercilere bırakılmış olabilir.
 Suriye’de tescilli bir şube veya ofis aracılığıyla faaliyet gösteren yabancı şirketler bakımından, 2008 tarihli ve 34 sayılı Kanun’un 60. maddesi, şube veya ofis ile sözleşme yaptığı Suriye kamu kurumu arasındaki uyuşmazlıkların idari yargının yargı yetkisine girdiğini, diğer sözleşme taraflarıyla uyuşmazlıkların ise hukuk ilk derece mahkemelerinde görüldüğünü öngörür.
-İdari yargıdaki yargılamalar; dava ehliyeti, önceki itirazlar, dava açma süreleri, kabul edilebilirlik, deliller ve başvurulabilecek hukuki yolların kapsamı bakımından özel şartlar içerebilir.
+İdari yargıdaki yargılamalar; dava ehliyeti, dava öncesi idari itirazlar, dava açma süreleri, kabul edilebilirlik, deliller ve başvurulabilecek hukuki yolların kapsamı bakımından özel şartlar içerebilir.
 Müvekkillerimize yetkili merciin belirlenmesinde, usule ilişkin şartların değerlendirilmesinde ve her dosyanın hukuki ve fiili koşullarına uygun dava stratejilerinin geliştirilmesinde destek oluyoruz.
 
 ## İdare Hukukunda Yargısal Deneyim

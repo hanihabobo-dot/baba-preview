@@ -7,7 +7,7 @@ Müvekkillerimize finansal işlemlerin yapılandırılmasında ve belgelendirilm
 ~ Hukuki Çerçeveyi Anlamak.
 Suriye’deki bankacılık ve finans faaliyetleri, esas olarak Suriye Merkez Bankası ve Temel Para Sistemi Kanunu (2002 tarihli ve 23 sayılı Kanun, değiştirilmiş hâliyle), özel bankalara ilişkin mevzuat (2001 tarihli ve 28 sayılı Kanun, değiştirilmiş hâliyle) ve İslami bankalara ilişkin mevzuat (2005 tarihli ve 35 sayılı Kanun Hükmünde Kararname, değiştirilmiş hâliyle) ile Suriye Merkez Bankası’nın ve Para ve Kredi Kurulu’nun yönetmelik ve kararlarıyla oluşturulan düzenleyici çerçeve içinde yürütülür.
 Suriye Merkez Bankası bankacılık faaliyetlerinin düzenlenmesinde ve denetlenmesinde merkezî bir rol oynar; bankalara, finans kuruluşlarına ve diğer düzenlemeye tabi finansal hizmet sağlayıcılarına özel hukuki şartlar uygulanır.
-İşlemin niteliğine bağlı olarak ilgili hukuki hususlar arasında lisanslama ve düzenleyici onaylar, kredi kısıtlamaları, döviz düzenlemeleri, kara para aklamayla mücadele yükümlülükleri, mali teminatlar ve sözleşmesel düzenlemelerin icra edilebilirliği yer alabilir.
+İşlemin niteliğine bağlı olarak ilgili hukuki hususlar arasında lisanslama ve düzenleyici onaylar, kredi kısıtlamaları, döviz düzenlemeleri, kara para aklamayla mücadele yükümlülükleri, finansal garantiler ve sözleşmesel düzenlemelerin icra edilebilirliği yer alabilir.
 Müvekkillerimize Suriye bankacılık ve finans mevzuatının faaliyetlerine ve işlemlerine uygulanması konusunda, finansman, teminat düzenlemeleri ve mevzuata uyum açısından geçerli hukuki şartlar dâhil, danışmanlık veriyoruz.
 
 ## Nasıl Destek Oluyoruz
@@ -18,7 +18,7 @@ Müvekkillerimize Suriye bankacılık ve finans mevzuatının faaliyetlerine ve 
 
 - **İslami Bankacılık ve Finans** — Şer’i hükümlere uygun finansman yapıları, İslami bankacılık ürünleri ve Suriye’de İslami bankalara uygulanan düzenleyici çerçeve hakkında danışmanlık verilmesi.
 - **Teminat ve Garantiler** — Garantilerin, rehinlerin, ipoteklerin ve diğer teminat düzenlemelerinin, Suriye hukuku uyarınca tesisi, tescili ve icrası dâhil, hazırlanması ve gözden geçirilmesi.
-- **Ticari Finansman ve Akreditifler** — Belgeli akreditifler, banka garantileri, belgeli tahsilat ve yurt içi ile uluslararası ticareti destekleyen sözleşmesel düzenlemeler hakkında danışmanlık verilmesi.
+- **Ticaret Finansmanı ve Akreditifler** — Belgeli akreditifler, banka garantileri, belgeli tahsilat ve yurt içi ile uluslararası ticareti destekleyen sözleşmesel düzenlemeler hakkında danışmanlık verilmesi.
 - **Döviz ve Sınır Ötesi Ödemeler** — Yabancı para işlemlerini, uluslararası ödemeleri ve fon transferlerini etkileyen hukuki ve düzenleyici şartlar hakkında danışmanlık verilmesi.
 - **Kara Para Aklamayla Mücadele ve Finansal Uyum** — Müşterinin tanınması (durum tespiti) ve ilgili düzenleyici yükümlülükler dâhil, 2005 tarihli ve 33 sayılı Kanun Hükmünde Kararname (değiştirilmiş hâliyle) kapsamındaki kara para aklamayla ve terörizmin finansmanıyla mücadele şartları hakkında danışmanlık verilmesi.
 - **Borç Yeniden Yapılandırma ve Tahsil** — Alacaklılara ve borçlulara finansal yükümlülüklerin yeniden yapılandırılması, geri ödeme düzenlemelerinin müzakeresi, garantilerin icrası ve ödenmemiş borçların tahsili konusunda danışmanlık verilmesi.
@@ -27,7 +27,7 @@ Müvekkillerimize Suriye bankacılık ve finans mevzuatının faaliyetlerine ve 
 ## Finansman ve Teminat Düzenlemeleri
 ~ Finansal ve Ticari Menfaatleri Korumak.
 Finansman işlemleri, kredi verenlerin, borçluların ve kefillerin hak ve yükümlülüklerine dikkatle yaklaşılmasını gerektirir.
-Suriye hukukuna göre bir finansman düzenlemesinin geçerliliği; sözleşmesel yükümlülüklerin usulüne uygun belgelendirilmesine, tarafların hukuki ehliyetine ve yetkisine, ayrıca garantilere ve teminat haklarına ilişkin şartlara uyulmasına bağlı olabilir.
+Suriye hukukuna göre bir finansman düzenlemesinin hukuki etkinliği; sözleşmesel yükümlülüklerin usulüne uygun belgelendirilmesine, tarafların hukuki ehliyetine ve yetkisine, ayrıca garantilere ve teminat haklarına ilişkin şartlara uyulmasına bağlı olabilir.
 Finansmanın gayrimenkul, taşınır varlıklar, paylar veya diğer mülkiyet hakları ile teminat altına alındığı hâllerde özel bir değerlendirme gerekebilir.
 Müvekkillerimize finansman düzenlemelerinin yapılandırılmasında, teminat belgelerinin icra edilebilirliğinin incelenmesinde ve geri ödeme, yeniden yapılandırma veya icra sürecinde ortaya çıkabilecek hukuki sorunların ele alınmasında destek oluyoruz.
 

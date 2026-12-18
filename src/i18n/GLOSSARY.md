@@ -37,7 +37,8 @@ they differ.
 - Arabic: Modern Standard Arabic in Syrian legal usage; Arabic punctuation (، ؛ ؟), quotation marks « »; no diacritics
   except where a word would be misread; the firm speaks as «نحن» / «مكتبنا» where the English says "we" / "our".
 - Turkish: formal register, "siz" form; correct ı/İ and suffixes with ’ after proper names
-  (Suriye’de, Baba Hukuk Bürosu’nun). Headings in Title Case, with "ve" in lower case.
+  (Suriye’de, Baba Hukuk Bürosu’nun). Headings in Title Case, with "ve" in lower case. "Included" is always
+  spelled dâhil (dâhildir, dâhilinde), as in the TDK dictionary.
 
 ## Names (both languages)
 
@@ -65,7 +66,7 @@ they differ.
 | Islamic University of Lebanon | الجامعة الإسلامية في لبنان | Lübnan İslam Üniversitesi |
 | Beirut Arab University | جامعة بيروت العربية | Beyrut Arap Üniversitesi |
 | University of Aleppo | جامعة حلب | Halep Üniversitesi |
-| Syrian Bar Association, Damascus Branch | نقابة المحامين في سورية، فرع دمشق | Suriye Barolar Birliği, Şam Şubesi |
+| Syrian Bar Association, Damascus Branch | نقابة المحامين في سوريا، فرع دمشق | Suriye Barolar Birliği, Şam Şubesi |
 | International Chamber of Commerce (ICC) | غرفة التجارة الدولية (ICC) | Milletlerarası Ticaret Odası (ICC) |
 | The Role of National Courts in Arbitration Cases | دور القضاء الوطني في قضايا التحكيم | Tahkim Davalarında Ulusal Mahkemelerin Rolü |
 | Arbitration in Administrative Contracts under Syrian Law | التحكيم في العقود الإدارية في القانون السوري | Suriye Hukukunda İdari Sözleşmelerde Tahkim |

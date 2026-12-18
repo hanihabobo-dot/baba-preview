@@ -1,6 +1,6 @@
 # Birleşme, Devralma ve Yeniden Yapılandırma
-~ İşlemleri Yapılandırın. Değişimi Yönetin.
-Baba Hukuk Bürosu, Suriye’de faaliyet gösteren yerli ve yabancı işletmelere, yatırımcılara ve pay sahiplerine birleşmeler, devralmalar, şirket yeniden düzenlemeleri ve işletme mülkiyetindeki değişiklikler konusunda hukuki danışmanlık sunar.
+~ İşlemleri Yapılandırmak. Değişimi Yönetmek.
+Baba Hukuk Bürosu, yerli ve yabancı işletmelere, yatırımcılara ve pay sahiplerine Suriye’deki birleşmeler, devralmalar, şirket yeniden düzenlemeleri ve işletme mülkiyetindeki değişiklikler konusunda hukuki danışmanlık sunar.
 Müvekkillerimize; şirketleri, payları ve işletme varlıklarını kapsayan işlemlerin değerlendirilmesinde, müzakeresinde ve hayata geçirilmesinde destek oluyor, süreç boyunca ortaya çıkan hukuki, sözleşmesel ve düzenleyici hususları ele alıyoruz.
 
 ## Suriye’de Birleşme ve Devralmalar
@@ -8,21 +8,21 @@ Müvekkillerimize; şirketleri, payları ve işletme varlıklarını kapsayan i�
 Suriye’de birleşmeler, devralmalar ve şirket yeniden yapılandırmaları; şirketin hukuki türünün, ortaklık yapısının, kuruluş belgelerinin ve uygulanabilir düzenleyici gerekliliklerin dikkate alınmasını gerektirir.
 Suriye Şirketler Kanunu (değişiklikleriyle birlikte 2011 tarihli ve 29 sayılı Kanun Hükmünde Kararname), birleşmelere, şirket yeniden düzenlemelerine ve şirket mülkiyetindeki ve sermayesindeki değişikliklere ilişkin temel hukuki çerçeveyi sağlar.
 İşleme bağlı olarak; Rekabet ve Tekelin Önlenmesi Kanunu (2008 tarihli ve 7 sayılı Kanun) kapsamında birleşme kontrolüne, yabancı mülkiyetine, sektöre özgü onaylara, ticaret siciline tescile, vergilendirmeye, istihdam yükümlülüklerine ve varlıkların ya da sözleşmesel hakların devrine ilişkin ek gereklilikler ortaya çıkabilir.
-Bankaları, sigorta şirketlerini, halka açık şirketleri veya düzenlemeye tabi diğer işletmeleri kapsayan işlemler için ilgili denetleyici makamlardan onay veya bildirim de gerekebilir.
-Müvekkillerimize öngörülen işlemlerine uygulanan hukuki gereklilikler konusunda danışmanlık yapıyoruz; buna mülkiyet değişikliklerinin, şirket yeniden düzenlemelerinin ve şirket belgelerinde ve tescillerinde buna bağlı değişikliklerin hayata geçirilmesi için gerekli usuller dahildir.
+Bankaları, sigorta şirketlerini, borsaya kote şirketleri veya düzenlemeye tabi diğer işletmeleri kapsayan işlemler için ilgili denetleyici makamlardan onay veya bildirim de gerekebilir.
+Müvekkillerimize öngörülen işlemlerine uygulanan hukuki gereklilikler konusunda danışmanlık yapıyoruz; buna mülkiyet değişikliklerinin, şirket yeniden düzenlemelerinin ve şirket belgelerinde ve tescillerinde buna bağlı değişikliklerin hayata geçirilmesi için gerekli usuller dâhildir.
 
 ## Nasıl Destek Oluyoruz
 Çalışmalarımız şunları kapsar:
 - **Birleşme ve Devralmalar** — Alıcılara, satıcılara ve yatırımcılara Suriye şirketlerinde devralmalar, birleşmeler ve mülkiyet paylarının devri konusunda danışmanlık.
 - **Hukuki Durum Tespiti** — Öngörülen bir işleme bağlı şirket kayıtlarının, ortaklık düzenlemelerinin, esaslı sözleşmelerin, mevzuata uyumun, davaların, istihdam konularının ve diğer hukuki risklerin incelenmesi.
-- **Pay ve Sermaye Devirleri** — Payların veya mülkiyet paylarının satışı, satın alınması ve devri konusunda danışmanlık; buna pay sahibi onayları, devir kısıtlamaları ve tescil gereklilikleri dahildir.
+- **Pay ve Sermaye Devirleri** — Payların veya mülkiyet paylarının satışı, satın alınması ve devri konusunda danışmanlık; buna pay sahibi onayları, devir kısıtlamaları ve tescil gereklilikleri dâhildir.
 
-- **Varlık ve İşletme Devralmaları** — İşletme varlıklarını, sözleşmesel hakları ve faaliyetleri kapsayan işlemler konusunda danışmanlık; buna uygulanabilir devir gereklilikleri ve yükümlülükler dahildir.
-- **İşlem Sözleşmeleri ve Dokümantasyon** — Pay devri sözleşmelerinin, varlık devri sözleşmelerinin, pay sahipleri sözleşmelerinin ve ilgili işlem belgelerinin hazırlanması, incelenmesi ve müzakeresi.
+- **Varlık ve İşletme Devralmaları** — İşletme varlıklarını, sözleşmesel hakları ve faaliyetleri kapsayan işlemler konusunda danışmanlık; buna uygulanabilir devir gereklilikleri ve yükümlülükler dâhildir.
+- **İşlem Sözleşmeleri ve Dokümantasyon** — Pay alım sözleşmelerinin, varlık alım sözleşmelerinin, pay sahipleri sözleşmelerinin ve ilgili işlem belgelerinin hazırlanması, incelenmesi ve müzakeresi.
 - **Rekabet ve Birleşme Kontrolü** — Bir işlemin, Rekabetin Korunması ve Tekelin Önlenmesi Komisyonu’na bildirilmesini veya komisyonun onayını gerektiren bir ekonomik yoğunlaşma oluşturup oluşturmadığının değerlendirilmesi.
 - **Şirket Yeniden Yapılandırması ve Yeniden Düzenlenmesi** — Ortaklık yapılarındaki, sermaye düzenlemelerindeki, şirket türleri arasındaki dönüşümde, yönetimde ve şirket teşkilatındaki değişiklikler konusunda danışmanlık.
-- **Düzenleyici Onaylar ve Şirket Başvuruları** — Uygulanabilir onaylar, şirket kararları, kuruluş belgelerindeki değişiklikler ve ilgili Suriye makamları nezdindeki tescil işlemleri konusunda danışmanlık.
-- **İşlem Sonrası Entegrasyon** — İşlemin tamamlanmasından sonra ortaya çıkan hukuki konularda destek; buna yönetimdeki değişiklikler, şirket dokümantasyonu, sözleşmesel düzenlemeler ve süregelen uyum gereklilikleri dahildir.
+- **Düzenleyici Onaylar ve Şirket Tescil İşlemleri** — Uygulanabilir onaylar, şirket kararları, kuruluş belgelerindeki değişiklikler ve ilgili Suriye makamları nezdindeki tescil işlemleri konusunda danışmanlık.
+- **İşlem Sonrası Entegrasyon** — İşlemin tamamlanmasından sonra ortaya çıkan hukuki konularda destek; buna yönetimdeki değişiklikler, şirket dokümantasyonu, sözleşmesel düzenlemeler ve süregelen uyum gereklilikleri dâhildir.
 
 ## Hukuki Durum Tespiti
 ~ Taahhütten Önce Riskleri Belirlemek.
@@ -30,7 +30,7 @@ Müvekkillerimize öngörülen işlemlerine uygulanan hukuki gereklilikler konus
 Suriye’de durum tespiti; şirketin tescil ve ortaklık kayıtlarının, temsilcilerinin yetkisinin, esaslı sözleşmelerinin, mevcut yükümlülüklerinin, düzenleyici lisanslarının ve derdest uyuşmazlıklarının incelenmesini içerebilir.
 İşlem gayrimenkulleri, kamu sektörü sözleşmelerini, düzenlemeye tabi faaliyetleri veya yabancı pay sahiplerini kapsadığında özel dikkat gerekebilir.
 Müvekkillerimize işlem değerini, sözleşmesel korumaları veya öngörülen devralmanın tamamlanabilmesini etkileyebilecek hukuki risklerin belirlenmesinde destek oluyoruz.
-Bulgularımız; beyan ve taahhütler, tazminat hükümleri ve tamamlanma koşulları dahil olmak üzere işlem belgelerinin müzakeresine yön verir.
+Bulgularımız; beyan ve taahhütler, tazminat hükümleri ve tamamlanma koşulları dâhil olmak üzere işlem belgelerinin müzakeresine yön verir.
 
 ## Şirket Değişimine Destek
 ~ İşlem Planlamasından Tamamlanmaya.

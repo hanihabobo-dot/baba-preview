@@ -1,5 +1,5 @@
 # Projeler, İnşaat ve Altyapı
-~ Projeleri Yapılandırın. Sözleşme Riskini Yönetin.
+~ Projeleri Yapılandırmak. Sözleşme Riskini Yönetmek.
 Baba Hukuk Bürosu, geliştiricilere, müteahhitlere, yatırımcılara, mühendislik şirketlerine ve diğer proje katılımcılarına Suriye’deki inşaat, altyapı ve geliştirme projelerinin hukuki yönleri konusunda danışmanlık sunar.
 Yerli ve yabancı müvekkillerimize proje düzenlemelerinin yapılandırılmasında, inşaat sözleşmelerinin müzakeresinde ve belgelendirilmesinde ve projenin geliştirilmesi ile uygulanmasına ilişkin hukuki ve düzenleyici gerekliliklerin ele alınmasında destek oluyoruz.
 Çalışmamız özel finansmanla yürütülen projeleri, kamu sektörü sözleşmelerini ve altyapı girişimlerini kapsar; sözleşmesel risk dağılımına, ifa yükümlülüklerine ve uyuşmazlık çözümüne özel önem verilir.
@@ -7,35 +7,35 @@ Yerli ve yabancı müvekkillerimize proje düzenlemelerinin yapılandırılması
 ## Suriye’de İnşaat ve Altyapı Projeleri
 ~ Hukuki ve Sözleşmesel Çerçeveyi Anlamak.
 Suriye’deki inşaat ve altyapı projeleri; medeni ve ticaret hukukunu, inşaat düzenlemelerini, kamu sözleşmeleri mevzuatını ve sektöre özgü gereklilikleri içeren bir hukuki çerçevede yürütülür.
-Suriye Medeni Kanunu (1949 tarihli ve 84 sayılı Kanun Hükmünde Kararname), temel sözleşmesel yükümlülükleri ve inşaata ilişkin sorumlulukları düzenler; buna eser sözleşmelerine uygulanan hükümler, müteahhitlerin ve mühendislerin sorumlulukları ile binaların ve diğer sabit yapıların stabilitesini veya güvenliğini etkileyen yapısal kusurlardan doğan on yıllık sorumlulukları dahildir.
+Suriye Medeni Kanunu (1949 tarihli ve 84 sayılı Kanun Hükmünde Kararname), temel sözleşmesel yükümlülükleri ve inşaata ilişkin sorumlulukları düzenler; buna eser sözleşmelerine uygulanan hükümler, müteahhitlerin ve mühendislerin sorumlulukları ile binaların ve diğer sabit yapıların sağlamlığını veya güvenliğini etkileyen yapısal kusurlardan doğan on yıllık sorumlulukları dâhildir.
 Kamu makamlarını ve devlet kuruluşlarını ilgilendiren projeler, değişiklikleriyle birlikte 2004 tarihli ve 51 sayılı Kamu Sözleşmeleri Kanunu’na ve kamu ihalelerini, sözleşmenin ifasını ve idari yükümlülükleri düzenleyen uygulanabilir yönetmeliklere tabi olabilir.
-Altyapı projeleri ayrıca, uygulanabildiği ölçüde, değişiklikleriyle birlikte Kamu-Özel Ortaklığı Kanunu (2016 tarihli ve 5 sayılı Kanun) kapsamında veya kanunen izin verilen diğer proje düzenlemeleri yoluyla yapılandırılabilir. 2025 tarihli ve 114 sayılı Kararname ile değişik 2021 tarihli ve 18 sayılı Yatırım Kanunu kapsamındaki yatırım güvenceleri, YİD, YİŞ ve KÖO modelleri çerçevesinde uygulanan projelere açıkça uzanır.
+Altyapı projeleri ayrıca, uygulanabildiği ölçüde, değişiklikleriyle birlikte Kamu-Özel Ortaklığı Kanunu (2016 tarihli ve 5 sayılı Kanun) kapsamında veya kanunen izin verilen diğer proje düzenlemeleri yoluyla yapılandırılabilir. 2025 tarihli ve 114 sayılı Kararname ile değişik 2021 tarihli ve 18 sayılı Yatırım Kanunu kapsamındaki yatırım güvenceleri, YİD, YİŞ ve KÖO modelleri çerçevesinde uygulanan projeleri de açıkça kapsar.
 Projenin niteliğine bağlı olarak; inşaat ruhsatlarına, mühendislik onaylarına, müteahhit sınıflandırmasına, çevresel yükümlülüklere, arazi kullanımına ve sektöre özgü yetkilendirmelere ilişkin ek gereklilikler ortaya çıkabilir.
-Uluslararası inşaat projeleri ayrıca, Suriye hukukunun gerekliliklerine ve projenin koşullarına uyarlanmış FIDIC sözleşmeleri dahil uluslararası kabul görmüş standart formlara dayanan sözleşmesel düzenlemeler içerebilir.
-Müvekkillerimize projelerine uygulanan hukuki çerçeve konusunda danışmanlık yapıyoruz; buna özel inşaat düzenlemeleri ile kamu kurumlarını ilgilendiren sözleşmeler arasındaki ayrım dahildir.
+Uluslararası inşaat projeleri ayrıca, Suriye hukukunun gerekliliklerine ve projenin koşullarına uyarlanmış FIDIC sözleşmeleri dâhil uluslararası kabul görmüş standart formlara dayanan sözleşmesel düzenlemeler içerebilir.
+Müvekkillerimize projelerine uygulanan hukuki çerçeve konusunda danışmanlık yapıyoruz; buna özel inşaat düzenlemeleri ile kamu kurumlarını ilgilendiren sözleşmeler arasındaki ayrım dâhildir.
 
 ## Nasıl Destek Oluyoruz
 Çalışmalarımız şunları kapsar:
 - **Proje Yapılandırması ve Geliştirme** — Yatırımcılara, geliştiricilere ve müteahhitlere sözleşme yapıları, projeye katılım düzenlemeleri ve inşaat ile altyapı projelerine ilişkin hukuki gereklilikler konusunda danışmanlık.
-- **Kamu-Özel Ortaklıkları** — Yatırımcılara, müteahhitlere ve kamu kurumlarına KÖO, YİD, YİŞ ve imtiyaz yapıları konusunda danışmanlık; buna proje sözleşmeleri, risk dağılımı ve uygulanabilir onaylar dahildir.
+- **Kamu-Özel Ortaklıkları** — Yatırımcılara, müteahhitlere ve kamu kurumlarına KÖO, YİD, YİŞ ve imtiyaz yapıları konusunda danışmanlık; buna proje sözleşmeleri, risk dağılımı ve uygulanabilir onaylar dâhildir.
 - **İnşaat ve Mühendislik Sözleşmeleri** — İnşaat, mühendislik, tasarım, danışmanlık ve proje yönetimi sözleşmelerinin hazırlanması, incelenmesi ve müzakeresi.
-- **FIDIC ve Uluslararası Standart Sözleşmeler** — FIDIC ve diğer uluslararası standart formların kullanımı ve uyarlanması konusunda danışmanlık; buna sözleşmesel risk dağılımı, değişiklikler, talepler ve uyuşmazlık çözümü hükümleri dahildir.
-- **Kamu Sektörü İnşaat Sözleşmeleri** — Suriye kamu makamları ve devlet kuruluşlarıyla yapılan inşaat ve altyapı sözleşmeleri konusunda danışmanlık; buna uygulanabilir kamu sözleşmeleri gereklilikleri ve idari sözleşme yükümlülükleri dahildir.
+- **FIDIC ve Uluslararası Standart Sözleşmeler** — FIDIC ve diğer uluslararası standart formların kullanımı ve uyarlanması konusunda danışmanlık; buna sözleşmesel risk dağılımı, değişiklikler, talepler ve uyuşmazlık çözümü hükümleri dâhildir.
+- **Kamu Sektörü İnşaat Sözleşmeleri** — Suriye kamu makamları ve devlet kuruluşlarıyla yapılan inşaat ve altyapı sözleşmeleri konusunda danışmanlık; buna uygulanabilir kamu sözleşmeleri gereklilikleri ve idari sözleşme yükümlülükleri dâhildir.
 - **Ortak Girişimler ve Konsorsiyum Düzenlemeleri** — Yerli ve yabancı müteahhitlere büyük projelere katılım için ortak girişimler, konsorsiyum sözleşmeleri ve sözleşmesel düzenlemeler konusunda danışmanlık.
 - **Müteahhit Kaydı ve Sınıflandırması** — Müteahhitlere ve mühendislik şirketlerine Suriye’de inşaat faaliyetinde bulunmak için uygulanabilir kayıt, sınıflandırma ve düzenleyici gereklilikler konusunda danışmanlık.
 - **Proje Lisanslama ve Düzenleyici Onaylar** — İnşaat ruhsatları, proje onayları ve projelerin geliştirilmesini ve uygulanmasını etkileyen diğer düzenleyici gereklilikler konusunda danışmanlık.
 - **Sözleşmenin İfası ve Proje Talepleri** — Projenin yürütülmesi sırasında ortaya çıkan değişiklikler, süre uzatımları, gecikmeler, kesintiler, ek maliyetler, ödeme uyuşmazlıkları ve diğer talepler konusunda danışmanlık.
-- **Proje Garantileri ve Teminat Düzenlemeleri** — Kesin teminatlar, avans teminatları, hakediş kesintisi düzenlemeleri ve diğer sözleşmesel teminat araçları konusunda danışmanlık.
-- **İnşaat Uyuşmazlıkları ve Tahkim** — İnşaat ve altyapı projelerinden doğan uyuşmazlıklarda müzakere, dava ve tahkim dahil danışmanlık ve temsil.
+- **Proje Garantileri ve Teminat Düzenlemeleri** — Kesin teminatlar, avans teminatları, teminat kesintisi düzenlemeleri ve diğer sözleşmesel teminat araçları konusunda danışmanlık.
+- **İnşaat Uyuşmazlıkları ve Tahkim** — İnşaat ve altyapı projelerinden doğan uyuşmazlıklarda müzakere, dava ve tahkim dâhil danışmanlık ve temsil.
 - **Proje Tamamlama ve Sözleşme Kapanışı** — Teslim, kabul, ayıp sorumluluğu, kesin hesap, teminatların serbest bırakılması ve tamamlanmayla doğan sözleşmesel yükümlülükler konusunda danışmanlık.
 
 ## Kamu Sektörü Projeleri ve İdari Sözleşmeler
-~ Devlet Projelerinin Gereklilikleriyle İlgilenmek.
+~ Kamu Projelerinin Gerekliliklerini Ele Almak.
 Suriye kamu makamlarını ilgilendiren altyapı ve inşaat projeleri, özel sektör projelerine uygulananlardan farklı hukuki ve sözleşmesel gerekliliklere tabi olabilir.
-Kamu sektörü sözleşmeleri; ihaleye, sözleşmenin verilmesine, kesin teminatlara, fiyat farkına, değişikliklere, gecikmelere, feshe ve uyuşmazlık çözümüne ilişkin özel usuller içerebilir.
+Kamu sektörü sözleşmeleri; ihaleye, ihalenin sonuçlandırılmasına, kesin teminatlara, fiyat farkına, değişikliklere, gecikmelere, feshe ve uyuşmazlık çözümüne ilişkin özel usuller içerebilir.
 
 Sözleşmenin hukuki nitelendirilmesi ve sözleşmeyi yapan makamın statüsü, uygulanacak kuralları ve yetkili mahkemelerin yargı yetkisini etkileyebilir.
-Müvekkillerimize kamu sektörü projelerine ilişkin sözleşmesel ve idari gereklilikler konusunda danışmanlık yapıyoruz; buna proje değişikliklerinin, ifa güçlüklerinin ve uyuşmazlıkların hukuki sonuçları dahildir.
+Müvekkillerimize kamu sektörü projelerine ilişkin sözleşmesel ve idari gereklilikler konusunda danışmanlık yapıyoruz; buna proje değişikliklerinin, ifa güçlüklerinin ve uyuşmazlıkların hukuki sonuçları dâhildir.
 
 ## İlgili Çalışma Alanları
 - Şirketler ve Ticaret Hukuku
