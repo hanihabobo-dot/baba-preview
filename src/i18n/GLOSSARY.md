@@ -173,6 +173,8 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | ... on the Protection of Electronic Personal Data | الخاص بحماية البيانات الشخصية الإلكترونية | Elektronik Kişisel Verilerin Korunmasına İlişkin |
 | ... on Electronic Signatures and Network Services | الخاص بالتوقيع الإلكتروني وخدمات الشبكة | Elektronik İmza ve Ağ Hizmetlerine İlişkin |
 | New York Convention on the Recognition and Enforcement of Foreign Arbitral Awards | اتفاقية نيويورك بشأن الاعتراف بقرارات التحكيم الأجنبية وتنفيذها | Yabancı Hakem Kararlarının Tanınması ve Tenfizi Hakkında New York Sözleşmesi |
+| Harmonized Customs Tariff (Decree No. 110 of 2026) | التعريفة الجمركية المتناسقة (official name, SANA 18 May 2026) | Armonize Gümrük Tarifesi |
+| Electronic Payment and Transfer System (Decision No. 1124 of 2026) | نظام الدفع والتحويل الإلكتروني (official name) | Elektronik Ödeme ve Transfer Sistemi |
 | Caesar Syria Civilian Protection Act | قانون قيصر لحماية المدنيين في سوريا | Sezar Suriye Sivil Koruma Yasası |
 
 ## Institutions
@@ -244,7 +246,7 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | commercial agency / distribution | الوكالة التجارية / التوزيع | ticari acentelik / distribütörlük |
 | licence / permit / approval | ترخيص / تصريح / موافقة | lisans / izin / onay |
 | compliance | الامتثال | uyum |
-| sanctions (international) / penalties | العقوبات / الجزاءات | yaptırımlar / cezalar |
+| sanctions (international) / penalties | العقوبات / الجزاءات (tax and customs penalties: الغرامات, Hani 18 Dec 2026) | yaptırımlar / cezalar |
 | anti-money laundering | مكافحة غسل الأموال | kara para aklamayla mücadele |
 | foreign exchange | القطع الأجنبي | döviz |
 | security (collateral) / mortgage / guarantee | الضمانات / الرهن / الكفالة | teminat / ipotek / garanti |
