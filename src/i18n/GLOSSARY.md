@@ -160,12 +160,12 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | Commercial Code (Law No. 33 of 2007) | قانون التجارة (القانون رقم 33 لعام 2007) | Ticaret Kanunu (2007 tarihli ve 33 sayılı Kanun) |
 | Council of State Law No. 32 of 2019 | قانون مجلس الدولة رقم 32 لعام 2019 | 2019 tarihli ve 32 sayılı Danıştay Kanunu |
 | Basic Law for State Employees (Law No. 50 of 2004) | القانون الأساسي للعاملين في الدولة (القانون رقم 50 لعام 2004) | Devlet Çalışanları Temel Kanunu (2004 tarihli ve 50 sayılı Kanun) |
-| Public Contracts Law No. 51 of 2004 | قانون العقود العامة رقم 51 لعام 2004 | 2004 tarihli ve 51 sayılı Kamu Sözleşmeleri Kanunu |
+| Public Contracts Law No. 51 of 2004 | قانون العقود رقم 51 لعام 2004 | 2004 tarihli ve 51 sayılı Kamu Sözleşmeleri Kanunu |
 | Public-Private Partnership Law (Law No. 5 of 2016) | قانون التشاركية بين القطاعين العام والخاص (القانون رقم 5 لعام 2016) | Kamu-Özel Ortaklığı Kanunu (2016 tarihli ve 5 sayılı Kanun) |
 | Competition and Anti-Monopoly Law | قانون المنافسة ومنع الاحتكار | Rekabet ve Tekelin Önlenmesi Kanunu |
 | Social Insurance Law | قانون التأمينات الاجتماعية | Sosyal Sigortalar Kanunu |
 | Rent Law | قانون الإيجار | Kira Kanunu |
-| Income Tax Law No. 24 of 2003 | قانون الضريبة على الدخل رقم 24 لعام 2003 | 2003 tarihli ve 24 sayılı Gelir Vergisi Kanunu |
+| Income Tax Law No. 24 of 2003 | قانون ضريبة الدخل رقم 24 لعام 2003 | 2003 tarihli ve 24 sayılı Gelir Vergisi Kanunu |
 | ... on the Central Bank of Syria and the Basic Monetary System | قانون مصرف سوريا المركزي ونظام النقد الأساسي | Suriye Merkez Bankası ve Temel Para Sistemi Kanunu |
 | ... on Trademarks | الخاص بالعلامات الفارقة (elsewhere: العلامات التجارية) | Markalara İlişkin |
 | ... on Patents | الخاص ببراءات الاختراع | Patentlere İlişkin |
@@ -187,7 +187,7 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | Court of Cassation | محكمة النقض | Temyiz Mahkemesi |
 | First Criminal Chamber | الغرفة الجزائية الأولى | Birinci Ceza Dairesi |
 | court(s) of first instance | محكمة البداية / محاكم البداية | ilk derece mahkemesi / mahkemeleri |
-| investigating judge / indictment judge | قاضي تحقيق / قاضي إحالة | soruşturma hâkimi / iddianame hâkimi |
+| investigating judge / indictment judge | قاضي تحقيق / قاضي إحالة | sorgu hâkimi / sevk hâkimi |
 | Chief Public Prosecutor | المحامي العام الأول | Başsavcı |
 | Judicial Inspection Department | إدارة التفتيش القضائي | Adli Teftiş Dairesi |
 | Licence in Law | إجازة في الحقوق | Hukuk Lisansı |
@@ -196,10 +196,10 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | Commission for Combating Money Laundering and Terrorism Financing | هيئة مكافحة غسل الأموال وتمويل الإرهاب | Kara Para Aklama ve Terörizmin Finansmanıyla Mücadele Komisyonu |
 | Syrian Investment Authority | هيئة الاستثمار السورية | Suriye Yatırım Kurumu |
 | Supreme Council for Economic Development | المجلس الأعلى للتنمية الاقتصادية | Ekonomik Kalkınma Yüksek Konseyi |
-| Competition Protection and Anti-Monopoly Commission | هيئة حماية المنافسة ومنع الاحتكار | Rekabetin Korunması ve Tekelin Önlenmesi Komisyonu |
-| General Authority for Border Crossings and Customs | الهيئة العامة للمنافذ والجمارك | Sınır Kapıları ve Gümrükler Genel İdaresi |
-| General Authority for Real Estate Development and Investment | الهيئة العامة للتطوير والاستثمار العقاري | Gayrimenkul Geliştirme ve Yatırım Genel İdaresi |
-| General Authority of Civil Aviation and Air Transport | الهيئة العامة للطيران المدني والنقل الجوي | Sivil Havacılık ve Hava Taşımacılığı Genel İdaresi |
+| Competition Protection and Anti-Monopoly Commission | هيئة المنافسة ومنع الاحتكار (Law 7/2008) | Rekabetin Korunması ve Tekelin Önlenmesi Komisyonu |
+| General Authority for Border Crossings and Customs | الهيئة العامة للمنافذ والجمارك | Sınır Kapıları ve Gümrükler Genel Kurumu |
+| General Authority for Real Estate Development and Investment | الهيئة العامة للتطوير والاستثمار العقاري | Gayrimenkul Geliştirme ve Yatırım Genel Kurumu |
+| General Authority of Civil Aviation and Air Transport | الهيئة العامة للطيران المدني والنقل الجوي | Sivil Havacılık ve Hava Taşımacılığı Genel Kurumu |
 | General Establishment for Free Zones | المؤسسة العامة للمناطق الحرة | Serbest Bölgeler Genel Kurumu |
 | General Housing Establishment | المؤسسة العامة للإسكان | Konut Genel Kurumu |
 | Personal Data Protection Authority | هيئة حماية البيانات الشخصية | Kişisel Verileri Koruma Kurumu |
@@ -234,8 +234,8 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | administrative decision / administrative contract | القرار الإداري / العقد الإداري | idari karar / idari sözleşme |
 | action for annulment / compensation claim | دعوى الإلغاء / دعوى التعويض | iptal davası / tazminat davası |
 | suspension of execution | وقف التنفيذ | yürütmenin durdurulması |
-| administrative grievance | التظلم الإداري | idari itiraz |
-| admissibility | شروط قبول الدعوى | davanın kabul edilebilirliği |
+| administrative grievance | التظلم الإداري | idari başvuru (objection: itiraz) |
+| admissibility | شروط قبول الدعوى | dava şartları |
 | limited liability company / joint-stock company | شركة محدودة المسؤولية / شركة مساهمة | limited şirket / anonim şirket |
 | holding company | شركة قابضة | holding şirketi |
 | branch / representative office | فرع / مكتب تمثيلي | şube / temsilcilik ofisi |
@@ -250,11 +250,11 @@ sayılı Karar (Decision); ... Kanunu’nun 60. maddesi (Article 60).
 | anti-money laundering | مكافحة غسل الأموال | kara para aklamayla mücadele |
 | foreign exchange | القطع الأجنبي | döviz |
 | security (collateral) / mortgage / guarantee | الضمانات / الرهن / الكفالة | teminat / ipotek / garanti |
-| off-plan sales | البيع على المخطط | proje üzerinden satış |
+| off-plan sales | البيع على المخطط | projeden satış |
 | expropriation | الاستملاك | kamulaştırma |
 | title (real estate) | الملكية / سند الملكية | mülkiyet / tapu |
 | tender / public procurement | مناقصة / المشتريات العامة | ihale / kamu ihaleleri |
-| performance bond / bid bond | كفالة حسن التنفيذ / الكفالة الأولية | kesin teminat / geçici teminat |
+| performance bond / bid bond | كفالة حسن التنفيذ / التأمينات المؤقتة | kesin teminat / geçici teminat |
 | force majeure | القوة القاهرة | mücbir sebep |
 | governing law / jurisdiction | القانون الواجب التطبيق / الاختصاص القضائي | uygulanacak hukuk / yargı yetkisi |
 | social insurance / termination | التأمينات الاجتماعية / إنهاء العقد | sosyal sigorta / fesih |

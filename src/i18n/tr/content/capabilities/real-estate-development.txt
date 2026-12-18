@@ -14,11 +14,11 @@ Taşınmaza ve kullanım amacına bağlı olarak; imara, yapı ruhsatlarına, ar
 ## Gayrimenkul Geliştirme
 ~ Hukuki ve Kurumsal Çerçeve.
 Suriye’de gayrimenkul geliştirme; 2023 tarihli ve 2 sayılı Kanun ve 2025 tarihli ve 114 sayılı Kararname ile değişik 2021 tarihli ve 18 sayılı Yatırım Kanunu, bu Kanunun 2025 tarihli ve 1 sayılı Karar ile çıkarılan Uygulama Talimatı ve diğer düzenleyici gereklilikler çerçevesinde düzenlenir.
-2023 tarihli ve 2 sayılı Kanun, önceki Gayrimenkul Geliştirme ve Yatırım Genel İdaresi’ni kaldırmış ve görevlerini sektörün düzenlenmesinden ve denetlenmesinden sorumlu olan Suriye Yatırım Kurumu’na devretmiştir.
+2023 tarihli ve 2 sayılı Kanun, önceki Gayrimenkul Geliştirme ve Yatırım Genel Kurumu’ni kaldırmış ve görevlerini sektörün düzenlenmesinden ve denetlenmesinden sorumlu olan Suriye Yatırım Kurumu’na devretmiştir.
 Uygulanabilir çerçeve uyarınca bir gayrimenkul geliştirme projesi, Suriye Yatırım Kurumu’nun önerisi üzerine Ekonomik Kalkınma Yüksek Konseyi’nin kararıyla bir geliştirme bölgesinin kurulmasını ve Kurum tarafından usulüne uygun lisanslanmış bir geliştiricinin katılımını gerektirir.
 Gayrimenkul geliştirme; özel şirket yapılarını, arsa payı karşılığı ve ortak geliştirme sözleşmelerini, arsa sahipleriyle veya kamu kurumlarıyla sözleşmesel düzenlemeleri ve planlamaya, altyapıya ve projenin uygulanmasına ilişkin düzenleyici onayları içerebilir.
-Proje üzerinden satışlar ve bunlara bağlı emanet (escrow) düzenlemeleri, onay gerekliliklerini, alıcılara yönelik güvenceleri ve bazı ihlaller için cezaları öngören, değişiklikleriyle birlikte 2011 tarihli ve 25 sayılı Kanun ile düzenlenir. Gayrimenkul geliştirme projeleri için emanet hesapları ancak Suriye Yatırım Kurumu’nun gerektirdiği usul ve onaylara ve uygulanabilir bankacılık düzenlemelerine uygun olarak açılabilir.
-Geliştiricilere, yatırımcılara, arsa sahiplerine, alıcılara ve kamu kurumlarına geliştirici lisanslaması, geliştirme bölgesi usulleri, arsa payı düzenlemeleri, proje üzerinden satış gereklilikleri, geliştirme sözleşmeleri ve gayrimenkul projelerinin hukuki yapılandırılması konusunda danışmanlık yapıyoruz.
+Projeden satışlar ve bunlara bağlı emanet (escrow) düzenlemeleri, onay gerekliliklerini, alıcılara yönelik güvenceleri ve bazı ihlaller için cezaları öngören, değişiklikleriyle birlikte 2011 tarihli ve 25 sayılı Kanun ile düzenlenir. Gayrimenkul geliştirme projeleri için emanet hesapları ancak Suriye Yatırım Kurumu’nun gerektirdiği usul ve onaylara ve uygulanabilir bankacılık düzenlemelerine uygun olarak açılabilir.
+Geliştiricilere, yatırımcılara, arsa sahiplerine, alıcılara ve kamu kurumlarına geliştirici lisanslaması, geliştirme bölgesi usulleri, arsa payı düzenlemeleri, projeden satış gereklilikleri, geliştirme sözleşmeleri ve gayrimenkul projelerinin hukuki yapılandırılması konusunda danışmanlık yapıyoruz.
 
 ## Nasıl Destek Oluyoruz
 Çalışmalarımız şunları kapsar:
@@ -27,7 +27,7 @@ Geliştiricilere, yatırımcılara, arsa sahiplerine, alıcılara ve kamu kuruml
 - **Gayrimenkul Tescili ve Devirler** — Tescil şekil şartları, mülkiyet devirleri, taşınmazın ifrazı ve tevhidi ile yetkili makamlar önündeki ilgili usuller konusunda danışmanlık.
 - **Yabancı Mülkiyeti ve Yatırım Amaçlı Gayrimenkul** — Yabancı gerçek ve tüzel kişilere mülkiyet kısıtlamaları, uygulanabilir onaylar ve Suriye yatırım mevzuatı kapsamında izin verilen gayrimenkul düzenlemeleri konusunda danışmanlık.
 
-- **Geliştirici Lisanslama, Geliştirme Bölgeleri ve Proje Üzerinden Satışlar** — Suriye Yatırım Kurumu tarafından geliştirici lisanslanması, geliştirme bölgesi usulleri ve 2011 tarihli ve 25 sayılı Kanun kapsamındaki proje üzerinden satış ve emanet gerekliliklerine uyum konusunda danışmanlık.
+- **Geliştirici Lisanslama, Geliştirme Bölgeleri ve Projeden Satışlar** — Suriye Yatırım Kurumu tarafından geliştirici lisanslanması, geliştirme bölgesi usulleri ve 2011 tarihli ve 25 sayılı Kanun kapsamındaki projeden satış ve emanet gerekliliklerine uyum konusunda danışmanlık.
 - **Gayrimenkul Geliştirme ve Ortak Girişimler** — Geliştiricilere, yatırımcılara ve arsa sahiplerine geliştirme sözleşmeleri, arsa katkıları, arsa payı düzenlemeleri ve ortak girişimler konusunda danışmanlık.
 - **Ticari ve Konut Kiralaması** — Kira sözleşmelerinin hazırlanması, incelenmesi ve müzakeresi; buna önceki kira mevzuatı kapsamında kanuni uzamaya tabi kiralar dâhildir; kiraya verenlerin ve kiracıların karşılıklı yükümlülükleri konusunda danışmanlık.
 - **İpotekler ve Gayrimenkul Teminatı** — İpotekler, taşınmazlara ilişkin teminat düzenlemeleri ile gayrimenkul üzerindeki hakların tescili ve icrası konusunda danışmanlık.
